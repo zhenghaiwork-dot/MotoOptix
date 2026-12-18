@@ -5,8 +5,8 @@ category: Buyer Guide
 readingTime: 7 min read
 publishedDate: 2026-12-18
 featured: false
-cover: /editorial/motorcycle-display-comparison-cockpit-lineup.webp
-coverAlt: "Side-by-side daylight studio comparison of motorcycle wireless CarPlay displays showing slim 6.25-inch and hooded 7-inch touring screen profiles with anti-vibration mounting hardware"
+cover: /editorial/cruiser-handlebars-carplay-sunvisor-daylight.webp
+coverAlt: "Bright coastal daylight rider perspective over polished 1.25-inch cruiser handlebars fitted with a 7-inch matte-black CarPlay display featuring an integrated top sun-visor"
 targetBuyers: [dealers, installers, distributors]
 funnelStage: consideration
 relatedProducts: [touring-display-7, carplay-2k-bsd-display-t7, detachable-56-smart-display, screenless-dual-dvr]

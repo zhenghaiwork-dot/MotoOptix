@@ -9,7 +9,13 @@ const products = await getProducts();
 <BaseLayout title="Motorcycle Camera Product Platforms" description="Compare MotoOptix wholesale motorcycle DVR and smart display platforms for distributors and installers." breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Products', url: '/products/' }]}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema([{ name: 'Home', url: '/' }, { name: 'Products', url: '/products/' }], base, products.map(p => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
   <section class="page-hero"><p class="kicker dark"><span></span> A focused range, configured for your market</p><h1>Wholesale Motorcycle Dash Cam<br /><em>& Smart Display Platforms.</em></h1><p>These are sourcing platforms, not invented fixed models. Available components and specifications are confirmed against your sample and order.</p></section>
-  <section class="category-rail"><span>BROWSE BY CATEGORY</span><a href="/collections/motorcycle-carplay-displays/"><b>01</b> CarPlay Displays</a><a href="/collections/motorcycle-dash-cams/"><b>02</b> Motorcycle Dash Cams</a><a href="/collections/dual-channel-motorcycle-dvrs/"><b>03</b> Dual-Channel DVRs</a><a href="/collections/motorcycle-helmet-cameras/"><b>04</b> Helmet Cameras</a></section>
+  <section class="category-rail">
+    <span>BROWSE BY CATEGORY</span>
+    <a href="/collections/motorcycle-carplay-displays/"><img class="cat-thumb" src={productImageUrl('vision-pro-625')} alt="" width="36" height="36" loading="eager" decoding="async" /><b>01</b> CarPlay Displays</a>
+    <a href="/collections/motorcycle-dash-cams/"><img class="cat-thumb" src={productImageUrl('carplay-2k-bsd-display-t7')} alt="" width="36" height="36" loading="eager" decoding="async" /><b>02</b> Motorcycle Dash Cams</a>
+    <a href="/collections/dual-channel-motorcycle-dvrs/"><img class="cat-thumb" src={productImageUrl('screenless-dual-dvr')} alt="" width="36" height="36" loading="eager" decoding="async" /><b>03</b> Dual-Channel DVRs</a>
+    <a href="/collections/motorcycle-helmet-cameras/"><img class="cat-thumb" src={productImageUrl('helmet-wifi-camera-c9')} alt="" width="36" height="36" loading="eager" decoding="async" /><b>04</b> Helmet Cameras</a>
+  </section>
   <section class="product-catalog" data-product-catalog>
     <div class="product-filters" aria-label="Filter product platforms">
       <div class="filter-topline"><div><strong>Find a product platform</strong><span data-result-count>{products.length} products</span></div><label><span class="sr-only">Search products</span><input type="search" placeholder="Search product, feature or code" data-product-search /></label><button type="button" data-filter-reset>Reset filters</button></div>

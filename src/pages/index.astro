@@ -2,13 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import ShortlistFinder from '../components/ShortlistFinder.astro';
-import { getProducts } from '../lib/products';
+import { getProducts, productImageUrl } from '../lib/products';
 const products = await getProducts();
 const featuredProducts = products.filter((product) => product.featured).slice(0, 6);
 ---
 <BaseLayout title="Wholesale Motorcycle Dash Cams & Smart Displays" description="MotoOptix supplies market-ready motorcycle dash cams and smart displays with sample ordering, volume pricing and practical private-label options.">
   <section class="hero hero-v2">
-    <picture><source srcset="/motorcycle-road-placeholder.webp" type="image/webp" /><img src="/motorcycle-road-placeholder.jpg" alt="Motorcycle beside a remote mountain road" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
+    <picture><source srcset="/hero-motorcycle-cockpit-daylight.webp" type="image/webp" /><img src="/hero-motorcycle-cockpit-daylight.jpg" alt="European adventure motorcycle cockpit fitted with a 6.25-inch smart navigation display overlooking a sunlit Alpine mountain pass" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <p class="kicker"><span></span> Motorcycle cameras · smart displays · wholesale supply</p>
@@ -20,7 +20,13 @@ const featuredProducts = products.filter((product) => product.featured).slice(0,
     <div class="hero-foot"><span>REFERENCE PLATFORMS — SPECIFICATIONS CONFIRMED AFTER SAMPLE SELECTION</span><a href="/how-we-work/">See our sourcing process →</a></div>
   </section>
 
-  <section class="category-rail"><span>SHOP BY CATEGORY</span><a href="/collections/motorcycle-carplay-displays/"><b>01</b> CarPlay displays</a><a href="/collections/motorcycle-dash-cams/"><b>02</b> Motorcycle dash cams</a><a href="/collections/dual-channel-motorcycle-dvrs/"><b>03</b> Dual-channel DVRs</a><a href="/collections/motorcycle-helmet-cameras/"><b>04</b> Helmet cameras</a></section>
+  <section class="category-rail">
+    <span>SHOP BY CATEGORY</span>
+    <a href="/collections/motorcycle-carplay-displays/"><img class="cat-thumb" src={productImageUrl('vision-pro-625')} alt="" width="36" height="36" loading="eager" decoding="async" /><b>01</b> CarPlay displays</a>
+    <a href="/collections/motorcycle-dash-cams/"><img class="cat-thumb" src={productImageUrl('carplay-2k-bsd-display-t7')} alt="" width="36" height="36" loading="eager" decoding="async" /><b>02</b> Motorcycle dash cams</a>
+    <a href="/collections/dual-channel-motorcycle-dvrs/"><img class="cat-thumb" src={productImageUrl('screenless-dual-dvr')} alt="" width="36" height="36" loading="eager" decoding="async" /><b>03</b> Dual-channel DVRs</a>
+    <a href="/collections/motorcycle-helmet-cameras/"><img class="cat-thumb" src={productImageUrl('helmet-wifi-camera-c9')} alt="" width="36" height="36" loading="eager" decoding="async" /><b>04</b> Helmet cameras</a>
+  </section>
 
   <section class="discovery-section"><div><p class="kicker dark"><span></span> Find your path</p><h2>Not sure where to begin?</h2><p>Enter the site by hardware, buying role, operating environment or the requirement you need to prove.</p></div><div class="discovery-grid"><a href="/products/"><small>01 / HARDWARE</small><strong>Find by product</strong><span>DVR and smart display platforms ↗</span></a><a href="/solutions/"><small>02 / BUYING ROLE</small><strong>Find by solution</strong><span>Distributor, installer or fleet path ↗</span></a><a href="/applications/"><small>03 / USE CASE</small><strong>Find by application</strong><span>Delivery, touring, workshop or commuter ↗</span></a><a href="/requirements/"><small>04 / TECHNICAL NEED</small><strong>Find by requirement</strong><span>Water, power, vibration, display or storage ↗</span></a></div></section>
 
@@ -65,14 +71,14 @@ const featuredProducts = products.filter((product) => product.featured).slice(0,
   <section class="section buyer-paths">
     <div class="section-heading"><p class="kicker dark"><span></span> Choose your path</p><h2>What are you sourcing for?</h2></div>
     <div class="path-grid">
-      <a href="/solutions/distributors/"><span>01</span><div><small>DISTRIBUTORS & BRANDS</small><h3>Build a focused motorcycle electronics range.</h3><p>Samples, tiered pricing and private-label options for a sellable product line.</p></div><b>↗</b></a>
-      <a href="/solutions/installers/"><span>02</span><div><small>INSTALLERS & DEALERS</small><h3>Standardize installs and reduce support friction.</h3><p>Compatible accessories, wiring information and repeatable configurations.</p></div><b>↗</b></a>
-      <a href="/solutions/fleets/"><span>03</span><div><small>DELIVERY & LOCAL FLEETS</small><h3>Evaluate durable recording for daily operations.</h3><p>Sample-led evaluation for hardwired, low-touch recording systems.</p></div><b>↗</b></a>
+      <a href="/solutions/distributors/"><span>01</span><div class="path-thumb"><img src="/editorial/private-label-packaging-studio-flatlay.webp" alt="Private-label motorcycle electronics packaging and boot-logo customization flat-lay" width="320" height="200" loading="lazy" decoding="async" /></div><div><small>DISTRIBUTORS & BRANDS</small><h3>Build a focused motorcycle electronics range.</h3><p>Samples, tiered pricing and private-label options for a sellable product line.</p></div><b>↗</b></a>
+      <a href="/solutions/installers/"><span>02</span><div class="path-thumb"><img src="/editorial/motorcycle-workshop-acc-wiring-bench.webp" alt="Motorcycle workshop workbench with ACC hardwire camera harness and multimeter" width="320" height="200" loading="lazy" decoding="async" /></div><div><small>INSTALLERS & DEALERS</small><h3>Standardize installs and reduce support friction.</h3><p>Compatible accessories, wiring information and repeatable configurations.</p></div><b>↗</b></a>
+      <a href="/solutions/fleets/"><span>03</span><div class="path-thumb"><img src="/editorial/urban-commuter-scooter-city-daylight.webp" alt="Urban commuter and delivery scooter in bright daylight city traffic" width="320" height="200" loading="lazy" decoding="async" /></div><div><small>DELIVERY & LOCAL FLEETS</small><h3>Evaluate durable recording for daily operations.</h3><p>Sample-led evaluation for hardwired, low-touch recording systems.</p></div><b>↗</b></a>
     </div>
   </section>
 
   <section class="proof-section">
-    <div class="proof-copy"><p class="kicker"><span></span> Evidence before adjectives</p><h2>We separate what is<br />listed, checked and approved.</h2><p>A factory marketplace listing is a lead—not proof. Product pages remain reference platforms until the chosen sample and supplier documents support a claim.</p><a class="button button-accent" href="/quality/">See the verification gates <span>↗</span></a></div>
+    <div class="proof-copy"><p class="kicker"><span></span> Evidence before adjectives</p><h2>We separate what is<br />listed, checked and approved.</h2><p>A factory marketplace listing is a lead—not proof. Product pages remain reference platforms until the chosen sample and supplier documents support a claim.</p><a class="button button-accent" href="/quality/">See the verification gates <span>↗</span></a><figure class="proof-media"><img src="/editorial/motorcycle-hardware-quality-inspection-lab.webp" alt="Daylight hardware quality inspection bench with vernier caliper, waterproof camera barrel and sealed aviation connectors" width="1536" height="864" loading="lazy" decoding="async" /><figcaption>SAMPLE BENCH · PHYSICAL &amp; DOCUMENT VERIFICATION</figcaption></figure></div>
     <ol class="proof-ladder">
       <li><span>01</span><div><small>DISCOVERY</small><h3>Supplier-listed</h3><p>Useful for building questions, never presented as verified fact.</p></div></li>
       <li><span>02</span><div><small>SAMPLE</small><h3>Sample-checked</h3><p>Configuration, operation and installation details recorded.</p></div></li>

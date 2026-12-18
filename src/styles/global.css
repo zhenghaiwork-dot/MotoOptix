@@ -856,3 +856,62 @@ main{overflow-x:clip;overflow-y:visible}
 /* Uniform Swiss hairline overrides — zero single-edge colored accent stripes */
 .prose blockquote{border:1px solid rgba(16,23,22,.12);border-radius:14px;background:#eeece4;padding:22px 26px}
 .contact-intent-note{border:1px solid rgba(16,23,22,.14);border-radius:12px;background:#eef0ea}
+
+/* === V22: Architectural Photography, Visual Category Rail & Daylight Trust Backdrops === */
+.hero-v2>picture img{object-position:66% 48%}
+.hero-shade{background:linear-gradient(94deg,rgba(8,10,9,.84) 0%,rgba(8,10,9,.64) 40%,rgba(8,10,9,.14) 68%,rgba(8,10,9,.28) 100%),linear-gradient(0deg,rgba(8,10,9,.78) 0%,transparent 34%)}
+
+/* Category rail with crisp pure-white product micro-thumbnails */
+.category-rail>a{display:flex;align-items:center;gap:10px}
+.category-rail .cat-thumb{width:34px;height:34px;object-fit:contain;background:#fff;border:1px solid rgba(16,23,22,.09);border-radius:8px;padding:3px;flex-shrink:0;transition:transform .24s var(--ease-out-expo)}
+.category-rail>a:hover .cat-thumb{transform:scale(1.06)}
+
+/* Architectural dark process section subtle engineering lab backdrop */
+.dark-section{position:relative;overflow:hidden}
+.dark-section:before{content:'';position:absolute;inset:0;background:url('/editorial/motorcycle-hardware-quality-inspection-lab.webp') center/cover no-repeat;opacity:.14;filter:saturate(.35) contrast(1.04);pointer-events:none;z-index:0}
+.dark-section:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,18,16,.86) 0%,rgba(14,18,16,.72) 50%,rgba(14,18,16,.92) 100%);pointer-events:none;z-index:0}
+.dark-section>*{position:relative;z-index:1}
+
+/* Buyer paths with real-world 16:10 daylight editorial photography */
+.path-grid>a{display:grid;grid-template-columns:38px 184px 1fr 28px;gap:24px;align-items:center}
+.path-thumb{width:184px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;border:1px solid rgba(16,23,22,.1);background:#ebe8df;flex-shrink:0}
+.path-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s var(--ease-out-expo)}
+.path-grid>a:hover .path-thumb img{transform:scale(1.05)}
+
+/* Evidence section daylight lab visual window */
+.proof-media{margin:34px 0 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#161b18;max-width:460px}
+.proof-media img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.proof-media figcaption{padding:11px 14px;font:600 10px/1.3 'DM Sans';letter-spacing:.14em;color:#aeb5b0;background:rgba(12,16,14,.92);border-top:1px solid rgba(255,255,255,.08)}
+
+/* Split conversion cards with restrained architectural backdrop + smooth zoom */
+.conversion-split>a{position:relative;overflow:hidden;isolation:isolate}
+.conversion-split>a:before{content:'';position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none;z-index:-2;transition:transform .7s var(--ease-out-expo)}
+.conversion-split>a:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+.conversion-split>a:first-child:before{background-image:url('/editorial/b2b-sample-kit-unboxing-studio.webp');opacity:.18}
+.conversion-split>a:first-child:after{background:linear-gradient(135deg,rgba(239,91,42,.92) 0%,rgba(239,91,42,.80) 100%)}
+.conversion-split>a+a:before{background-image:url('/editorial/private-label-packaging-studio-flatlay.webp');opacity:.22}
+.conversion-split>a+a:after{background:linear-gradient(135deg,rgba(22,24,22,.90) 0%,rgba(22,24,22,.76) 100%)}
+.conversion-split>a:hover:before{transform:scale(1.04)}
+
+/* Dark RFQ & Hub CTA bands subtle architectural workshop depth */
+.product-rfq-band,.cta-band{position:relative;overflow:hidden;isolation:isolate}
+.product-rfq-band:before,.cta-band:before{content:'';position:absolute;inset:0;background:url('/editorial/motorcycle-workshop-acc-wiring-bench.webp') center/cover no-repeat;opacity:.14;filter:saturate(.3);pointer-events:none;z-index:-2}
+.product-rfq-band:after,.cta-band:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(20,23,20,.93) 0%,rgba(20,23,20,.78) 60%,rgba(20,23,20,.88) 100%);pointer-events:none;z-index:-1}
+
+/* Contact page paid sample kit trust visual */
+.contact-sample-visual{margin:26px 0 0;background:#fff;border:1px solid rgba(16,23,22,.1);border-radius:16px;overflow:hidden}
+.contact-sample-visual img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.contact-sample-visual figcaption{padding:13px 16px;font-size:13px;line-height:1.5;color:var(--muted);border-top:1px solid rgba(16,23,22,.07)}
+.contact-sample-visual figcaption strong{color:var(--ink)}
+
+@media(max-width:960px){
+  .path-grid>a{grid-template-columns:34px 136px 1fr 24px;gap:16px}
+  .path-thumb{width:136px}
+}
+@media(max-width:680px){
+  .path-grid>a{grid-template-columns:1fr;gap:12px}
+  .path-grid>a>span{display:none}
+  .path-grid>a>b{justify-self:start}
+  .path-thumb{width:100%;aspect-ratio:16/9}
+  .proof-media{max-width:none}
+}

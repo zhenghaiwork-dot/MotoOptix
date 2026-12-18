@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialBanner from '../components/EditorialBanner.astro';
 import { requirements } from '../data/site';
 import { collectionPageSchema } from '../lib/schema';
 const base = Astro.site?.href || Astro.url.origin;
@@ -8,5 +9,6 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Requirements', url: '/requi
 <BaseLayout title="Motorcycle Camera Requirements" description="Evaluate waterproofing, hardwired power, sunlight readability, vibration resistance and footage retrieval before ordering motorcycle electronics." breadcrumbs={crumbs}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, requirements.map(item => ({ name: item.title, url: `/requirements/${item.id}/`, description: item.summary }))))}></script>
   <section class="page-hero"><p class="kicker dark"><span></span> Turn claims into buying questions</p><h1>Motorcycle Camera Technical Requirements<br /><em>& Verification Guides.</em></h1><p>These guides help buyers frame evidence requests before a supplier promise becomes a product claim.</p></section>
+  <section class="editorial-ribbon-section"><EditorialBanner src="/editorial/sunlight-readability-optical-bonding-diagram.webp" alt="Clean daylight technical optical bonding cross-section diagram showing how optically bonded 1000-nit motorcycle displays reduce internal glare compared with air-gapped panels" kicker="ENGINEERING BENCHMARKS" caption="Use measurable optical, electrical, sealing and vibration checkpoints instead of relying on marketplace marketing adjectives." variant="ribbon" priority={true} /></section>
   <section class="solution-list">{requirements.map((item, i) => <article><span>0{i + 1}</span><div><small>{item.eyebrow}</small><h2>{item.title}</h2></div><ul>{item.verification.map(value => <li>{value}</li>)}</ul><a href={`/requirements/${item.id}/`}>Review requirement ↗</a></article>)}</section>
 </BaseLayout>

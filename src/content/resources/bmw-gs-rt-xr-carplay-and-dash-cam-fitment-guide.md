@@ -5,8 +5,8 @@ category: Buyer Guide
 readingTime: 7 min read
 publishedDate: 2026-12-18
 featured: true
-cover: /editorial/motorcycle-carplay-cockpit-daylight-touring.webp
-coverAlt: "Adventure motorcycle cockpit in bright daylight fitted with a weatherproof CarPlay display mounted above the instrument cluster on an upper GPS bar"
+cover: /editorial/bmw-gs-oem-cradle-cockpit-daylight.webp
+coverAlt: "Bright daylight adventure motorcycle cockpit showing a 6-inch weatherproof CarPlay display snapped into an OEM-style locking cradle on the 12mm upper crossbar above the TFT cluster"
 targetBuyers: [dealers, installers, distributors]
 funnelStage: consideration
 relatedProducts: [bmw-cradle-carplay-c6, vision-pro-625, carplay-2k-bsd-display-t7, screenless-dual-dvr]

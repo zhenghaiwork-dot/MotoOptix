@@ -393,7 +393,8 @@ main{overflow:hidden}
 .button:active{transform:translateY(0) scale(.985)}
 .button-accent{box-shadow:0 8px 24px rgba(255,90,31,.24),inset 0 1px 0 rgba(255,255,255,.22)}
 .button-accent:hover{background:#f04f14;box-shadow:0 12px 30px rgba(255,90,31,.34),inset 0 1px 0 rgba(255,255,255,.28)}
-.button span,.header-cta-arrow{display:inline-block;transition:transform .26s var(--ease-out-expo)}
+.header-cta-arrow{display:inline-block;transition:transform .26s var(--ease-out-expo)}
+.button span:last-child{transition:transform .26s var(--ease-out-expo)}
 .button:hover span:last-child,.header-cta:hover .header-cta-arrow{transform:translate(2.5px,-2.5px)}
 
 /* Hero cinema framing: keep motorcycle unobstructed on desktop & visible on mobile */
@@ -423,6 +424,8 @@ main{overflow:hidden}
 .product-card:hover .product-visual img{transform:scale(1.045)}
 .product-card .product-visual small{top:14px;left:14px;font:600 10px/1 var(--font-mono,monospace);letter-spacing:.08em;color:#111312;background:rgba(244,243,238,.92);border:1px solid rgba(16,23,22,.1);padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px)}
 .product-card .product-copy{flex:1;display:flex;flex-direction:column;background:var(--surface)}
+.product-card .eyebrow-row{align-items:flex-start;gap:10px}
+.evidence-chip{white-space:nowrap;flex-shrink:0}
 .product-card .product-copy .text-link{margin-top:auto;transition:color .2s ease}
 .product-card .product-copy .text-link span{transition:transform .24s var(--ease-out-expo)}
 .product-card:hover .product-copy .text-link{color:var(--lime)}

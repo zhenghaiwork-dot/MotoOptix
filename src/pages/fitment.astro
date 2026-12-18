@@ -80,6 +80,13 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
     </div>
   </section>
 
+  <nav class="page-jump-nav" aria-label="Fitment guide sections">
+    <a href="#fitment-lookup">Model lookup (28 groups)</a>
+    <a href="#fitment-architectures">5 Cockpit architectures</a>
+    <a href="#fitment-guides">Platform guides</a>
+    <a href="#fitment-faq">Fitment FAQ</a>
+  </nav>
+
   <div class="editorial-band">
     <EditorialBanner
       src="/editorial/bmw-gs-oem-cradle-cockpit-daylight.webp"
@@ -226,7 +233,7 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
     </div>
   </section>
 
-  <section class="section fitment-matrix-section">
+  <section class="section fitment-matrix-section" id="fitment-architectures">
     <div class="section-head">
       <div>
         <p class="kicker dark"><span></span> Dealer quick-reference</p>
@@ -259,7 +266,7 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="fitment-guides">
     <div class="section-head">
       <div>
         <p class="kicker dark"><span></span> Deep-dive engineering guides</p>
@@ -290,7 +297,7 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="fitment-faq">
     <div class="section-head">
       <div>
         <p class="kicker dark"><span></span> Fitment verification FAQ</p>
@@ -300,9 +307,9 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
     </div>
 
     <div class="faq-list">
-      {fitmentFaqs.map((item) => (
-        <details class="faq-item">
-          <summary>{item.q}</summary>
+      {fitmentFaqs.map((item, i) => (
+        <details class="faq-item" open={i === 0}>
+          <summary>{item.q}<span aria-hidden="true">+</span></summary>
           <p>{item.a}</p>
         </details>
       ))}

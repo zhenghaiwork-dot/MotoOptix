@@ -1186,3 +1186,86 @@ main{overflow-x:clip;overflow-y:visible}
   .article-hw-thumb{width:84px;height:84px;padding:6px}
   .article-cta{padding:52px 18px;gap:24px}
 }
+
+/* === V26: Sitewide Page Reading Experience & Architectural Consistency === */
+/* 1. Golden-proportion page heroes (work seamlessly with top Swiss breadcrumbs) */
+.page-hero{padding:54px max(24px,calc((100vw - 1320px)/2)) 46px;border-bottom:1px solid rgba(16,23,22,.1)}
+.page-hero h1{font:600 clamp(36px,4.3vw,58px)/1.06 'Manrope';letter-spacing:-.045em;margin:18px 0 18px;max-width:22ch;text-wrap:balance}
+.page-hero>p:last-child,.page-hero>p:not(.kicker){max-width:64ch;font-size:17.5px;line-height:1.68;color:#3c433f;margin:0}
+.page-hero .hero-actions{margin-top:26px}
+
+/* 2. Refined .solution-hero across all 21 buying-path pages (kill 690px bloat, watermark & top bar) */
+.solution-hero{min-height:0;padding:58px max(24px,calc((100vw - 1320px)/2)) 62px;gap:clamp(36px,5vw,76px);align-items:center}
+.solution-hero:before{display:none}
+.solution-hero h1{font:600 clamp(34px,4vw,54px)/1.08 'Manrope';letter-spacing:-.045em;margin:16px 0 18px;text-wrap:balance}
+.solution-hero>div>p{max-width:62ch;font-size:17.5px;line-height:1.68;color:#3c433f;margin:0 0 26px}
+.solution-hero aside{min-height:0;padding:30px 32px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:#161816;justify-content:flex-start}
+.solution-hero aside:before,.solution-hero aside:after{display:none}
+.solution-hero aside small{margin-top:0;font:700 10px/1.2 'DM Sans';letter-spacing:.15em;color:var(--lime)}
+.solution-hero aside p{font-size:15.5px;line-height:1.68;color:#dfe3df;margin:14px 0 0}
+
+/* 3. Lightweight in-page jump navigation (e.g. /fitment/) */
+.page-jump-nav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:14px max(24px,calc((100vw - 1320px)/2));background:#fff;border-bottom:1px solid rgba(16,23,22,.09)}
+.page-jump-nav a{font:600 13px/1.4 'DM Sans';color:var(--muted);text-decoration:none;padding:4px 0;transition:color .18s ease}
+.page-jump-nav a:hover{color:var(--ink)}
+#fitment-architectures,#fitment-guides,#fitment-faq{scroll-margin-top:92px}
+
+/* 4. Crisp Swiss accordion styling for .faq-list (used on /fitment/) and sticky /faq/ headers */
+.faq-list{max-width:860px;border-top:1px solid rgba(16,23,22,.14)}
+.faq-item{border-bottom:1px solid rgba(16,23,22,.12)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 4px;font:600 16.5px/1.38 'Manrope';color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary span{font:400 22px/1 'DM Sans';color:var(--lime);flex-shrink:0;transition:transform .2s var(--ease-out-expo)}
+.faq-item[open] summary span{transform:rotate(45deg)}
+.faq-item p{margin:0;padding:0 36px 22px 4px;max-width:65ch;font-size:15.5px;line-height:1.72;color:#262b28}
+
+.faq-group header{position:sticky;top:102px;align-self:start}
+.faq-group details p,.path-faq-list details p{color:#262b28;font-size:15.5px;line-height:1.74;max-width:65ch}
+
+/* 5. High-contrast publication ink & tabular-nums across editorial bands, policies & tables */
+.editorial-band-head p,.truth-panel p,.principles p,.solution-list ul,.expectation-grid li{color:#262b28;line-height:1.72}
+.editorial-table,.fitment-matrix-table{font-variant-numeric:tabular-nums}
+.editorial-table th,.fitment-matrix-table th{background:#161816;color:#f5f3ed}
+.editorial-table tbody tr:hover td,.fitment-matrix-table tbody tr:hover td{background:#faf9f4}
+.fitment-note{color:#262b28;font-size:14.5px;line-height:1.65}
+
+.policy-hero{padding:56px 24px 36px;max-width:820px}
+.policy-hero h1{font:600 clamp(34px,4.2vw,52px)/1.08 'Manrope';letter-spacing:-.045em;margin:16px 0 14px}
+.policy-content{max-width:820px;padding:44px 24px 96px;counter-reset:policy-sec}
+.policy-content>p:first-child{font:500 19px/1.62 'DM Sans';color:#1c211e;padding-bottom:24px;margin-bottom:28px;border-bottom:1px solid rgba(16,23,22,.1)}
+.policy-content h2{counter-increment:policy-sec;font:600 25px/1.22 'Manrope';letter-spacing:-.03em;color:var(--ink);margin:44px 0 14px;padding-top:26px;border-top:1px solid rgba(16,23,22,.1)}
+.policy-content h2:before{content:counter(policy-sec,decimal-leading-zero);display:block;font:700 11px/1 monospace;letter-spacing:.14em;color:var(--lime);margin-bottom:8px}
+.policy-content p{font-size:16.5px;line-height:1.78;color:#262b28;max-width:65ch}
+
+/* 6. Illustrated studio product thumbnails inside .recommended cards */
+.recommended .rec-product-card{display:grid;grid-template-columns:68px minmax(0,1fr);gap:16px;align-items:center}
+.recommended .rec-product-card img{width:68px;height:68px;object-fit:contain;background:#fff;border:1px solid rgba(16,23,22,.08);border-radius:10px;padding:5px;flex-shrink:0}
+.recommended .rec-product-card>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.recommended .rec-product-card h3{margin:2px 0 4px}
+.recommended .rec-product-card:hover img{background:#fff}
+
+/* 7. Eliminate last legacy #18352d green CTA — unify .detail-cta with sitewide #161816 obsidian */
+.detail-cta{position:relative;overflow:hidden;isolation:isolate;background:#161816;color:#fff;padding:86px 24px}
+.detail-cta:before{content:'';position:absolute;inset:0;background:url('/editorial/motorcycle-workshop-acc-wiring-bench.webp') center/cover no-repeat;opacity:.14;filter:saturate(.3);pointer-events:none;z-index:-2}
+.detail-cta:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(22,24,22,.74) 0%,rgba(20,23,20,.93) 82%);pointer-events:none;z-index:-1}
+.detail-cta h2{font:600 clamp(30px,3.6vw,48px)/1.08 'Manrope';letter-spacing:-.04em;max-width:20ch;margin:16px auto 28px;color:#fff;text-wrap:balance}
+
+@media(max-width:960px){
+  .faq-group header{position:static}
+}
+@media(max-width:680px){
+  .page-hero{padding:28px 18px 28px}
+  .page-hero h1{font-size:32px;line-height:1.1}
+  .page-hero>p:last-child,.page-hero>p:not(.kicker){font-size:15.5px}
+  .solution-hero{padding:28px 18px 40px;gap:24px}
+  .solution-hero h1{font-size:30px;line-height:1.12}
+  .solution-hero>div>p{font-size:15.5px}
+  .solution-hero aside{padding:22px}
+  .page-jump-nav{padding:12px 18px;gap:6px 16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .page-jump-nav::-webkit-scrollbar{display:none}
+  .page-jump-nav a{flex:0 0 auto;white-space:nowrap}
+  .policy-hero{padding:30px 18px 24px}
+  .policy-hero h1{font-size:30px}
+  .policy-content{padding:28px 18px 64px}
+  .detail-cta{padding:58px 18px}
+}

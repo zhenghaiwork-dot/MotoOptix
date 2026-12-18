@@ -50,9 +50,13 @@ const bestForList = product.bestFor.length > 0 ? product.bestFor : product.ideal
   </section>
   <nav class="product-anchor-nav" aria-label="Product page sections"><a href="#product-details">Specifications &amp; options</a><a href="#fit-boundaries">Fit &amp; boundaries</a><a href="#buyer-checks">Verification</a><a href="#request-quote">Request quote</a><a href="#related">Related</a></nav>
   <section id="product-details" class="product-procurement">
-    <header class="procurement-intro"><p class="kicker dark"><span></span> Product details</p><h2>Everything needed<br />to shortlist this platform.</h2><p>Use the listed data to narrow the configuration. Items marked as claims or conflicts remain open until the selected sample and matching documents are reviewed.</p></header>
-    <div class="procurement-specs"><div class="procurement-subhead"><small>CORE SPECIFICATIONS</small><span>Evidence status is shown per item</span></div>{product.specifications.slice(0, 8).map((spec) => <div><span>{spec.label}</span><b>{spec.value}</b><small class={`evidence-${spec.status}`}>{spec.status.replace('-', ' ')}</small></div>)}</div>
-    <div class="procurement-configs"><div class="procurement-subhead"><small>AVAILABLE CONFIGURATIONS</small><span>Select a package, then confirm the sample</span></div>{product.configurations.map((config, index) => <article><small>0{index + 1}</small><div><h3>{config.name}</h3><p>{config.description}</p><ul>{config.attributes.map((attribute) => <li>{attribute}</li>)}</ul></div></article>)}</div>
+    <div class="procurement-top-grid">
+      <header class="procurement-intro"><p class="kicker dark"><span></span> Product details</p><h2>Everything needed to shortlist this platform.</h2><p>Use the listed data to narrow the configuration. Items marked as claims or conflicts remain open until the selected sample and matching documents are reviewed.</p></header>
+      <div class="procurement-right-stack">
+        <div class="procurement-specs"><div class="procurement-subhead"><small>CORE SPECIFICATIONS</small><span>Evidence status is shown per item</span></div>{product.specifications.slice(0, 8).map((spec) => <div><span>{spec.label}</span><b>{spec.value}</b><small class={`evidence-${spec.status}`}>{spec.status.replace('-', ' ')}</small></div>)}</div>
+        <div class="procurement-configs"><div class="procurement-subhead"><small>AVAILABLE CONFIGURATIONS</small><span>Select a package, then confirm the sample</span></div>{product.configurations.map((config, index) => <article><small>0{index + 1}</small><div><h3>{config.name}</h3><p>{config.description}</p><ul>{config.attributes.map((attribute) => <li>{attribute}</li>)}</ul></div></article>)}</div>
+      </div>
+    </div>
     <div id="fit-boundaries" class="procurement-checks">
       <article><small>RECOMMENDED OPERATING FIT</small><h3>Best for</h3><ul>{bestForList.map((x) => <li>{x}</li>)}</ul></article>
       {product.notFor.length > 0 && <article><small>EXCLUSION BOUNDARIES</small><h3>Not recommended for</h3><ul>{product.notFor.map((x) => <li>{x}</li>)}</ul></article>}

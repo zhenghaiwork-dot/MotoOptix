@@ -968,3 +968,95 @@ main{overflow-x:clip;overflow-y:visible}
   .pdp-bike-chips{grid-template-columns:1fr}
   .resource-filter-bar{padding:0 18px 22px}
 }
+
+/* === V24: Awwwards Jury Craft Polish — Header Shortlist, PDP Above-the-Fold, Zero Dock Overlap & Typographic Precision === */
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
+.header-actions .header-cta{background:var(--lime);color:var(--ink);height:40px;padding:0 16px;border-radius:10px;gap:8px;font:600 13.5px/1 'DM Sans';margin:0;white-space:nowrap;box-shadow:0 6px 18px rgba(255,90,31,.24)}
+.header-actions .header-cta:hover{background:#f04f14}
+.header-actions .header-cta span{color:var(--ink)}
+.header-shortlist-btn{appearance:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#f4f3ee;font:600 13px/1 'DM Sans';cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+.header-shortlist-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+.header-shortlist-btn b{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:700 11px/1 'DM Sans'}
+.header-shortlist-btn[data-has-items="true"]{border-color:rgba(255,90,31,.55);background:rgba(255,90,31,.16)}
+.header-shortlist-btn[data-has-items="true"] b{background:var(--lime);color:#fff}
+
+/* Compact 42x42 desktop-only Q&A circle — zero overlap over CTAs or product cards */
+.b2b-dock{right:18px;bottom:18px;gap:0}
+.b2b-dock-qa{width:42px;height:42px;padding:0;justify-content:center;border-radius:999px;background:rgba(22,24,22,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(10,12,11,.22)}
+.b2b-dock-qa:hover{background:#161816;transform:translateY(-2px)}
+.b2b-qa-panel{right:18px;bottom:70px}
+@media(max-width:960px){
+  .header-actions{gap:7px}
+  .header-actions .header-cta{height:38px;padding:0 12px;font-size:13px}
+  .header-shortlist-label{display:none}
+  .header-shortlist-btn{height:38px;padding:0 9px;gap:5px}
+}
+@media(max-width:900px){
+  .b2b-dock{display:none!important}
+}
+
+/* PDP Desktop & Mobile Above-the-Fold Proportions (CTAs + MOQ band crisp inside 1440x900) */
+.product-buy-hero{padding:36px max(24px,calc((100vw - 1320px)/2)) 68px;gap:32px 54px;align-items:start}
+.product-main-image{aspect-ratio:4/3;max-height:460px;display:flex;align-items:center;justify-content:center;padding:24px 28px}
+.product-main-image img{width:100%;height:100%;max-height:412px;object-fit:contain}
+.product-buy-panel{padding-top:6px}
+.product-buy-panel h1{font-size:clamp(32px,3.1vw,46px);line-height:1.06;letter-spacing:-.045em;margin:10px 0 14px;text-wrap:balance}
+.product-summary{font-size:15.5px;line-height:1.6;margin:0}
+.product-highlights{gap:6px;margin:16px 0 20px}
+.product-highlights span{padding:9px 13px;font-size:13px}
+.product-buy-actions{gap:10px;flex-wrap:wrap}
+.product-buy-actions .button{gap:10px;padding:13px 20px}
+.buy-expectations{margin-top:20px;padding-top:18px}
+
+/* Sticky anchor nav: hide ugly native scrollbars, eliminate peek-through seam */
+.product-anchor-nav{top:76px;background:#f4f3ee;backdrop-filter:none;border-radius:0;scrollbar-width:none;-ms-overflow-style:none}
+.product-anchor-nav::-webkit-scrollbar{display:none}
+
+/* Eliminate left-column dead void on PDP specs & configs */
+.procurement-top-grid{grid-column:1 / -1;display:grid;grid-template-columns:minmax(260px,.68fr) minmax(0,1.32fr);gap:32px 5vw;align-items:start}
+.procurement-top-grid .procurement-intro{position:sticky;top:144px;align-self:start}
+.procurement-top-grid .procurement-intro h2{text-wrap:balance;line-height:1.08}
+.procurement-right-stack{display:grid;gap:28px;min-width:0}
+
+/* Styled engineering monospace code pills inside prose & notes */
+.prose code,.procurement-notes code{font:600 12.5px/1.2 monospace;background:rgba(16,23,22,.06);border:1px solid rgba(16,23,22,.1);border-radius:6px;padding:2px 7px;color:var(--ink)}
+
+/* Product card eyebrow & heading baseline alignment across 3-column rows */
+.product-card .eyebrow-row{min-height:32px;align-items:flex-start}
+.product-card .eyebrow-row>span:first-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.product-card h3{min-height:2.45em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Shortlist Finder equal column heights & softer studio thumbnails on dark cards */
+.finder-grid{align-items:stretch}
+.finder-controls,.finder-output{height:100%}
+.finder-rec-card img{background:#f4f2eb;border-radius:10px;padding:5px}
+
+/* Higher contrast copy in .dark-section over subtle lab backdrop */
+.dark-section .value-grid p{color:#c9cdc9}
+
+/* Balanced left-aligned RFQ band CTA column */
+.product-rfq-band>div:last-child{max-width:360px;justify-self:end;width:100%}
+.product-rfq-band>div:last-child>span{text-align:left;color:#b8beb8}
+
+@media(max-width:980px){
+  .procurement-top-grid{grid-template-columns:minmax(0,1fr)}
+  .procurement-top-grid .procurement-intro{position:static}
+  .product-rfq-band>div:last-child{max-width:none;justify-self:stretch}
+}
+@media(max-width:680px){
+  .product-anchor-nav{top:70px;padding-left:18px;padding-right:18px}
+  .product-buy-hero{padding:20px 18px 44px;gap:20px}
+  .product-main-image{aspect-ratio:4/3;max-height:230px;padding:14px;border-radius:16px}
+  .product-main-image img{max-height:200px}
+  .image-note{padding:10px 0;gap:6px}
+  .product-buy-panel h1{font-size:26px;line-height:1.12}
+  .product-buy-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .product-buy-actions .button-accent{grid-column:1 / -1;width:100%}
+  .product-buy-actions .button{padding:12px 14px;font-size:13px;gap:8px;justify-content:center}
+  .collection-switcher-pills{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;width:100%;padding-bottom:2px}
+  .collection-switcher-pills::-webkit-scrollbar{display:none}
+  .collection-switcher-pills a{flex:0 0 auto;white-space:nowrap}
+  .pdp-bike-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pdp-bike-chip{padding:10px 11px}
+  .pdp-bike-chip b{font-size:13px}
+}

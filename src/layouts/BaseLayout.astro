@@ -91,8 +91,15 @@ const currentPath = Astro.url.pathname;
         </details>
         <a href="/about/" class:list={{ 'is-nav-active': currentPath.startsWith('/about') }}>About</a>
       </nav>
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
-      <a class="button button-small header-cta" href="/contact/?source=header&placement=nav-cta"><span class="header-cta-desktop">Request pricing</span><span class="header-cta-mobile">Get quote</span><span class="header-cta-arrow" aria-hidden="true">↗</span></a>
+      <div class="header-actions">
+        <button type="button" class="header-shortlist-btn" data-shortlist-open aria-expanded="false" aria-controls="b2b-shortlist-drawer" data-has-items="false" aria-label="Open inquiry shortlist">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+          <span class="header-shortlist-label">Shortlist</span>
+          <b data-shortlist-count>0</b>
+        </button>
+        <a class="button button-small header-cta" href="/contact/?source=header&placement=nav-cta"><span class="header-cta-desktop">Request pricing</span><span class="header-cta-mobile">Get quote</span><span class="header-cta-arrow" aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
+      </div>
     </header>
     <main id="main">
       {breadcrumbs && breadcrumbs.length > 1 && (

@@ -12,12 +12,44 @@ const base = Astro.site?.href || Astro.url.origin;
 <BaseLayout title="Request Wholesale Pricing" description="Tell MotoOptix your target market, quantity and motorcycle camera requirements to receive a focused product shortlist." breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact/' }]}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(contactPageSchema(site.email, base))}></script>
   <section class="contact-layout">
-    <div><p class="kicker dark"><span></span> Start with your buying brief</p><h1>Request Motorcycle Dash Cam<br /><em>Wholesale Pricing.</em></h1><p>Tell us where you sell, how many units you are evaluating and what cannot be compromised. We will use that to narrow down suitable configurations.</p><p class="contact-intent-note" hidden data-sample-intent>You selected a sample request. The form is pre-set for 1–3 samples; add the checks you need completed before a wider order.</p><div class="contact-note"><b>What happens next</b><ol><li>We review your market and requirements.</li><li>We identify a small set of suitable configurations.</li><li>Specifications, sample price and branding MOQ are confirmed.</li></ol></div>{whatsappUrl && <a class="contact-direct-link" href={whatsappUrl} rel="noopener noreferrer">Discuss this RFQ on WhatsApp ↗</a>}</div>
+    <div>
+      <p class="kicker dark"><span></span> Start with your buying brief</p>
+      <h1>Request Motorcycle Dash Cam<br /><em>Wholesale Pricing.</em></h1>
+      <p>Tell us where you sell, how many units you are evaluating and what cannot be compromised. We will use that to narrow down suitable configurations.</p>
+      <p class="contact-intent-note" hidden data-sample-intent>You selected a sample request. The form is pre-set for 1–3 samples; add the checks you need completed before a wider order.</p>
+
+      <div class="contact-expectations">
+        <div><small>TYPICAL REPLY</small><b>1–2 business days</b></div>
+        <div><small>SAMPLE PATH</small><b>1–3 paid units supported</b></div>
+        <div><small>DELIVERABLE</small><b>2–3 matched SKUs + open checks</b></div>
+      </div>
+
+      <div class="contact-note">
+        <b>What happens next</b>
+        <ol>
+          <li>We review your market, target bike mix and non-negotiable features.</li>
+          <li>We return a focused 2–3 model shortlist with honest supplier-listed status.</li>
+          <li>Sample price, compliance scope and optional branding MOQ are confirmed before order.</li>
+        </ol>
+      </div>
+
+      <div class="contact-direct-box">
+        <small>PREFER DIRECT EMAIL?</small>
+        <div class="contact-email-row">
+          <code>{site.email}</code>
+          <button type="button" class="b2b-inline-copy" data-copy-email={site.email}>Copy email</button>
+        </div>
+        {whatsappUrl && <a class="contact-direct-link" href={whatsappUrl} rel="noopener noreferrer">Discuss this RFQ on WhatsApp ↗</a>}
+      </div>
+    </div>
+
     <form class="rfq-form" action={formEndpoint} method="post" enctype={usesMailClient ? 'text/plain' : 'application/x-www-form-urlencoded'} data-rfq-form>
       <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <input type="hidden" name="subject" value="New MotoOptix buying brief" />
       <input type="hidden" name="solution_interest" value="" />
       <input type="hidden" name="inquiry_intent" value="pricing" />
+      <input type="hidden" name="shortlist_models" value="" />
+      <input type="hidden" name="selected_scope" value="" />
       <input type="hidden" name="inquiry_source" value="" />
       <input type="hidden" name="cta_placement" value="" />
       <input type="hidden" name="model_mpn" value="" />
@@ -27,25 +59,97 @@ const base = Astro.site?.href || Astro.url.origin;
       <input type="hidden" name="utm_source" value="" />
       <input type="hidden" name="utm_medium" value="" />
       <input type="hidden" name="utm_campaign" value="" />
-      <div class="field-row"><label>Your name<input name="name" autocomplete="name" required /></label><label>Business email<input type="email" name="email" autocomplete="email" required /></label></div>
-      <label>Company / business <small>(optional)</small><input name="company" autocomplete="organization" /></label>
-      <div class="field-row"><label>Buyer type <small>(optional)</small><select name="buyer_type"><option value="">Select one</option><option>Distributor / importer</option><option>Accessory brand</option><option>Installer / dealer</option><option>Delivery / local fleet</option><option>Other business buyer</option></select></label><label>Estimated quantity <small>(optional)</small><select name="quantity"><option value="">Select range</option><option>1–3 samples</option><option>10–49 units</option><option>50–199 units</option><option>200+ units</option></select></label></div>
-      <label>Product interest<select name="product"><option value="">Not sure — recommend a product</option>{products.map(item => <option value={item.id} data-mpn={item.code}>{item.name} · {item.code}</option>)}</select></label>
-      <label>Market and must-have requirements<textarea name="requirements" rows="6" required placeholder="Target country, required features, price position, logo or packaging needs..."></textarea></label>
+
+      <div class="rfq-intent-bar" role="group" aria-label="Select inquiry type">
+        <button type="button" class="is-active" data-intent-btn="pricing">Wholesale Pricing</button>
+        <button type="button" data-intent-btn="sample">Order 1–3 Samples</button>
+        <button type="button" data-intent-btn="oem">Light Private Label</button>
+      </div>
+
+      <div class="rfq-shortlist-box" hidden data-rfq-shortlist>
+        <div class="rfq-shortlist-head">
+          <small>YOUR SHORTLIST (<span data-rfq-shortlist-count>0</span> MODELS ATTACHED)</small>
+          <button type="button" data-rfq-shortlist-edit>Edit shortlist</button>
+        </div>
+        <ul data-rfq-shortlist-items></ul>
+      </div>
+
+      <div class="field-row">
+        <label>Your name<input name="name" autocomplete="name" required /></label>
+        <label>Business email<input type="email" name="email" autocomplete="email" required /></label>
+      </div>
+      <div class="field-row">
+        <label>Company / business <small>(optional)</small><input name="company" autocomplete="organization" /></label>
+        <label>Target country / market <small>(optional)</small><input name="market" placeholder="e.g. US, UK, Germany, Australia" /></label>
+      </div>
+      <div class="field-row">
+        <label>Buyer type <small>(optional)</small><select name="buyer_type"><option value="">Select one</option><option>Distributor / importer</option><option>Accessory brand</option><option>Installer / dealer</option><option>Delivery / local fleet</option><option>Other business buyer</option></select></label>
+        <label>Estimated quantity <small>(optional)</small><select name="quantity"><option value="">Select range</option><option>1–3 samples</option><option>10–49 units</option><option>50–199 units</option><option>200+ units</option></select></label>
+      </div>
+
+      <label>Primary product interest <small>(optional if using shortlist above)</small>
+        <select name="product">
+          <option value="">Not sure — recommend a product</option>
+          {products.map(item => <option value={item.id} data-mpn={item.code}>{item.name} · {item.code}</option>)}
+        </select>
+      </label>
+
+      <div class="rfq-dynamic-scope" data-scope-group="pricing">
+        <small>OPTIONAL WHOLESALE DETAILS</small>
+        <div class="rfq-check-pills">
+          <label><input type="checkbox" value="Quote 3-5% spare cables & mounts" data-scope-opt /><span>Include 3–5% spare cables &amp; mounts</span></label>
+          <label><input type="checkbox" value="Confirm destination CE/FCC/RED compliance docs" data-scope-opt /><span>Destination CE / FCC / RED check</span></label>
+          <label><input type="checkbox" value="Mixed-SKU dealer starter batch" data-scope-opt /><span>Mixed-SKU starter batch</span></label>
+        </div>
+      </div>
+
+      <div class="rfq-dynamic-scope" data-scope-group="sample" hidden>
+        <small>WHAT DO YOU WANT TO VERIFY ON YOUR SAMPLE? (OPTIONAL)</small>
+        <div class="rfq-check-pills">
+          <label><input type="checkbox" value="Outdoor midday sunlight legibility" data-scope-opt /><span>Midday sunlight readability</span></label>
+          <label><input type="checkbox" value="Raw daytime & night footage files" data-scope-opt /><span>Raw night footage quality</span></label>
+          <label><input type="checkbox" value="ACC wiring & mount dimensions" data-scope-opt /><span>ACC harness &amp; mount fit</span></label>
+          <label><input type="checkbox" value="Compliance report copies" data-scope-opt /><span>Compliance document copies</span></label>
+        </div>
+      </div>
+
+      <div class="rfq-dynamic-scope" data-scope-group="oem" hidden>
+        <small>LIGHT PRIVATE-LABEL LAYERS NEEDED (OPTIONAL)</small>
+        <div class="rfq-check-pills">
+          <label><input type="checkbox" value="Custom startup boot logo" data-scope-opt /><span>Startup boot logo</span></label>
+          <label><input type="checkbox" value="Housing silkscreen / laser mark" data-scope-opt /><span>Housing logo mark</span></label>
+          <label><input type="checkbox" value="Branded retail box or sleeve" data-scope-opt /><span>Retail box / sleeve</span></label>
+          <label><input type="checkbox" value="Localized manual & SKU barcode" data-scope-opt /><span>Localized manual &amp; barcodes</span></label>
+        </div>
+      </div>
+
+      <label>Requirements &amp; bike mix<textarea name="requirements" rows="5" required placeholder="Share bike models (e.g. BMW GS, ADV, scooters), must-have features (CarPlay, 2K, BSD, 4G, TPMS), or questions..."></textarea></label>
       <label class="consent-field"><input type="checkbox" name="privacy_consent" value="yes" required /><span>I agree that MotoOptix may use these details to respond to this request, as described in the <a href="/privacy/">Privacy Policy</a>.</span></label>
-      <button class="button" type="submit">Send buying brief ↗</button><small>{usesMailClient ? 'Preview mode: submission opens your email application. Set PUBLIC_FORM_ENDPOINT before launch to enable direct delivery.' : 'Your information is used only to assess and respond to this business request.'} We normally reply within 1–2 business days with a focused shortlist, open specification questions and sample next steps. Review the <a href="/faq/">Buyer FAQ</a>.</small>
+
+      <div class="rfq-submit-row">
+        <button class="button button-accent" type="submit" data-rfq-submit>Send buying brief ↗</button>
+        <button class="button button-ghost" type="button" data-rfq-copy-brief>Copy brief for Email / WhatsApp</button>
+      </div>
+      <p class="rfq-copy-status" role="status" aria-live="polite" hidden data-rfq-copy-status></p>
+      <small>{usesMailClient ? 'Direct email preview: submitting opens your email client, or click "Copy brief" above to paste straight into Gmail, Outlook or WhatsApp.' : 'Your information is used only to assess and respond to this business request.'} We normally reply within 1–2 business days. Review the <a href="/faq/">Buyer FAQ</a>.</small>
     </form>
   </section>
+
   <script is:inline>
     const rfqForm = document.querySelector('[data-rfq-form]');
     if (rfqForm instanceof HTMLFormElement) {
+      const DRAFT_KEY = 'mo_rfq_draft_v1';
       const params = new URLSearchParams(window.location.search);
       let attr = {};
       try { attr = JSON.parse(sessionStorage.getItem('mo_attr_v1') || '{}'); } catch { attr = {}; }
+
       const setField = (name, value) => {
         const field = rfqForm.elements.namedItem(name);
-        if (field instanceof HTMLInputElement) field.value = value;
+        if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) {
+          field.value = value;
+        }
       };
+
       setField('source_page', attr.last_page || document.referrer || window.location.pathname);
       setField('landing_page', attr.landing_page || window.location.pathname);
       setField('inquiry_source', params.get('source') || attr.source || 'direct');
@@ -53,6 +157,16 @@ const base = Astro.site?.href || Astro.url.origin;
       setField('submitted_at', new Date().toISOString());
       ['utm_source', 'utm_medium', 'utm_campaign'].forEach(name => setField(name, params.get(name) || attr[name] || ''));
       setField('solution_interest', params.get('solution') || '');
+
+      // Restore draft fields before URL overrides
+      try {
+        const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || '{}');
+        ['name', 'email', 'company', 'market', 'buyer_type', 'quantity', 'requirements'].forEach((k) => {
+          if (draft[k] && !params.get(k)) setField(k, draft[k]);
+        });
+      } catch { /* ignore */ }
+
+      // Product prefill by slug, MPN, or trailing token
       const requestedProduct = params.get('product') || attr.product || '';
       const requestedModel = (params.get('model') || attr.model || '').toUpperCase();
       const productField = rfqForm.elements.namedItem('product');
@@ -74,17 +188,171 @@ const base = Astro.site?.href || Astro.url.origin;
           setField('model_mpn', sel?.dataset.mpn || '');
         });
       }
-      const intent = params.get('intent') === 'sample' ? 'sample' : 'pricing';
-      setField('inquiry_intent', intent);
-      if (intent === 'sample') {
-        setField('subject', 'New MotoOptix sample request');
-        const quantityField = rfqForm.elements.namedItem('quantity');
-        if (quantityField instanceof HTMLSelectElement) quantityField.value = '1–3 samples';
-        document.querySelector('[data-sample-intent]')?.removeAttribute('hidden');
-        const submitButton = rfqForm.querySelector('button[type="submit"]');
-        if (submitButton) submitButton.textContent = 'Send sample request ↗';
-      }
-      rfqForm.addEventListener('submit', () => setField('submitted_at', new Date().toISOString()));
+
+      // Dynamic 3-mode intent switcher
+      const intentBtns = [...rfqForm.querySelectorAll('[data-intent-btn]')];
+      const scopeGroups = [...rfqForm.querySelectorAll('[data-scope-group]')];
+      const sampleNote = document.querySelector('[data-sample-intent]');
+      const submitBtn = rfqForm.querySelector('[data-rfq-submit]');
+      const quantityField = rfqForm.elements.namedItem('quantity');
+
+      const applyIntent = (mode) => {
+        const safeMode = ['pricing', 'sample', 'oem'].includes(mode) ? mode : 'pricing';
+        setField('inquiry_intent', safeMode);
+        intentBtns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-intent-btn') === safeMode));
+        scopeGroups.forEach(g => { g.hidden = g.getAttribute('data-scope-group') !== safeMode; });
+        if (sampleNote) sampleNote.hidden = safeMode !== 'sample';
+        if (safeMode === 'sample') {
+          setField('subject', 'New MotoOptix sample request');
+          if (quantityField instanceof HTMLSelectElement && !quantityField.value) quantityField.value = '1–3 samples';
+          if (submitBtn) submitBtn.textContent = 'Send sample request ↗';
+        } else if (safeMode === 'oem') {
+          setField('subject', 'New MotoOptix private-label RFQ');
+          if (submitBtn) submitBtn.textContent = 'Send private-label brief ↗';
+        } else {
+          setField('subject', 'New MotoOptix wholesale pricing brief');
+          if (submitBtn) submitBtn.textContent = 'Send buying brief ↗';
+        }
+      };
+
+      intentBtns.forEach(btn => btn.addEventListener('click', () => applyIntent(btn.getAttribute('data-intent-btn') || 'pricing')));
+      const initialIntent = params.get('intent') === 'sample' ? 'sample' : params.get('intent') === 'oem' ? 'oem' : 'pricing';
+      applyIntent(initialIntent);
+
+      // Sync multi-model shortlist from localStorage widget
+      const slBox = rfqForm.querySelector('[data-rfq-shortlist]');
+      const slCount = rfqForm.querySelector('[data-rfq-shortlist-count]');
+      const slList = rfqForm.querySelector('[data-rfq-shortlist-items]');
+      const slEdit = rfqForm.querySelector('[data-rfq-shortlist-edit]');
+
+      const syncShortlist = () => {
+        const sl = window.MotoShortlist ? window.MotoShortlist.getState() : { items: [], addons: {} };
+        const items = sl.items || [];
+        if (slBox) slBox.hidden = items.length === 0;
+        if (slCount) slCount.textContent = String(items.length);
+        if (slList) {
+          slList.innerHTML = '';
+          items.forEach((it) => {
+            const li = document.createElement('li');
+            const span = document.createElement('span');
+            const b = document.createElement('b');
+            b.textContent = it.code;
+            const em = document.createElement('em');
+            em.textContent = ` (${it.qty || '1–3 samples'})`;
+            span.append(b, document.createTextNode(' ' + it.name), em);
+            li.appendChild(span);
+            const rm = document.createElement('button');
+            rm.type = 'button';
+            rm.textContent = '×';
+            rm.setAttribute('aria-label', `Remove ${it.name}`);
+            rm.addEventListener('click', () => window.MotoShortlist?.remove(it.slug));
+            li.appendChild(rm);
+            slList.appendChild(li);
+          });
+        }
+        setField('shortlist_models', items.map(i => `${i.code} (${i.name}, ${i.qty || '1–3 samples'})`).join('; '));
+        if (items.length > 0 && productField instanceof HTMLSelectElement && !productField.value) {
+          const firstOpt = [...productField.options].find(o => o.value === items[0].slug);
+          if (firstOpt) {
+            productField.value = firstOpt.value;
+            setField('model_mpn', firstOpt.dataset.mpn || items[0].code);
+          }
+        }
+        if (sl.addons?.oemLogo && !params.get('intent')) applyIntent('oem');
+      };
+
+      slEdit?.addEventListener('click', () => window.MotoShortlist?.openDrawer());
+      window.addEventListener('mo:shortlist-change', syncShortlist);
+      syncShortlist();
+
+      // Track selected optional scope pills + draft persistence
+      const collectScope = () => {
+        const active = [...rfqForm.querySelectorAll('[data-scope-opt]:checked')].map(el => el.value);
+        setField('selected_scope', active.join('; '));
+        return active;
+      };
+
+      const saveDraft = () => {
+        try {
+          const data = {};
+          ['name', 'email', 'company', 'market', 'buyer_type', 'quantity', 'requirements'].forEach((k) => {
+            const f = rfqForm.elements.namedItem(k);
+            if (f && 'value' in f) data[k] = f.value;
+          });
+          sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        } catch { /* ignore */ }
+      };
+
+      rfqForm.addEventListener('input', saveDraft);
+      rfqForm.addEventListener('change', () => { collectScope(); saveDraft(); });
+
+      // 1-Click Copy Structured RFQ Brief (Email / WhatsApp fallback)
+      const copyBriefBtn = rfqForm.querySelector('[data-rfq-copy-brief]');
+      const copyStatus = rfqForm.querySelector('[data-rfq-copy-status]');
+
+      const buildFullBrief = () => {
+        const val = (n) => {
+          const f = rfqForm.elements.namedItem(n);
+          return f && 'value' in f ? String(f.value).trim() : '';
+        };
+        const sl = window.MotoShortlist ? window.MotoShortlist.getState() : { items: [] };
+        const selProduct = productField instanceof HTMLSelectElement && productField.selectedOptions[0]?.value
+          ? productField.selectedOptions[0].textContent?.trim()
+          : '';
+        const scope = collectScope();
+        const lines = [
+          'MotoOptix Buying Brief',
+          '======================',
+          `Intent: ${val('inquiry_intent').toUpperCase()}`,
+          val('name') ? `Name: ${val('name')}` : '',
+          val('email') ? `Business Email: ${val('email')}` : '',
+          val('company') ? `Company: ${val('company')}` : '',
+          val('market') ? `Target Market: ${val('market')}` : '',
+          val('buyer_type') ? `Buyer Type: ${val('buyer_type')}` : '',
+          val('quantity') ? `Estimated Quantity: ${val('quantity')}` : '',
+          sl.items.length
+            ? `Shortlist Models:\n${sl.items.map((i, idx) => `  ${idx + 1}. ${i.name} [${i.code}] (${i.qty || '1–3 samples'})`).join('\n')}`
+            : (selProduct ? `Primary Product: ${selProduct}` : ''),
+          scope.length ? `Selected Options: ${scope.join(' | ')}` : '',
+          val('requirements') ? `\nRequirements:\n${val('requirements')}` : '',
+          `\nSource Page: ${val('source_page')}`,
+        ].filter(Boolean);
+        return lines.join('\n');
+      };
+
+      copyBriefBtn?.addEventListener('click', async () => {
+        const text = buildFullBrief();
+        try {
+          await navigator.clipboard.writeText(text);
+          if (copyStatus) {
+            copyStatus.textContent = 'Buying brief copied — paste directly into your email app or WhatsApp.';
+            copyStatus.hidden = false;
+          }
+          copyBriefBtn.textContent = 'Brief copied ✓';
+          window.setTimeout(() => { copyBriefBtn.textContent = 'Copy brief for Email / WhatsApp'; }, 2600);
+        } catch {
+          if (copyStatus) {
+            copyStatus.textContent = 'Clipboard unavailable in this browser — please copy from the requirements box.';
+            copyStatus.hidden = false;
+          }
+        }
+      });
+
+      document.querySelector('[data-copy-email]')?.addEventListener('click', async (event) => {
+        const btn = event.currentTarget;
+        if (!(btn instanceof HTMLButtonElement)) return;
+        const email = btn.dataset.copyEmail || '';
+        try {
+          await navigator.clipboard.writeText(email);
+          btn.textContent = 'Copied ✓';
+          window.setTimeout(() => { btn.textContent = 'Copy email'; }, 2000);
+        } catch { /* ignore */ }
+      });
+
+      rfqForm.addEventListener('submit', () => {
+        collectScope();
+        setField('submitted_at', new Date().toISOString());
+      });
     }
   </script>
 </BaseLayout>

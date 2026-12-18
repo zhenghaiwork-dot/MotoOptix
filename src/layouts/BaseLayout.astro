@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site } from '../data/site';
 import { websiteSchema, breadcrumbSchema, type Crumb } from '../lib/schema';
+import ShortlistWidget from '../components/ShortlistWidget.astro';
 
 interface Props {
   title: string;
@@ -146,6 +147,7 @@ const currentPath = Astro.url.pathname;
         <span>Inquiry</span>
       </a>
     </nav>
+    <ShortlistWidget />
     <script is:inline>
       const toggle = document.querySelector('.menu-toggle');
       const nav = document.querySelector('#main-nav');

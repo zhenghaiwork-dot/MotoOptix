@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
+import ShortlistFinder from '../components/ShortlistFinder.astro';
 import { getProducts } from '../lib/products';
 const products = await getProducts();
 const featuredProducts = products.filter((product) => product.featured).slice(0, 6);
@@ -38,6 +39,8 @@ const featuredProducts = products.filter((product) => product.featured).slice(0,
     {featuredProducts.map(product => <ProductCard product={product} />)}
   </section>
 
+  <ShortlistFinder products={products} />
+
   <section class="decision-section">
     <div class="decision-heading"><p class="kicker dark"><span></span> Category decision guide</p><h2>Start with the buying job.<br />Then choose the hardware.</h2><p>These are platform directions, not invented fixed specifications. The final model, evidence pack and quotation follow sample selection.</p></div>
     <div class="decision-table" role="table" aria-label="Motorcycle camera product category comparison">
@@ -69,7 +72,7 @@ const featuredProducts = products.filter((product) => product.featured).slice(0,
   </section>
 
   <section class="proof-section">
-    <div class="proof-copy"><p class="kicker"><span></span> Evidence before adjectives</p><h2>We separate what is<br />listed, checked and approved.</h2><p>A 1688 listing is a lead—not proof. Product pages remain reference platforms until the chosen sample and supplier documents support a claim.</p><a class="button button-accent" href="/quality/">See the verification gates <span>↗</span></a></div>
+    <div class="proof-copy"><p class="kicker"><span></span> Evidence before adjectives</p><h2>We separate what is<br />listed, checked and approved.</h2><p>A factory marketplace listing is a lead—not proof. Product pages remain reference platforms until the chosen sample and supplier documents support a claim.</p><a class="button button-accent" href="/quality/">See the verification gates <span>↗</span></a></div>
     <ol class="proof-ladder">
       <li><span>01</span><div><small>DISCOVERY</small><h3>Supplier-listed</h3><p>Useful for building questions, never presented as verified fact.</p></div></li>
       <li><span>02</span><div><small>SAMPLE</small><h3>Sample-checked</h3><p>Configuration, operation and installation details recorded.</p></div></li>

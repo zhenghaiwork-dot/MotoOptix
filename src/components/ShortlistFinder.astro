@@ -1,0 +1,248 @@
+---
+import { productImageUrl, type ProductPlatform } from '../lib/products';
+
+interface Props {
+  products: ProductPlatform[];
+}
+
+const { products } = Astro.props;
+const catalogData = products.map((p) => ({
+  slug: p.id,
+  code: p.code,
+  name: p.name,
+  type: p.type,
+  category: p.category,
+  channels: p.channels,
+  powerFormat: p.powerFormat,
+  features: p.features,
+  oemCapable: /oem/i.test(p.oemOdm) && !/ready-stock/i.test(p.oemOdm),
+  image: productImageUrl(p.id),
+  summary: p.summary,
+}));
+---
+<section id="shortlist-finder" class="finder-section" data-shortlist-finder>
+  <div class="finder-head">
+    <p class="kicker dark"><span></span> 30-second hardware selector</p>
+    <h2>Not sure which 2–3 samples to order?</h2>
+    <p>Pick your motorcycle channel, primary job, and starting stage. Get a matched sample shortlist plus the exact wiring, storage, or compliance companions to check before ordering.</p>
+  </div>
+
+  <div class="finder-grid">
+    <div class="finder-controls">
+      <div class="finder-step" data-finder-group="bike">
+        <small>01 · TARGET BIKE / CHANNEL</small>
+        <div class="finder-pills">
+          <button type="button" class="is-active" data-val="street">Street, Touring &amp; ADV</button>
+          <button type="button" data-val="bmw">BMW OEM Nav Cradle</button>
+          <button type="button" data-val="scooter">Urban &amp; E-Scooters</button>
+          <button type="button" data-val="fleet">Delivery &amp; Rental Fleets</button>
+        </div>
+      </div>
+
+      <div class="finder-step" data-finder-group="job">
+        <small>02 · PRIMARY BUYING JOB</small>
+        <div class="finder-pills">
+          <button type="button" class="is-active" data-val="carplay-dvr">CarPlay + Dual Camera</button>
+          <button type="button" data-val="display-only">Display-Only Navigation</button>
+          <button type="button" data-val="hidden-dvr">Hidden Dual DVR (No Screen)</button>
+          <button type="button" data-val="wearable">Zero-Wiring Helmet / Bar Cam</button>
+        </div>
+      </div>
+
+      <div class="finder-step" data-finder-group="stage">
+        <small>03 · STARTING PROGRAM</small>
+        <div class="finder-pills">
+          <button type="button" class="is-active" data-val="sample">1–3 Paid Samples</button>
+          <button type="button" data-val="wholesale">Dealer / Workshop Batch</button>
+          <button type="button" data-val="oem">Light Private Label (OEM)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="finder-output">
+      <div class="finder-output-head">
+        <small>RECOMMENDED SAMPLE SHORTLIST</small>
+        <span data-finder-tag>Matched to your selection</span>
+      </div>
+      <div class="finder-cards" data-finder-cards></div>
+      <div class="finder-companions">
+        <small>PRE-ORDER COMPANIONS &amp; CHECKS</small>
+        <ul data-finder-checks></ul>
+      </div>
+      <div class="finder-actions">
+        <button type="button" class="button button-accent" data-finder-add-all>Add recommended kit to shortlist <span>+</span></button>
+        <a class="button button-ghost" href="/contact/?source=finder&placement=result-cta" data-finder-rfq>Go straight to RFQ <span>↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" data-finder-catalog set:html={JSON.stringify(catalogData)}></script>
+  <script is:inline>
+    (() => {
+      document.querySelectorAll('[data-shortlist-finder]').forEach((root) => {
+        const dataEl = root.querySelector('[data-finder-catalog]');
+        if (!dataEl) return;
+        const catalog = JSON.parse(dataEl.textContent || '[]');
+        const bySlug = Object.fromEntries(catalog.map(p => [p.slug, p]));
+
+        const state = { bike: 'street', job: 'carplay-dvr', stage: 'sample' };
+        const cardsEl = root.querySelector('[data-finder-cards]');
+        const checksEl = root.querySelector('[data-finder-checks]');
+        const tagEl = root.querySelector('[data-finder-tag]');
+        const addAllBtn = root.querySelector('[data-finder-add-all]');
+        const rfqLink = root.querySelector('[data-finder-rfq]');
+
+        const pickRecommendation = () => {
+          let slugs;
+          let note;
+          let checks;
+
+          if (state.bike === 'bmw') {
+            slugs = state.job === 'carplay-dvr'
+              ? ['bmw-cradle-carplay-c6', 'vision-pro-625', 'carplay-2k-bsd-display-t7']
+              : ['bmw-cradle-carplay-c6', 'touring-display-7'];
+            note = 'BMW OEM 16-pin cradle & touring fit';
+            checks = [
+              'Confirm factory BMW 16-pin Navigation Preparation cradle on target model years (C6 snaps straight in with Wonder Wheel control)',
+              'For full front/rear camera recording on BMW bikes, compare M8D or T7 wired via switched auxiliary power / CAN-bus hub',
+            ];
+          } else if (state.bike === 'fleet') {
+            slugs = state.job === 'carplay-dvr'
+              ? ['4g-fleet-dual-dvr-se7', 'android-4g-carplay-dvr-m23', 'screenless-dual-dvr']
+              : ['screenless-dual-dvr', '4g-fleet-dual-dvr-se7'];
+            note = 'Low-touch fleet durability & 4G/ACC telemetry';
+            checks = [
+              'Use true switched 12V ACC ignition power with supercapacitor hosts (SE3) to prevent overnight battery drain',
+              'Pair every DVR with genuine high-endurance U3/V30 microSD cards and hold 3–5% spare rear camera cables',
+              'Confirm destination 4G LTE carrier bands on sample before deploying SE7 or M23',
+            ];
+          } else if (state.bike === 'scooter') {
+            if (state.job === 'display-only') {
+              slugs = ['detachable-56-smart-display', 'mini-dvr-d8'];
+              note = 'Quick-detach urban cockpit & commuter cam';
+            } else if (state.job === 'hidden-dvr') {
+              slugs = ['screenless-dual-dvr', 'compact-camera-mt100', 'mini-dvr-d8'];
+              note = 'Compact under-seat & mirror-stalk scooter recording';
+            } else {
+              slugs = ['helmet-wifi-camera-c9', 'compact-camera-mt100', 'mini-dvr-d8'];
+              note = 'Zero-wiring e-scooter & mirror-stalk commuter fit';
+            }
+            checks = [
+              'Electric scooters lack a 12V ACC fuse box—use battery/Type-C C9 or 5V USB MT100/D8',
+              'On 50–300cc gas scooters (5Ah–7Ah YTZ7S battery), wire SE3 strictly to switched ACC and confirm 8–10 mm mirror-stalk mounts',
+            ];
+          } else {
+            // street / touring / ADV
+            if (state.job === 'carplay-dvr') {
+              slugs = ['vision-pro-625', 'carplay-2k-bsd-display-t7', 'android-4g-carplay-dvr-m23'];
+              note = 'Flagship 6.25" dual-camera CarPlay + BSD/2K';
+            } else if (state.job === 'display-only') {
+              slugs = ['detachable-56-smart-display', 'touring-display-7', 'bmw-cradle-carplay-c6'];
+              note = 'Fast 5-minute install CarPlay screens (no camera wiring)';
+            } else if (state.job === 'hidden-dvr') {
+              slugs = ['screenless-dual-dvr', '4g-fleet-dual-dvr-se7'];
+              note = 'Concealed under-seat dual 1080P recording';
+            } else {
+              slugs = ['helmet-wifi-camera-c9', 'helmet-dual-camera-c20', 'compact-camera-mt100'];
+              note = 'Zero-wiring helmet & portable camera retail tier';
+            }
+            checks = [
+              'Test screen readability outdoors at midday with polarized sunglasses before approving display stock',
+              'Plan high-endurance U3/V30 microSD cards and switched 12V ACC Add-A-Fuse taps for hardwired units',
+            ];
+          }
+
+          if (state.stage === 'oem') {
+            checks.push('Quote boot-screen logo, housing mark, retail box sleeve, and localized manual as separate MOQ layers (OEM-capable: M560, M782, M8D, C6, SE3, C9)');
+          } else if (state.stage === 'wholesale') {
+            checks.push('Add a 3–5% spare-parts buffer (power harnesses, mounts, rear lenses) and confirm destination CE / FCC / RED documents');
+          } else {
+            checks.push('Order 1–3 paid unbranded samples first—verify raw night footage, dual-Bluetooth helmet audio, and mount retention');
+          }
+
+          if (slugs.some(s => s === 'helmet-wifi-camera-c9' || s === 'helmet-dual-camera-c20')) {
+            checks.push('Confirm current UN38.3 / MSDS lithium-battery transport paperwork for air freight on C9 / C20');
+          }
+
+          return {
+            items: slugs.map(s => bySlug[s]).filter(Boolean).slice(0, 3),
+            note,
+            checks,
+          };
+        };
+
+        let currentRec = pickRecommendation();
+
+        const render = () => {
+          currentRec = pickRecommendation();
+          if (tagEl) tagEl.textContent = currentRec.note;
+          if (cardsEl) {
+            cardsEl.innerHTML = '';
+            currentRec.items.forEach((p) => {
+              const card = document.createElement('a');
+              card.className = 'finder-rec-card';
+              card.href = `/products/${p.slug}/`;
+              const img = document.createElement('img');
+              img.src = p.image;
+              img.alt = p.name;
+              img.width = 72;
+              img.height = 72;
+              img.loading = 'lazy';
+              const body = document.createElement('div');
+              const code = document.createElement('small');
+              code.textContent = p.code + ' · ' + p.type;
+              const title = document.createElement('strong');
+              title.textContent = p.name;
+              body.append(code, title);
+              const arrow = document.createElement('span');
+              arrow.textContent = '→';
+              card.append(img, body, arrow);
+              cardsEl.appendChild(card);
+            });
+          }
+          if (checksEl) {
+            checksEl.innerHTML = '';
+            currentRec.checks.forEach((c) => {
+              const li = document.createElement('li');
+              li.textContent = c;
+              checksEl.appendChild(li);
+            });
+          }
+          if (rfqLink && currentRec.items[0]) {
+            const intentParam = state.stage === 'sample' ? '&intent=sample' : state.stage === 'oem' ? '&intent=oem' : '';
+            rfqLink.href = `/contact/?source=finder&placement=result-cta&product=${encodeURIComponent(currentRec.items[0].slug)}&model=${encodeURIComponent(currentRec.items[0].code)}${intentParam}`;
+          }
+        };
+
+        root.querySelectorAll('[data-finder-group]').forEach((group) => {
+          const key = group.getAttribute('data-finder-group');
+          group.querySelectorAll('button[data-val]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              group.querySelectorAll('button').forEach(b => b.classList.remove('is-active'));
+              btn.classList.add('is-active');
+              if (key) state[key] = btn.getAttribute('data-val') || '';
+              render();
+            });
+          });
+        });
+
+        addAllBtn?.addEventListener('click', () => {
+          if (!window.MotoShortlist || !currentRec.items.length) return;
+          const qtyLabel = state.stage === 'sample' ? '1–3 samples' : state.stage === 'wholesale' ? '10–49 units' : '50–199 units';
+          window.MotoShortlist.addMany(
+            currentRec.items.map(p => ({ slug: p.slug, code: p.code, name: p.name, qty: qtyLabel })),
+            {
+              samples: state.stage === 'sample',
+              spares: state.stage === 'wholesale',
+              oemLogo: state.stage === 'oem',
+              complianceDocs: state.stage !== 'sample',
+            }
+          );
+          window.MotoShortlist.openDrawer();
+        });
+
+        render();
+      });
+    })();
+  </script>
+</section>

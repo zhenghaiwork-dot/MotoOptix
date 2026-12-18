@@ -980,7 +980,7 @@ main{overflow-x:clip;overflow-y:visible}
 @media(max-width:900px){
   .header-actions{margin-left:auto;order:2}
 }
-.header-actions .header-cta{background:var(--lime);color:var(--ink);height:40px;padding:0 16px;border-radius:10px;gap:8px;font:600 13.5px/1 'DM Sans';margin:0;white-space:nowrap;box-shadow:0 6px 18px rgba(255,90,31,.24);order:0}
+.header-actions .header-cta{background:var(--lime);color:var(--ink);height:40px;min-height:0;padding:0 16px;border-radius:10px;gap:8px;font:600 13.5px/1 'DM Sans';margin:0;white-space:nowrap;box-shadow:0 6px 18px rgba(255,90,31,.24);order:0}
 .header-actions .menu-toggle{order:0}
 .header-actions .header-cta:hover{background:#f04f14}
 .header-actions .header-cta span{color:var(--ink)}
@@ -995,6 +995,9 @@ main{overflow-x:clip;overflow-y:visible}
 .b2b-dock-qa{width:42px;height:42px;padding:0;justify-content:center;border-radius:999px;background:rgba(22,24,22,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(10,12,11,.22)}
 .b2b-dock-qa:hover{background:#161816;transform:translateY(-2px)}
 .b2b-qa-panel{right:18px;bottom:70px}
+@media(max-width:1160px){
+  .site-header .brand small{display:none}
+}
 @media(max-width:960px){
   .header-actions{gap:7px}
   .header-actions .header-cta{height:38px;padding:0 12px;font-size:13px}

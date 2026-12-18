@@ -970,8 +970,9 @@ main{overflow-x:clip;overflow-y:visible}
 }
 
 /* === V24: Awwwards Jury Craft Polish — Header Shortlist, PDP Above-the-Fold, Zero Dock Overlap & Typographic Precision === */
-.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto}
-.header-actions .header-cta{background:var(--lime);color:var(--ink);height:40px;padding:0 16px;border-radius:10px;gap:8px;font:600 13.5px/1 'DM Sans';margin:0;white-space:nowrap;box-shadow:0 6px 18px rgba(255,90,31,.24)}
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto;order:2}
+.header-actions .header-cta{background:var(--lime);color:var(--ink);height:40px;padding:0 16px;border-radius:10px;gap:8px;font:600 13.5px/1 'DM Sans';margin:0;white-space:nowrap;box-shadow:0 6px 18px rgba(255,90,31,.24);order:0}
+.header-actions .menu-toggle{order:0}
 .header-actions .header-cta:hover{background:#f04f14}
 .header-actions .header-cta span{color:var(--ink)}
 .header-shortlist-btn{appearance:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#f4f3ee;font:600 13px/1 'DM Sans';cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
@@ -1004,8 +1005,9 @@ main{overflow-x:clip;overflow-y:visible}
 .product-summary{font-size:15.5px;line-height:1.6;margin:0}
 .product-highlights{gap:6px;margin:16px 0 20px}
 .product-highlights span{padding:9px 13px;font-size:13px}
-.product-buy-actions{gap:10px;flex-wrap:wrap}
-.product-buy-actions .button{gap:10px;padding:13px 20px}
+.product-buy-actions{display:flex;flex-wrap:wrap;gap:10px}
+.product-buy-actions .button{gap:8px;padding:13px 18px;white-space:nowrap;font-size:13.5px}
+.product-buy-actions .button-accent{flex:1 1 auto}
 .buy-expectations{margin-top:20px;padding-top:18px}
 
 /* Sticky anchor nav: hide ugly native scrollbars, eliminate peek-through seam */
@@ -1024,7 +1026,7 @@ main{overflow-x:clip;overflow-y:visible}
 /* Product card eyebrow & heading baseline alignment across 3-column rows */
 .product-card .eyebrow-row{min-height:32px;align-items:flex-start}
 .product-card .eyebrow-row>span:first-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
-.product-card h3{min-height:2.45em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.product-card h3{min-height:2.45em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 /* Shortlist Finder equal column heights & softer studio thumbnails on dark cards */
 .finder-grid{align-items:stretch}

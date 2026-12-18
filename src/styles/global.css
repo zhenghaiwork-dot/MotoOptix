@@ -1235,6 +1235,8 @@ main{overflow-x:clip;overflow-y:visible}
 .faq-group details p,.path-faq-list details p{color:#262b28;font-size:15.5px;line-height:1.74;max-width:65ch}
 
 /* 5. High-contrast publication ink & tabular-nums across editorial bands, policies & tables */
+.category-rail{padding-left:max(24px,calc((100vw - 1320px)/2));padding-right:max(24px,calc((100vw - 1320px)/2))}
+.product-catalog{padding-top:44px}
 .editorial-band-head p,.truth-panel p,.principles p,.solution-list ul,.expectation-grid li{color:#262b28;line-height:1.72}
 .editorial-table,.fitment-matrix-table{font-variant-numeric:tabular-nums}
 .editorial-table th,.fitment-matrix-table th{background:#161816;color:#f5f3ed}
@@ -1279,5 +1281,6 @@ main{overflow-x:clip;overflow-y:visible}
   .policy-hero{padding:30px 18px 24px}
   .policy-hero h1{font-size:30px}
   .policy-content{padding:28px 18px 64px}
+  .product-catalog{padding-top:24px}
   .detail-cta{padding:58px 18px}
 }

@@ -1,0 +1,31 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  kicker?: string;
+  caption?: string;
+  variant?: 'cover' | 'ribbon';
+  priority?: boolean;
+}
+
+const { src, alt, kicker, caption, variant = 'ribbon', priority = false } = Astro.props;
+---
+<figure class={`editorial-visual editorial-visual-${variant}`}>
+  <div class="editorial-visual-frame">
+    <img
+      src={src}
+      alt={alt}
+      width="1536"
+      height="864"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      decoding={priority ? 'sync' : 'async'}
+    />
+  </div>
+  {(kicker || caption) && (
+    <figcaption class="editorial-visual-caption">
+      {kicker && <span>{kicker}</span>}
+      {caption && <p>{caption}</p>}
+    </figcaption>
+  )}
+</figure>

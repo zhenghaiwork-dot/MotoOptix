@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialBanner from '../components/EditorialBanner.astro';
 import { getProducts } from '../lib/products';
 
 const crumbs = [
@@ -102,6 +103,17 @@ const oemCount = allProducts.filter((p) => oemMatrix.some((m) => m.slug === p.id
     <p class="kicker dark"><span></span> Low-MOQ branding without engineering debt</p>
     <h1>Private-Label Motorcycle<br /><em>Smart Displays & Dash Cams.</em></h1>
     <p>Most regional distributors, workshops and online moto brands do not need a new enclosure, PCB or custom app. We match your brand to {oemCount} OEM-capable platforms from our catalog and quote every branding component separately—starting from a paid unbranded sample.</p>
+  </section>
+
+  <section class="editorial-ribbon-section">
+    <EditorialBanner
+      src="/editorial/private-label-packaging-studio-flatlay.webp"
+      alt="Overhead daylight Swiss-grid studio flat-lay on warm off-white stone showing an unbranded matte-black motorcycle display, white rigid retail box with orange belly band, printed manual, clamp and cables"
+      kicker="LIGHT PRIVATE LABEL · ZERO MOLD TOOLING"
+      caption="Combine proven hardware with boot-screen branding, custom retail box sleeves, localized quick-start manuals, and dealer mount bundles."
+      variant="ribbon"
+      priority={true}
+    />
   </section>
 
   <section class="level-grid">

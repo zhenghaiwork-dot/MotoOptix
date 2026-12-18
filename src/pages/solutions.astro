@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialBanner from '../components/EditorialBanner.astro';
 import { solutions } from '../data/site';
 import { collectionPageSchema } from '../lib/schema';
 const base = Astro.site?.href || Astro.url.origin;
@@ -11,6 +12,17 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Solutions', url: '/solution
     <p class="kicker dark"><span></span> Hardware sourcing around the buying job</p>
     <h1>Motorcycle Camera Sourcing Solutions<br /><em>for Trade Buyers.</em></h1>
     <p>A retail accessory brand, a motorcycle installation workshop, and a city delivery fleet do not evaluate the same risks. MotoOptix organizes hardware shortlists, sample test plans, compliance checks, and spare-part planning around how your business actually sells, installs, or operates the hardware.</p>
+  </section>
+
+  <section class="editorial-ribbon-section">
+    <EditorialBanner
+      src="/editorial/motorcycle-display-comparison-cockpit-lineup.webp"
+      alt="Daylight architectural concrete tabletop comparison of 5-inch, 6.25-inch widescreen, and 7-inch sun-hood motorcycle smart displays standing neatly alongside a Bluetooth helmet intercom"
+      kicker="STRUCTURED BY BUYING JOB · 5-INCH TO 7-INCH TIERS"
+      caption="Build a non-overlapping 2–4 SKU ladder across commuter displays, flagship dual-camera cockpits, and hidden fleet DVRs."
+      variant="ribbon"
+      priority={true}
+    />
   </section>
 
   <section class="solution-list">

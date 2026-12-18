@@ -5,6 +5,8 @@ category: Sourcing Guide
 readingTime: 9 min read
 publishedDate: 2026-08-09
 featured: true
+cover: /editorial/private-label-packaging-studio-flatlay.webp
+coverAlt: "Overhead daylight studio flat-lay on warm off-white stone showing an unbranded matte-black motorcycle smart display, matte-white retail box with orange belly band, printed manual and clamp"
 targetBuyers: [distributors, accessory-brands]
 funnelStage: consideration
 relatedProducts: [detachable-56-smart-display, vision-pro-625, touring-display-7, bmw-cradle-carplay-c6]

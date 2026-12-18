@@ -9,5 +9,24 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Resources', url: '/resource
 <BaseLayout title="Motorcycle Dash Cam Buyer Resources" description="Technical and sourcing guides for motorcycle camera distributors, installers and brand owners." breadcrumbs={crumbs}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, resources.map(item => ({ name: item.data.title, url: `/resources/${item.id}/`, description: item.data.description }))))}></script>
   <section class="page-hero"><p class="kicker dark"><span></span> Make the specification do the selling</p><h1>Motorcycle Dash Cam Buyer Guides<br /><em>& Technical Resources.</em></h1><p>Clear, cautious technical content for buyers who need to compare products—not recycle factory adjectives.</p></section>
-  <section class="resource-grid">{resources.map((resource, i) => <article><span>0{i+1}</span><small>{resource.data.category.toUpperCase()} · {resource.data.readingTime.toUpperCase()}</small><h2><a href={`/resources/${resource.id}/`}>{resource.data.title}</a></h2><p>{resource.data.description}</p><a href={`/resources/${resource.id}/`}>Read guide →</a></article>)}</section>
+  <section class="resource-grid">
+    {resources.map((resource, i) => (
+      <article class="resource-card-editorial">
+        {resource.data.cover && (
+          <a class="resource-card-thumb" href={`/resources/${resource.id}/`} aria-label={resource.data.title}>
+            <img src={resource.data.cover} alt={resource.data.coverAlt || resource.data.title} width="1536" height="864" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+          </a>
+        )}
+        <div class="resource-card-inner">
+          <div class="resource-card-meta">
+            <small>{resource.data.category.toUpperCase()} · {resource.data.readingTime.toUpperCase()}</small>
+            <span>0{i+1}</span>
+          </div>
+          <h2><a href={`/resources/${resource.id}/`}>{resource.data.title}</a></h2>
+          <p>{resource.data.description}</p>
+          <a class="resource-card-link" href={`/resources/${resource.id}/`}>Read guide →</a>
+        </div>
+      </article>
+    ))}
+  </section>
 </BaseLayout>

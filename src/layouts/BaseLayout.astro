@@ -7,13 +7,14 @@ interface Props {
   title: string;
   description: string;
   ogType?: string;
+  ogImage?: string;
   breadcrumbs?: Crumb[];
   noindex?: boolean;
 }
 
-const { title, description, ogType, breadcrumbs, noindex = false } = Astro.props;
+const { title, description, ogType, ogImage, breadcrumbs, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
-const socialImage = new URL('/og.png', Astro.site || Astro.url.origin);
+const socialImage = new URL(ogImage || '/og.png', Astro.site || Astro.url.origin);
 const whatsappUrl = import.meta.env.PUBLIC_WHATSAPP_URL || '';
 const mobileChatHref = whatsappUrl || '/contact/?source=mobile-bar&placement=direct-chat';
 const currentPath = Astro.url.pathname;

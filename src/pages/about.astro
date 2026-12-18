@@ -1,11 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialBanner from '../components/EditorialBanner.astro';
 ---
 <BaseLayout title="About Our Sourcing Approach" description="Learn how MotoOptix shortlists, verifies and supplies motorcycle camera and smart display systems for overseas distributors, workshops and fleets." breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'About', url: '/about/' }]}>
   <section class="page-hero">
     <p class="kicker dark"><span></span> A transparent sourcing position</p>
     <h1>About MotoOptix Motorcycle<br /><em>Electronics Supply.</em></h1>
     <p>MotoOptix is a specialized B2B sourcing and wholesale supply partner for motorcycle dash cams, dual-channel DVRs, and wireless Apple CarPlay / Android Auto riding displays. We work directly with vetted Shenzhen hardware factories, separate marketing claims from verified sample evidence, and give overseas distributors, installers, and fleets a cleaner path from paid evaluation sample to repeat wholesale orders.</p>
+  </section>
+
+  <section class="editorial-ribbon-section">
+    <EditorialBanner
+      src="/editorial/motorcycle-workshop-acc-wiring-bench.webp"
+      alt="Sunlit European motorcycle workshop workbench displaying a complete dual-channel screenless DVR kit, waterproof bullet lenses, braided harnesses, multimeter and blade fuses before sample verification"
+      kicker="SINGLE-SOURCE HARDWARE EVALUATION"
+      caption="Every MotoOptix product platform starts on the workbench: locking connector tolerances, harness routing, and sample evidence before wholesale volume."
+      variant="ribbon"
+      priority={true}
+    />
   </section>
 
   <section class="principles">

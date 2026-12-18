@@ -5,6 +5,8 @@ category: Buyer Guide
 readingTime: 9 min read
 publishedDate: 2026-12-18
 featured: true
+cover: /editorial/motorcycle-carplay-cockpit-daylight-touring.webp
+coverAlt: "Rider cockpit view on a sunlit coastal alpine road showing a level 6.25-inch matte-black motorcycle CarPlay navigation display mounted cleanly above the factory instrument cluster"
 targetBuyers: [distributors, installers, accessory-brands]
 funnelStage: decision
 relatedProducts: [vision-pro-625, carplay-2k-bsd-display-t7, bmw-cradle-carplay-c6, detachable-56-smart-display, touring-display-7, android-4g-carplay-dvr-m23]

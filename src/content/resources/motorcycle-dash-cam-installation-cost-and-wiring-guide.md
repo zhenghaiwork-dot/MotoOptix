@@ -5,6 +5,8 @@ category: Installation
 readingTime: 8 min read
 publishedDate: 2026-12-18
 featured: true
+cover: /editorial/motorcycle-workshop-acc-wiring-bench.webp
+coverAlt: "Sunlit European motorcycle workshop bench laid out with a dual-channel screenless DVR kit, symmetrical waterproof bullet lenses, braided cables, digital multimeter and blade fuses"
 targetBuyers: [installers, fleets, distributors]
 funnelStage: consideration
 relatedProducts: [screenless-dual-dvr, vision-pro-625, bmw-cradle-carplay-c6, detachable-56-smart-display, touring-display-7]

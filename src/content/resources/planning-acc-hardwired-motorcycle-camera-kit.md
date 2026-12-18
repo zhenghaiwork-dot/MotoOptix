@@ -5,6 +5,8 @@ category: Installation
 readingTime: 8 min read
 publishedDate: 2026-08-09
 featured: false
+cover: /editorial/motorcycle-workshop-acc-wiring-bench.webp
+coverAlt: "Modern bright motorcycle workshop workbench showing a complete dual-camera ACC hardwire kit with yellow digital multimeter, automotive fuse assortment and braided waterproof leads"
 targetBuyers: [installers, fleets]
 funnelStage: consideration
 relatedProducts: [screenless-dual-dvr, compact-camera-mt100, vision-pro-625, bmw-cradle-carplay-c6]

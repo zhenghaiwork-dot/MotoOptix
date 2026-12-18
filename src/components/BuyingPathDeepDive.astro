@@ -1,5 +1,6 @@
 ---
 import { buyingPathDetails } from '../data/buying-path-details';
+import EditorialBanner from './EditorialBanner.astro';
 
 interface Props {
   id: string;
@@ -19,6 +20,17 @@ const [col1, col2, col3] = detail?.tableCols || ['Evaluation Factor', 'Recommend
         <h2>{detail.heading}</h2>
         <p>{detail.intro}</p>
       </div>
+      {detail.visual && (
+        <div class="editorial-inline-visual">
+          <EditorialBanner
+            src={detail.visual.src}
+            alt={detail.visual.alt}
+            kicker={detail.visual.kicker}
+            caption={detail.visual.caption}
+            variant={detail.visual.variant || 'cover'}
+          />
+        </div>
+      )}
       <div class="editorial-table-wrap">
         <table class="editorial-table">
           <thead>

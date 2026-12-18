@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialBanner from '../components/EditorialBanner.astro';
 import { comparisonGuides } from '../data/site';
 import { getProducts } from '../lib/products';
 import { collectionPageSchema } from '../lib/schema';
@@ -10,6 +11,7 @@ const products = await getProducts();
 <BaseLayout title="Compare Motorcycle DVR & Smart Display Platforms" description="Compare MotoOptix motorcycle DVR and smart display platforms by use case, supply status, options and verification questions." breadcrumbs={crumbs}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, comparisonGuides.map(item => ({ name: item.title, url: `/compare/${item.id}/`, description: item.description }))))}></script>
   <section class="page-hero"><p class="kicker dark"><span></span> Compare the platform before the promise</p><h1>Compare Motorcycle DVR<br /><em>& Smart Display Platforms.</em></h1><p>Choose up to three reference platforms. This tool compares commercial and evaluation factors; final specifications remain tied to the selected sample configuration.</p></section>
+  <section class="editorial-ribbon-section"><EditorialBanner src="/editorial/motorcycle-display-comparison-cockpit-lineup.webp" alt="Three unbranded matte-black motorcycle riding displays in 5-inch, 6.25-inch widescreen, and 7-inch sun-visor formats aligned side by side on pale architectural concrete in bright morning light" kicker="SIDE-BY-SIDE FORM FACTOR COMPARISON" caption="Compare 5-inch magnetic commuters, 6.25-inch dual-camera cockpits, and 7-inch touring sun-hood builds before selecting paid samples." variant="ribbon" priority={true} /></section>
   <section class="compare-tool" data-compare-tool>
     <div class="compare-picker"><div><p>SELECT UP TO THREE PLATFORMS</p><span data-compare-count>2 selected</span></div>{products.map((product, index) => <label class:list={{ 'is-selected': index < 2 }}><input type="checkbox" value={product.id} checked={index < 2} /><span>{product.name}</span></label>)}</div>
     <div class="compare-note"><b>Reference-platform comparison</b><span>No fixed claims for unverified resolution, IP rating, brightness or certifications are shown here. Confirm them against the chosen supplier sample.</span></div>

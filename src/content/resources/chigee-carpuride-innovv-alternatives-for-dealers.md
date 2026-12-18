@@ -5,6 +5,8 @@ category: Sourcing Guide
 readingTime: 8 min read
 publishedDate: 2026-12-18
 featured: true
+cover: /editorial/motorcycle-display-comparison-cockpit-lineup.webp
+coverAlt: "Three unbranded matte-black motorcycle smart displays in 5-inch, 6.25-inch widescreen, and 7-inch sun-hood tiers aligned side by side on bright architectural concrete next to an intercom"
 targetBuyers: [distributors, installers, accessory-brands]
 funnelStage: decision
 relatedProducts: [vision-pro-625, carplay-2k-bsd-display-t7, bmw-cradle-carplay-c6, touring-display-7, screenless-dual-dvr]

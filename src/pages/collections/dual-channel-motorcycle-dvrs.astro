@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import EditorialBanner from '../../components/EditorialBanner.astro';
 import { getProducts } from '../../lib/products';
 import { collectionPageSchema } from '../../lib/schema';
 
@@ -41,6 +42,7 @@ const faqSchema = {
 <BaseLayout
   title="Dual-Channel Motorcycle DVR (Hardwired ACC)"
   description="Compare hardwired dual-channel motorcycle DVRs with 2 cameras—hidden screenless SE3, 4G fleet SE7 and CarPlay dual-DVR displays for workshops and fleets."
+  ogImage="/editorial/dual-channel-motorcycle-dvr-rain-road.webp"
   breadcrumbs={crumbs}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, dualDvrProducts.map((p) => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
@@ -50,6 +52,17 @@ const faqSchema = {
     <p class="kicker dark"><span></span> Category hub · Front + rear hardwired ACC systems</p>
     <h1>Dual-Channel Motorcycle DVR<br /><em>Systems with 2 Cameras.</em></h1>
     <p>Hardwired front-and-rear motorcycle recording systems built around automatic ACC ignition control—from discreet under-seat DVRs for workshops and delivery fleets to cockpit CarPlay screens with integrated dual recording.</p>
+  </section>
+
+  <section class="editorial-ribbon-section">
+    <EditorialBanner
+      src="/editorial/dual-channel-motorcycle-dvr-rain-road.webp"
+      alt="Adventure touring motorcycle parked on wet alpine tarmac after rain in crisp overcast daylight showing a compact matte-black waterproof bullet camera lens mounted beneath the front fairing beak"
+      kicker="FRONT + REAR HARDWIRED ACC ARCHITECTURE"
+      caption="Discreet waterproof bullet lenses paired with concealed supercapacitor hosts keep daily fleet and workshop recording effortless in all weather."
+      variant="ribbon"
+      priority={true}
+    />
   </section>
 
   <section class="product-grid section-tight">

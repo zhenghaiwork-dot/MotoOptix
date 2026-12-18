@@ -5,6 +5,8 @@ category: Buyer Guide
 readingTime: 8 min read
 publishedDate: 2026-12-18
 featured: true
+cover: /editorial/dual-channel-motorcycle-dvr-rain-road.webp
+coverAlt: "Adventure touring motorcycle on wet alpine tarmac after rain in crisp overcast daylight showing a discreet waterproof matte-black front bullet dash camera beneath the fairing beak"
 targetBuyers: [installers, fleets, distributors]
 funnelStage: decision
 relatedProducts: [screenless-dual-dvr, 4g-fleet-dual-dvr-se7, vision-pro-625, carplay-2k-bsd-display-t7, helmet-wifi-camera-c9, helmet-dual-camera-c20]

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import EditorialBanner from '../../components/EditorialBanner.astro';
 import { getProducts } from '../../lib/products';
 import { collectionPageSchema } from '../../lib/schema';
 
@@ -45,6 +46,7 @@ const faqSchema = {
 <BaseLayout
   title="Motorcycle CarPlay & Android Auto Screens"
   description="Compare 5-inch, 6-inch BMW cradle, 6.25-inch BSD/2K and 7-inch waterproof motorcycle CarPlay & Android Auto displays with paid samples, dealer tiers and light private label."
+  ogImage="/editorial/motorcycle-carplay-cockpit-daylight-touring.webp"
   breadcrumbs={crumbs}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, displayProducts.map((p) => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
@@ -54,6 +56,17 @@ const faqSchema = {
     <p class="kicker dark"><span></span> Category hub · Wireless CarPlay & Android Auto</p>
     <h1>Motorcycle CarPlay<br /><em>& Smart Display Screens.</em></h1>
     <p>Curated 5-inch to 7-inch waterproof motorcycle CarPlay and Android Auto screens—including dual-camera BSD kits, magnetic quick-release mounts, BMW OEM cradle units and Android 14 4G cockpits. Built for dealers, custom workshops and small moto brands.</p>
+  </section>
+
+  <section class="editorial-ribbon-section">
+    <EditorialBanner
+      src="/editorial/motorcycle-carplay-cockpit-daylight-touring.webp"
+      alt="Daylight over-the-shoulder view of an adventure motorcycle on a sunlit coastal alpine road with a level 6.25-inch matte-black CarPlay widescreen navigation display mounted above the gauges"
+      kicker="OUTDOOR LEGIBILITY · 5-INCH TO 7-INCH CARPLAY LINEUP"
+      caption="High-brightness laminated IPS, BMW 16-pin OEM cradle snap-in, and physical sun-hood options structured around real motorcycle cockpits."
+      variant="ribbon"
+      priority={true}
+    />
   </section>
 
   <section class="product-grid section-tight">

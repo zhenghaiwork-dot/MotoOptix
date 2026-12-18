@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import EditorialBanner from '../../components/EditorialBanner.astro';
 import { getProducts } from '../../lib/products';
 import { collectionPageSchema } from '../../lib/schema';
 
@@ -41,6 +42,7 @@ const faqSchema = {
 <BaseLayout
   title="Motorcycle Helmet & Commuter Cameras"
   description="Source battery-powered motorcycle helmet cameras and compact USB/ACC commuter dash cams (C9, C20, MT100, D8) with single-unit samples, CE/FCC/RoHS checks and light labeling."
+  ogImage="/editorial/urban-commuter-scooter-city-daylight.webp"
   breadcrumbs={crumbs}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, wearableProducts.map((p) => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
@@ -50,6 +52,17 @@ const faqSchema = {
     <p class="kicker dark"><span></span> Category hub · Zero-wiring helmet & scooter cameras</p>
     <h1>Motorcycle Helmet<br /><em>& Commuter Cameras.</em></h1>
     <p>Grab-and-go battery helmet cameras and compact USB/ACC handlebar dash cams for gear retailers, urban scooter shops and small online sellers looking for fast-moving, low-support-friction SKUs.</p>
+  </section>
+
+  <section class="editorial-ribbon-section">
+    <EditorialBanner
+      src="/editorial/urban-commuter-scooter-city-daylight.webp"
+      alt="Modern silver urban commuter scooter parked in bright morning daylight on a European cobblestone street showing a compact mirror-stalk dash cam and matte-white helmet with side camera"
+      kicker="ZERO-WIRING HELMET & COMMUTER CAMERAS"
+      caption="Fast-moving wearable and mirror-stalk options built for electric scooters, urban commuters, and gear-counter retail."
+      variant="ribbon"
+      priority={true}
+    />
   </section>
 
   <section class="product-grid section-tight">

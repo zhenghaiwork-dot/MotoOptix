@@ -18,10 +18,19 @@ export interface MarketBenchmarkTable {
   footnote?: string;
 }
 
+export interface PathVisual {
+  src: string;
+  alt: string;
+  kicker: string;
+  caption: string;
+  variant?: 'cover' | 'ribbon';
+}
+
 export interface BuyingPathDetail {
   eyebrow: string;
   heading: string;
   intro: string;
+  visual?: PathVisual;
   tableCols?: [string, string, string];
   benchmarks: PathBenchmark[];
   marketBenchmarks?: MarketBenchmarkTable;
@@ -40,6 +49,13 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
     heading: 'What actually determines motorcycle screen and instrument display visibility at 100,000 lux.',
     intro:
       'Direct midday sunlight imposes roughly 100,000 lux of ambient illuminance on a motorcycle cockpit or instrument display. At that intensity, raw panel brightness (nits) is only half the equation: total surface reflectance (R), optical bonding (OCA/LOCA), circular polarization for polarized sunglasses, wide-temperature stability (-30°C to +85°C industrial targets), and rain-tuned touch determine whether maps and gauges stay legible outdoors.',
+    visual: {
+      src: '/editorial/sunlight-readability-optical-bonding-diagram.webp',
+      alt: 'Optical architecture diagram comparing 4.5 percent reflectance on unbonded air-gap motorcycle screens versus 1.0 percent reflectance on OCA optically bonded IPS displays with quarter-wave plate circular polarizers under 100,000 lux sunlight',
+      kicker: 'OPTICAL ENGINEERING DIAGRAM · 100,000 LUX',
+      caption: 'Eliminating the air gap cuts internal surface reflection from 4–12% down below 0.2%, preserving real-world map contrast without thermal backlight throttling.',
+      variant: 'cover',
+    },
     tableCols: ['Optical & Visibility Factor', 'Target Outdoor Baseline (100,000 Lux)', 'Common Low-Tier Failure Mode'],
     benchmarks: [
       {
@@ -119,6 +135,13 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
     heading: 'Matching a scooter cam to electric scooters, 50cc–300cc gas scooters, and tight city budgets.',
     intro:
       'Real commuter buyers searching for a scooter cam face three constraints rarely addressed by touring motorcycle gear: electric scooters have no 12V ACC fuse box, gas scooters (Vespa, PCX, NMAX, 125cc–150cc commuters) run tiny 5Ah–7Ah (YTZ7S) batteries with plastic-shrouded handlebars, and many riders will not spend $400 on a camera for a $1,200 urban scooter.',
+    visual: {
+      src: '/editorial/urban-commuter-scooter-city-daylight.webp',
+      alt: 'Modern silver urban commuter scooter parked in bright morning daylight on a European stone street showing a mirror-stalk dash camera and a matte-white helmet with a compact side-mounted commuter camera',
+      kicker: 'URBAN COMMUTER FITMENT · MIRROR STALK & HELMET',
+      caption: 'Most city scooters lack exposed 22 mm handlebars—stocking mirror-stalk brackets and zero-wiring helmet options removes the #1 installation barrier.',
+      variant: 'cover',
+    },
     tableCols: ['Scooter Cam Format', 'Best Scooter / Rider Fit', 'Operational Trade-Off to Verify'],
     benchmarks: [
       {
@@ -192,6 +215,13 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
     heading: 'Engineering an always-on recording kit for 8–12 hour delivery shifts.',
     intro:
       'Courier and food-delivery motorcycles accumulate more vibration, rain exposure, and ignition cycles in one quarter than recreational bikes see in three years. Fleet hardware fails when it relies on internal lithium batteries, rider button presses, or fragile consumer micro-USB plugs.',
+    visual: {
+      src: '/editorial/dual-channel-motorcycle-dvr-rain-road.webp',
+      alt: 'Adventure touring motorcycle parked on wet alpine asphalt after rain in crisp daylight showing a discreet waterproof matte-black front bullet camera mounted beneath the fairing beak',
+      kicker: 'ALL-WEATHER CONCEALED LENS ARCHITECTURE',
+      caption: 'Concealed under-seat hosts paired with IP67 front and rear bullet lenses survive year-round courier weather while eliminating handlebar theft targets.',
+      variant: 'cover',
+    },
     tableCols: ['Fleet Operational Factor', 'Recommended Fleet Baseline', 'Field Failure Mode to Avoid'],
     benchmarks: [
       {
@@ -243,6 +273,13 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
     heading: 'Selecting the right cockpit screen size, mount, and safety tier for touring bikes.',
     intro:
       'Touring and adventure riders compare aftermarket displays against OEM navigation cradles and premium retail brands. To win dealer and specialty-shop shelf space, each screen tier must match real cockpit geometry—crossbar vs handlebar vs BMW 16-pin Nav Prep cradle—without obstructing factory gauges.',
+    visual: {
+      src: '/editorial/motorcycle-carplay-cockpit-daylight-touring.webp',
+      alt: 'Rider cockpit view on a sunlit coastal alpine road showing a level 6.25-inch matte-black motorcycle CarPlay widescreen navigation display mounted cleanly above the factory instrument cluster',
+      kicker: 'MIDDAY TOURING COCKPIT VISIBILITY',
+      caption: 'Elongated 6.25-inch widescreen formats clear factory gauges and windscreens cleanly while preserving high-contrast daytime map routing.',
+      variant: 'cover',
+    },
     tableCols: ['Touring Platform Tier', 'Target Motorcycle & Cockpit', 'Key Differentiation for Dealers'],
     benchmarks: [
       {
@@ -294,6 +331,13 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
     heading: 'Turning motorcycle camera installs into a predictable workshop profit center.',
     intro:
       'For independent motorcycle workshops and franchised dealers, labor hours determine profitability. A system that saves $15 on purchase price but adds 45 minutes of connector fishing, bracket shimming, or comeback troubleshooting erases the entire workshop margin.',
+    visual: {
+      src: '/editorial/motorcycle-workshop-acc-wiring-bench.webp',
+      alt: 'Bright European motorcycle workshop bench displaying a complete dual-channel screenless DVR kit with two waterproof bullet lenses, braided cables, multimeter and blade fuses before installation',
+      kicker: 'STANDARDIZED WORKSHOP BENCH PREPARATION',
+      caption: 'Verifying connector diameters, cable lengths, and switched ACC fuse taps on a sample bench turns dual-camera installs into a predictable 60–90 minute service.',
+      variant: 'cover',
+    },
     tableCols: ['Workshop Cost Driver', 'Standardized Installer Spec', 'Margin-Killing Pitfall'],
     benchmarks: [
       {
@@ -348,6 +392,13 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
     heading: 'Why a single "IP67" badge is never enough on a motorcycle camera kit.',
     intro:
       'A motorcycle camera system is not one sealed block—it is an assembly of a display or DVR host, front and rear lenses, wired remote, GPS puck, power converter, and inline cable couplers. Water almost never enters through the center of a glass lens; it wicks down unsealed microSD flaps, loose screw couplers, or non-waterproof USB ports.',
+    visual: {
+      src: '/editorial/motorcycle-hardware-quality-inspection-lab.webp',
+      alt: 'Bright daylight hardware inspection bench with a stainless steel vernier caliper measuring a waterproof motorcycle camera lens barrel beside threaded IP67 aviation connectors and silicone O-rings',
+      kicker: 'COMPONENT-LEVEL INGRESS & SEAL INSPECTION',
+      caption: 'Checking O-ring threaded couplers, lens barrel tolerances, and gasket compression on physical samples separates true all-weather builds from marketing badges.',
+      variant: 'cover',
+    },
     tableCols: ['System Component', 'What to Confirm on Sample', 'Common Water-Ingress Point'],
     benchmarks: [
       {
@@ -399,6 +450,13 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
     heading: 'Getting switched 12V ACC power, voltage protection, and shutdown timing right.',
     intro:
       'Electrical complaints—dead batteries, frozen boot screens during engine cranking, or random reboots on rough roads—trace back to poor power-harness planning. Understanding switched ACC vs constant B+ leads and confirming real input voltage range protects both the motorcycle battery and your warranty rate.',
+    visual: {
+      src: '/editorial/motorcycle-workshop-acc-wiring-bench.webp',
+      alt: 'Sunlit motorcycle workshop bench laid out with a screenless dual-channel DVR, waterproof harnesses, yellow digital multimeter and automotive blade fuse box for switched 12V ACC installation',
+      kicker: 'ACC HARNESS & MULTIMETER BENCH CHECK',
+      caption: 'Always confirm switched 12V ACC behavior, fuse ratings, and standby current draw on the workbench before routing harnesses through motorcycle fairings.',
+      variant: 'cover',
+    },
     tableCols: ['Electrical Spec', 'Workshop Standard Baseline', 'Field Failure Mode'],
     benchmarks: [
       {
@@ -708,6 +766,13 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
     heading: 'Launching a branded motorcycle electronics line without tooling risk.',
     intro:
       'You do not need a $50,000 custom injection mold to own your SKU on Amazon or in regional dealer networks. Most profitable private-label motorcycle brands start with proven ready-made hardware and invest in four high-visibility brand touchpoints: startup boot logo, housing mark, retail box, and a localized user manual.',
+    visual: {
+      src: '/editorial/private-label-packaging-studio-flatlay.webp',
+      alt: 'Overhead daylight studio flat-lay on warm off-white stone showing an unbranded matte-black motorcycle smart display, white rigid packaging box with orange belly band, printed manual, clamp and cables',
+      kicker: 'LIGHT PRIVATE-LABEL COMPONENT ARCHITECTURE',
+      caption: 'Quoting boot logo, rigid box sleeve, localized quick-start manual, and mount bundles as separate MOQ layers keeps first-order brand capital lean.',
+      variant: 'cover',
+    },
     tableCols: ['Branding Layer', 'Asset Needed From Buyer', 'Practical Rollout Tip'],
     benchmarks: [
       {

@@ -5,6 +5,8 @@ category: Tech Note
 readingTime: 8 min read
 publishedDate: 2026-12-18
 featured: true
+cover: /editorial/motorcycle-display-comparison-cockpit-lineup.webp
+coverAlt: "Daylight studio tabletop lineup of three matte-black motorcycle CarPlay screens beside a Bluetooth helmet intercom headset illustrating cockpit display and wireless pairing hardware"
 targetBuyers: [installers, distributors]
 funnelStage: awareness
 relatedProducts: [vision-pro-625, carplay-2k-bsd-display-t7, detachable-56-smart-display, touring-display-7, bmw-cradle-carplay-c6]

@@ -5,6 +5,8 @@ category: Tech Note
 readingTime: 6 min read
 publishedDate: 2026-08-09
 featured: true
+cover: /editorial/motorcycle-hardware-quality-inspection-lab.webp
+coverAlt: "Daylight industrial engineering bench featuring a precision vernier caliper, waterproof matte-black camera lens barrel, silver threaded IP67 aviation connectors and four silicone O-ring seals"
 targetBuyers: [distributors, installers, fleets]
 funnelStage: awareness
 relatedProducts: [screenless-dual-dvr, vision-pro-625, carplay-2k-bsd-display-t7]

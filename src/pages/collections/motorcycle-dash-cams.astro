@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import EditorialBanner from '../../components/EditorialBanner.astro';
 import { getProducts } from '../../lib/products';
 import { collectionPageSchema } from '../../lib/schema';
 
@@ -41,6 +42,7 @@ const faqSchema = {
 <BaseLayout
   title="Motorcycle Dash Cams — Dual & CarPlay Kits"
   description="Browse curated front-and-rear motorcycle dash cams, screenless ACC DVRs, 4G fleet cameras, CarPlay dash cams and helmet cameras for dealers, installers and small fleets."
+  ogImage="/editorial/motorcycle-workshop-acc-wiring-bench.webp"
   breadcrumbs={crumbs}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, dashCamProducts.map((p) => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
@@ -50,6 +52,17 @@ const faqSchema = {
     <p class="kicker dark"><span></span> Category hub · Front, rear & wearable recording</p>
     <h1>Motorcycle Dash Cams<br /><em>for Dealers, Shops & Fleets.</em></h1>
     <p>Every recording platform in our catalog organized by installation architecture: hardwired screenless dual DVRs, 6.25-inch CarPlay dash cams with BSD, 4G remote fleet units and battery-powered helmet cameras.</p>
+  </section>
+
+  <section class="editorial-ribbon-section">
+    <EditorialBanner
+      src="/editorial/motorcycle-workshop-acc-wiring-bench.webp"
+      alt="Bright sunlit European motorcycle workshop bench displaying a dual-channel motorcycle dash cam kit with symmetrical waterproof bullet lenses, braided cables, multimeter and fuse assortment"
+      kicker="ENGINEERED FOR CLEAN WORKSHOP INSTALLS"
+      caption="Select hardware around actual power architecture—switched 12V ACC hardwiring, 4G fleet telemetry, or grab-and-go battery recording."
+      variant="ribbon"
+      priority={true}
+    />
   </section>
 
   <section class="product-grid section-tight">

@@ -39,6 +39,8 @@ const resources = defineCollection({
     ...publishing,
     publishedDate: z.coerce.date(),
     featured: z.boolean().default(false),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     seo: seo.optional(),
     targetBuyers: z.array(z.string()).default([]),
     funnelStage: z.enum(['awareness', 'consideration', 'decision']).default('awareness'),

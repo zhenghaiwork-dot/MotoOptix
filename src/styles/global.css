@@ -1018,8 +1018,8 @@ main{overflow-x:clip;overflow-y:visible}
   .b2b-dock{display:none!important}
 }
 
-/* PDP Desktop & Mobile Above-the-Fold Proportions (CTAs + MOQ band crisp inside 1440x900) */
-.product-buy-hero{padding:36px max(24px,calc((100vw - 1320px)/2)) 68px;gap:32px 54px;align-items:start}
+/* PDP Desktop & Mobile Above-the-Fold Proportions (CTAs + MOQ band crisp inside 1440x900 and full 1320px on 1920px+ monitors) */
+.product-buy-hero{max-width:none;margin:0;padding:36px max(24px,calc((100vw - 1320px)/2)) 68px;gap:32px 54px;align-items:start}
 .product-main-image{aspect-ratio:4/3;max-height:460px;display:flex;align-items:center;justify-content:center;padding:24px 28px}
 .product-main-image img{width:100%;height:100%;max-height:412px;object-fit:contain}
 .product-buy-panel{padding-top:6px}

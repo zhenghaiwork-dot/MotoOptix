@@ -12,5 +12,8 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/product-images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
 /og.png
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800

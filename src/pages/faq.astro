@@ -31,7 +31,7 @@ const groups = [
 ];
 const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: groups.flatMap(group => group.items).map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) };
 ---
-<BaseLayout title="Wholesale Motorcycle Camera Buyer FAQ" description="Answers about samples, MOQ, specifications, private label, supplier status, compliance documents and after-sales terms.">
+<BaseLayout title="Wholesale Motorcycle Camera Buyer FAQ" description="Answers about samples, MOQ, specifications, private label, supplier status, compliance documents and after-sales terms." breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Buyer FAQ', url: '/faq/' }]}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
   <section class="page-hero"><p class="kicker dark"><span></span> Ask before you assume</p><h1>Wholesale Motorcycle Dash Cam<br /><em>Buyer FAQ.</em></h1><p>Direct answers about samples, specifications, supplier status, private label and commercial terms.</p></section>
   <section class="faq-groups">{groups.map((group, groupIndex) => <div class="faq-group"><header><span>0{groupIndex + 1}</span><h2>{group.title}</h2></header><div>{group.items.map((item, itemIndex) => <details open={groupIndex === 0 && itemIndex === 0}><summary>{item.q}<span aria-hidden="true">+</span></summary><p>{item.a}</p></details>)}</div></div>)}</section>

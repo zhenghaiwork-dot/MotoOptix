@@ -1,3 +1,10 @@
+# Force canonical apex host (fixes duplicate www 200 OK on LiteSpeed/Apache).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 # Standard public sitemap URL. Astro generates the sitemap index file.
 Redirect 301 /sitemap.xml /sitemap-index.xml
 
@@ -10,3 +17,19 @@ Redirect 301 /products/waterproof-dual-dvr-t30a/ /products/screenless-dual-dvr/
 Redirect 301 /products/wifi-gps-dual-camera-x8/ /products/4g-fleet-dual-dvr-se7/
 Redirect 301 /products/portable-camera-d10/ /products/helmet-wifi-camera-c9/
 Redirect 301 /products/portable-tube-camera/ /products/compact-camera-mt100/
+
+# Security and static-asset cache headers for Hostinger LiteSpeed / Apache.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=604800"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

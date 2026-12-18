@@ -9,6 +9,11 @@ const siteUrl = process.env.SITE_URL || env.SITE_URL || 'https://example.com';
 
 export default defineConfig({
   site: siteUrl,
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: (page) => !page.includes('/inquiry-success/') && !page.includes('/form-error/'),
+    }),
+  ],
   output: 'static',
 });

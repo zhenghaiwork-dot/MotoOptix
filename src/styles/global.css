@@ -584,6 +584,7 @@ main{overflow-x:clip;overflow-y:visible}
 }
 
 /* V20: B2B Conversion System — Shortlist Basket, Sourcing Q&A Dock, 30s Finder & Dynamic Contact Form */
+[hidden]{display:none!important}
 .product-card-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--ink)}
 .product-card .product-copy .product-card-actions .text-link{margin-top:0;padding-top:0;border-top:0;gap:8px}
 .shortlist-chip-btn{appearance:none;border:1px solid rgba(16,23,22,.16);background:#faf9f5;color:var(--ink);border-radius:999px;padding:7px 12px;font:600 12px/1 'DM Sans';cursor:pointer;white-space:nowrap;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s var(--ease-out-expo)}

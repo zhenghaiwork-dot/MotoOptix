@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type ProductEntry = CollectionEntry<'products'>;
 export type ProductPlatform = ProductEntry['data'] & { id: string };
 
-export const PRODUCT_IMAGE_VER = '20261218b';
+export const PRODUCT_IMAGE_VER = '20261218c';
 
 export function productImageUrl(slug: string): string {
   return `/product-images/${slug}.webp?v=${PRODUCT_IMAGE_VER}`;

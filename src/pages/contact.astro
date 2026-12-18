@@ -60,7 +60,9 @@ const base = Astro.site?.href || Astro.url.origin;
         const opts = [...productField.options];
         const bySlug = opts.find(option => option.value === requestedProduct);
         const byMpn = requestedModel ? opts.find(option => (option.dataset.mpn || '').toUpperCase() === requestedModel) : null;
-        const matched = bySlug || byMpn;
+        const modelToken = requestedModel.split('-').pop() || '';
+        const byToken = modelToken.length >= 2 ? opts.find(option => (option.dataset.mpn || '').toUpperCase().endsWith('-' + modelToken)) : null;
+        const matched = bySlug || byMpn || byToken;
         if (matched) {
           productField.value = matched.value;
           setField('model_mpn', matched.dataset.mpn || requestedModel);

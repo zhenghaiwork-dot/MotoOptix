@@ -405,15 +405,10 @@ main{overflow:hidden}
 .hero-sidecard a b{transition:transform .24s var(--ease-out-expo),color .2s ease}
 .hero-sidecard a:hover b{color:var(--lime);transform:translate(3px,-3px)}
 
-/* Subtle hero entrance choreography (compositor-only, respects reduced motion) */
+/* Hero entrance choreography: instant LCP paint (never hide hero text at opacity:0) */
 @media(prefers-reduced-motion:no-preference){
-  .hero-v2 .hero-copy>*{animation:hero-rise .72s var(--ease-out-expo) both}
-  .hero-v2 .hero-copy>*:nth-child(1){animation-delay:40ms}
-  .hero-v2 .hero-copy>*:nth-child(2){animation-delay:110ms}
-  .hero-v2 .hero-copy>*:nth-child(3){animation-delay:190ms}
-  .hero-v2 .hero-copy>*:nth-child(4){animation-delay:260ms}
-  .hero-v2 .hero-sidecard{animation:hero-rise .8s var(--ease-out-expo) 220ms both}
-  @keyframes hero-rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+  .hero-v2 .hero-sidecard{animation:hero-card-settle .55s var(--ease-out-expo) both}
+  @keyframes hero-card-settle{from{transform:translate3d(0,12px,0)}to{transform:translate3d(0,0,0)}}
 }
 
 /* Museum-grade pure white studio product stages — kills nested grey boxes & muddy vignettes */
@@ -494,3 +489,29 @@ main{overflow:hidden}
   .product-buy-panel h1{font-size:32px;line-height:1.06;margin:8px 0 12px}
   .product-summary{font-size:15px;line-height:1.55}
 }
+
+/* V17: Editorial table containment, sticky PDP sidebar, single-line catalog pills & symmetrical split CTA */
+.article-layout{max-width:1220px;grid-template-columns:240px minmax(0,1fr);gap:64px}
+.prose{max-width:860px;min-width:0}
+.prose>p,.prose>ul,.prose>ol,.prose>blockquote{max-width:68ch}
+.prose table{width:100%;max-width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(16,23,22,.04)}
+@media(min-width:901px){.prose table{display:table}}
+@media(max-width:900px){.article-layout{grid-template-columns:1fr;gap:40px}.prose table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+.prose th{white-space:normal;line-height:1.35;font-size:11px;letter-spacing:.05em;padding:13px 14px;overflow-wrap:break-word}
+.prose td{padding:13px 14px;font-size:13.5px;line-height:1.5;overflow-wrap:break-word}
+
+.procurement-notes{align-items:start}
+.procurement-notes aside{position:sticky;top:138px;align-self:start;border-top:2px solid var(--lime);box-shadow:0 16px 40px rgba(16,23,22,.12)}
+.procurement-notes aside .aside-cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:12px 18px;border-radius:10px;background:var(--lime);color:#fff;font:600 13px/1 'DM Sans';text-decoration:none;transition:transform .22s var(--ease-out-expo),background-color .2s ease}
+.procurement-notes aside .aside-cta:hover{background:#f04f14;transform:translateY(-1.5px)}
+@media(max-width:980px){.procurement-notes aside{position:static}}
+.related-compact-grid img{background:#fff;border:1px solid rgba(16,23,22,.08);padding:4px}
+.related-compact-grid a:hover b{color:var(--lime)}
+
+.catalog-card-tags{align-items:flex-start;gap:10px}
+.catalog-card-tags span:last-child{white-space:nowrap;flex-shrink:0;border:1px solid rgba(255,90,31,.24);background:rgba(255,90,31,.06);padding:4px 8px;border-radius:6px;line-height:1.1}
+
+.conversion-split>a{justify-content:flex-start;padding:72px clamp(28px,5.5vw,92px);min-height:380px}
+.conversion-split h2{font-size:clamp(36px,3.5vw,54px);line-height:1.05;margin:18px 0 16px}
+.conversion-split span{margin-top:auto;padding-top:28px;display:inline-flex;align-items:center;gap:6px;transition:transform .24s var(--ease-out-expo)}
+.conversion-split>a:hover span{transform:translateX(4px)}

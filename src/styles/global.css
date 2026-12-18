@@ -992,6 +992,16 @@ main{overflow-x:clip;overflow-y:visible}
   .header-shortlist-label{display:none}
   .header-shortlist-btn{height:38px;padding:0 9px;gap:5px}
 }
+@media(max-width:480px){
+  .site-header{padding:0 10px 0 14px;gap:10px}
+  .site-header .brand{gap:8px}
+  .site-header .brand-mark{width:22px;height:22px}
+  .site-header .brand strong{font-size:16px}
+  .header-actions{gap:6px}
+  .header-shortlist-btn{height:36px;padding:0 8px;gap:4px}
+  .header-actions .header-cta{height:36px;padding:0 11px;font-size:12.5px;gap:5px}
+  .header-actions .menu-toggle{width:36px;height:36px;flex:0 0 36px;padding:7px}
+}
 @media(max-width:900px){
   .b2b-dock{display:none!important}
 }

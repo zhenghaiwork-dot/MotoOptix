@@ -1,0 +1,81 @@
+---
+import { buyingPathDetails } from '../data/buying-path-details';
+
+interface Props {
+  id: string;
+  contactHref: string;
+  ctaLabel: string;
+}
+
+const { id, contactHref, ctaLabel } = Astro.props;
+const detail = buyingPathDetails[id];
+const [col1, col2, col3] = detail?.tableCols || ['Evaluation Factor', 'Recommended Baseline', 'Common Field Failure'];
+---
+{detail && (
+  <>
+    <section class="editorial-band">
+      <div class="editorial-band-head">
+        <p class="kicker dark"><span></span> {detail.eyebrow}</p>
+        <h2>{detail.heading}</h2>
+        <p>{detail.intro}</p>
+      </div>
+      <div class="editorial-table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>{col1}</th>
+              <th>{col2}</th>
+              <th>{col3}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {detail.benchmarks.map((row) => (
+              <tr>
+                <td><strong>{row.criterion}</strong></td>
+                <td>{row.baseline}</td>
+                <td>{row.failureMode}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="editorial-band editorial-band-alt">
+      <div class="protocol-grid">
+        <div class="protocol-intro">
+          <p class="kicker dark"><span></span> Field evaluation protocol</p>
+          <h2>{detail.protocolHeading}</h2>
+          <p>Run these practical checks on your 1–3 paid evaluation samples before locking a dealer batch, workshop kit, or fleet deployment.</p>
+          <a class="button button-accent" href={contactHref}>{ctaLabel} <span>↗</span></a>
+        </div>
+        <ol class="protocol-steps">
+          {detail.fieldProtocol.map((step, i) => (
+            <li>
+              <span>0{i + 1}</span>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="editorial-band path-faq-band">
+      <div class="path-faq-grid">
+        <div>
+          <p class="kicker dark"><span></span> Common buyer questions</p>
+          <h2>Straight answers before you order samples.</h2>
+          <p>Direct engineering and commercial guidance based on single-source hardware evaluation.</p>
+        </div>
+        <div class="path-faq-list">
+          {detail.faqs.map((faq) => (
+            <details>
+              <summary>{faq.q}<span>+</span></summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </>
+)}

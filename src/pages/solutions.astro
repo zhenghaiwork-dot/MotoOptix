@@ -5,8 +5,88 @@ import { collectionPageSchema } from '../lib/schema';
 const base = Astro.site?.href || Astro.url.origin;
 const crumbs = [{ name: 'Home', url: '/' }, { name: 'Solutions', url: '/solutions/' }];
 ---
-<BaseLayout title="Wholesale Solutions" description="Wholesale sourcing solutions for motorcycle accessory distributors, installers and local fleets." breadcrumbs={crumbs}>
+<BaseLayout title="Wholesale Solutions" description="Wholesale sourcing solutions for motorcycle accessory distributors, workshop installers, private-label brands and local delivery fleets." breadcrumbs={crumbs}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, solutions.map(item => ({ name: item.title, url: `/solutions/${item.id}/`, description: item.summary }))))}></script>
-  <section class="page-hero"><p class="kicker dark"><span></span> Hardware sourcing around the buying job</p><h1>Motorcycle Camera Sourcing Solutions<br /><em>for Trade Buyers.</em></h1><p>Different buyers need different evidence. We organize product selection, samples and documentation around how you plan to sell or deploy.</p></section>
-  <section class="solution-list">{solutions.map((s, i) => <article id={s.id}><span>0{i+1}</span><div><small>{s.eyebrow}</small><h2>{s.title}</h2></div><ul>{s.priorities.map(x => <li>{x}</li>)}</ul><a href={`/solutions/${s.id}/`}>Review solution ↗</a></article>)}</section>
+  <section class="page-hero">
+    <p class="kicker dark"><span></span> Hardware sourcing around the buying job</p>
+    <h1>Motorcycle Camera Sourcing Solutions<br /><em>for Trade Buyers.</em></h1>
+    <p>A retail accessory brand, a motorcycle installation workshop, and a city delivery fleet do not evaluate the same risks. MotoOptix organizes hardware shortlists, sample test plans, compliance checks, and spare-part planning around how your business actually sells, installs, or operates the hardware.</p>
+  </section>
+
+  <section class="solution-list">
+    {solutions.map((s, i) => (
+      <article id={s.id}>
+        <span>0{i+1}</span>
+        <div>
+          <small>{s.eyebrow}</small>
+          <h2>{s.title}</h2>
+          <p class="solution-summary-copy">{s.summary}</p>
+        </div>
+        <ul>{s.priorities.map(x => <li>{x}</li>)}</ul>
+        <a href={`/solutions/${s.id}/`}>Review solution ↗</a>
+      </article>
+    ))}
+  </section>
+
+  <section class="editorial-band">
+    <div class="editorial-band-head">
+      <p class="kicker dark"><span></span> Side-by-side commercial fit</p>
+      <h2>Compare trade buyer paths at a glance.</h2>
+      <p>Use this matrix to match your channel model to the right starting hardware tier, sample validation scope, and branding path before requesting a quotation.</p>
+    </div>
+    <div class="editorial-table-wrap">
+      <table class="editorial-table">
+        <thead>
+          <tr>
+            <th>Buyer Profile</th>
+            <th>Core Commercial Goal</th>
+            <th>Typical Starting Platforms</th>
+            <th>Primary Sample Checks</th>
+            <th>Branding &amp; Packaging</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Distributors &amp; Accessory Brands</strong></td>
+            <td>Build a clean 2–4 SKU price ladder with defensible margin and low return rates.</td>
+            <td><a href="/products/vision-pro-625/">M8D</a>, <a href="/products/carplay-2k-bsd-display-t7/">T7</a>, <a href="/products/detachable-56-smart-display/">M560</a>, <a href="/products/bmw-cradle-carplay-c6/">C6</a></td>
+            <td>Outdoor screen legibility, CarPlay/AA reconnection stability, destination CE/FCC/RED files.</td>
+            <td>Boot logo, retail box, localized manual, custom SKU barcode (MOQ confirmed per model).</td>
+          </tr>
+          <tr>
+            <td><strong>Installers &amp; Motorcycle Dealers</strong></td>
+            <td>Repeat clean 45–90 minute workshop installs with predictable mounts and spare parts.</td>
+            <td><a href="/products/screenless-dual-dvr/">SE3</a>, <a href="/products/vision-pro-625/">M8D</a>, <a href="/products/bmw-cradle-carplay-c6/">C6</a>, <a href="/products/compact-camera-mt100/">MT100</a></td>
+            <td>Cable lengths, waterproof connector diameter, ACC startup/shutdown, handlebar clamp fitment.</td>
+            <td>Neutral packaging or workshop sticker; focus on spare cables, brackets, and fast replacements.</td>
+          </tr>
+          <tr>
+            <td><strong>Delivery &amp; Local Fleets</strong></td>
+            <td>Capture automatic shift evidence with zero rider charging and minimal maintenance overhead.</td>
+            <td><a href="/products/screenless-dual-dvr/">SE3</a>, <a href="/products/4g-fleet-dual-dvr-se7/">SE7</a></td>
+            <td>Supercapacitor thermal resilience, loop recording, microSD endurance, remote 4G alerts (SE7).</td>
+            <td>Unbranded discreet enclosures; priority on batch consistency and 2–5% spare-unit reserve.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="editorial-band editorial-band-alt">
+    <div class="editorial-band-head">
+      <p class="kicker dark"><span></span> From brief to repeat supply</p>
+      <h2>How MotoOptix moves a trade buyer from shortlist to volume.</h2>
+    </div>
+    <div class="principles principles-compact">
+      <article><span>01</span><h2>Define market &amp; job</h2><p>Share target country, retail or workshop price band, bike types, and non-negotiable specs (CarPlay, dual 1080P/2K, BMW cradle, or hidden 4G fleet DVR).</p></article>
+      <article><span>02</span><h2>Validate 1–3 paid samples</h2><p>Test real mounting hardware, power harnesses, raw night footage, and wireless phone pairing on your own bikes before committing capital to inventory.</p></article>
+      <article><span>03</span><h2>Lock revision &amp; terms</h2><p>Once a configuration passes sample review, we confirm batch MOQ, lead time, destination compliance documents, and optional private-label artwork.</p></article>
+    </div>
+  </section>
+
+  <section class="detail-cta">
+    <p class="kicker"><span></span> Ready to narrow down platforms?</p>
+    <h2>Tell us your channel, market and target quantity.</h2>
+    <a class="button button-light" href="/contact/?source=solutions&placement=bottom-cta">Request a trade shortlist ↗</a>
+  </section>
 </BaseLayout>

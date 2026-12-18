@@ -51,6 +51,7 @@ const currentPath = Astro.url.pathname;
     </style>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="brand" href="/" aria-label="MotoOptix home">
@@ -137,7 +138,7 @@ const currentPath = Astro.url.pathname;
       </a>
       <a href="/about/" class:list={{ 'is-active': currentPath.startsWith('/about') }}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
-        <span>About Us</span>
+        <span>About</span>
       </a>
       <a href="/contact/?source=mobile-bar&placement=bottom-inquiry" class:list={{ 'is-active': currentPath.startsWith('/contact'), 'is-cta': true }}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
@@ -222,6 +223,29 @@ const currentPath = Astro.url.pathname;
           sessionStorage.setItem(key, JSON.stringify(next));
         });
       } catch { /* ignore private-mode storage errors */ }
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealEls = [...document.querySelectorAll('.product-card, .catalog-card, .decision-row:not(.decision-head), .value-grid article, .path-grid > a, .proof-ladder li, .resource-stack a, .level-grid article, .evidence-grid article, .procurement-configs article, .discovery-grid a, .trust-links a')];
+        if (revealEls.length) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { rootMargin: '0px 0px -40px 0px', threshold: 0.04 });
+          revealEls.forEach((el, idx) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.94) {
+              el.classList.add('is-revealed');
+            } else {
+              el.style.setProperty('--reveal-delay', `${(idx % 4) * 55}ms`);
+              el.classList.add('reveal-ready');
+              observer.observe(el);
+            }
+          });
+        }
+      }
     </script>
   </body>
 </html>

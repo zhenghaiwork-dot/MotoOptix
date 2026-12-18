@@ -369,3 +369,125 @@ main{overflow:hidden}
   .mobile-bottom-bar svg{flex-shrink:0}
   footer{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
 }
+
+/* V16: Awwwards / Webby / FWA editorial craft, tactile micro-interactions & visual precision */
+:root{--ease-out-expo:cubic-bezier(.16,1,.3,1);--ease-snappy:cubic-bezier(.22,1,.36,1)}
+::selection{background:var(--lime);color:#fff}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+
+/* Pure CSS top scroll-progress hairline (zero JS scroll cost) */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--lime);transform-origin:left;transform:scaleX(0);z-index:220;pointer-events:none}
+@supports (animation-timeline: scroll()){
+  .scroll-progress{animation:scroll-progress-grow linear both;animation-timeline:scroll(root block)}
+  @keyframes scroll-progress-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+/* Header & button precision */
+.site-header{border-bottom:1px solid rgba(255,255,255,.08);transition:background-color .25s ease}
+.mega-nav>a,.nav-group>summary{position:relative;transition:color .2s var(--ease-snappy),background-color .2s var(--ease-snappy)}
+.mega-nav>a:after,.nav-group>summary:after{content:'';position:absolute;left:17px;right:17px;bottom:0;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .28s var(--ease-out-expo)}
+.mega-nav>a:hover:after,.nav-group:hover>summary:after,.nav-group[open]>summary:after{transform:scaleX(1)}
+
+.button{gap:10px;border-radius:10px;transition:transform .24s var(--ease-out-expo),background-color .22s ease,box-shadow .24s var(--ease-out-expo),border-color .22s ease}
+.button:hover{transform:translateY(-1.5px)}
+.button:active{transform:translateY(0) scale(.985)}
+.button-accent{box-shadow:0 8px 24px rgba(255,90,31,.24),inset 0 1px 0 rgba(255,255,255,.22)}
+.button-accent:hover{background:#f04f14;box-shadow:0 12px 30px rgba(255,90,31,.34),inset 0 1px 0 rgba(255,255,255,.28)}
+.button span,.header-cta-arrow{display:inline-block;transition:transform .26s var(--ease-out-expo)}
+.button:hover span:last-child,.header-cta:hover .header-cta-arrow{transform:translate(2.5px,-2.5px)}
+
+/* Hero cinema framing: keep motorcycle unobstructed on desktop & visible on mobile */
+.hero-v2>picture img{object-position:62% 46%}
+.hero-shade{background:linear-gradient(96deg,rgba(6,8,7,.92) 0%,rgba(6,8,7,.72) 42%,rgba(6,8,7,.24) 70%,rgba(6,8,7,.42) 100%),linear-gradient(0deg,rgba(6,8,7,.82) 0%,transparent 36%)}
+.hero-sidecard{top:auto;bottom:74px;transform:none;width:308px;border-radius:14px;background:rgba(10,12,11,.78);border:1px solid rgba(255,255,255,.15);border-top:2px solid var(--lime);box-shadow:0 24px 60px rgba(0,0,0,.42)}
+.hero-sidecard a{transition:padding-left .24s var(--ease-out-expo),color .2s ease}
+.hero-sidecard a b{transition:transform .24s var(--ease-out-expo),color .2s ease}
+.hero-sidecard a:hover b{color:var(--lime);transform:translate(3px,-3px)}
+
+/* Subtle hero entrance choreography (compositor-only, respects reduced motion) */
+@media(prefers-reduced-motion:no-preference){
+  .hero-v2 .hero-copy>*{animation:hero-rise .72s var(--ease-out-expo) both}
+  .hero-v2 .hero-copy>*:nth-child(1){animation-delay:40ms}
+  .hero-v2 .hero-copy>*:nth-child(2){animation-delay:110ms}
+  .hero-v2 .hero-copy>*:nth-child(3){animation-delay:190ms}
+  .hero-v2 .hero-copy>*:nth-child(4){animation-delay:260ms}
+  .hero-v2 .hero-sidecard{animation:hero-rise .8s var(--ease-out-expo) 220ms both}
+  @keyframes hero-rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+}
+
+/* Museum-grade pure white studio product stages — kills nested grey boxes & muddy vignettes */
+.product-card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid rgba(16,23,22,.09);box-shadow:0 2px 12px rgba(16,23,22,.03);transition:transform .32s var(--ease-out-expo),box-shadow .32s var(--ease-out-expo),border-color .24s ease}
+.product-card:hover{transform:translateY(-4px);border-color:rgba(16,23,22,.18);box-shadow:0 20px 44px rgba(16,23,22,.09)}
+.product-card .product-visual{height:292px;background:#fff;padding:22px 24px;border-bottom:1px solid rgba(16,23,22,.06)}
+.product-card .product-visual img{background:#fff;transition:transform .48s var(--ease-out-expo)}
+.product-card:hover .product-visual img{transform:scale(1.045)}
+.product-card .product-visual small{top:14px;left:14px;font:600 10px/1 var(--font-mono,monospace);letter-spacing:.08em;color:#111312;background:rgba(244,243,238,.92);border:1px solid rgba(16,23,22,.1);padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.product-card .product-copy{flex:1;display:flex;flex-direction:column;background:var(--surface)}
+.product-card .product-copy .text-link{margin-top:auto;transition:color .2s ease}
+.product-card .product-copy .text-link span{transition:transform .24s var(--ease-out-expo)}
+.product-card:hover .product-copy .text-link{color:var(--lime)}
+.product-card:hover .product-copy .text-link span{transform:translateX(4px)}
+
+.catalog-card{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid rgba(16,23,22,.09);box-shadow:0 2px 12px rgba(16,23,22,.03);transition:transform .32s var(--ease-out-expo),box-shadow .32s var(--ease-out-expo),border-color .24s ease}
+.catalog-card:hover{transform:translateY(-4px);border-color:rgba(16,23,22,.18);box-shadow:0 20px 44px rgba(16,23,22,.09)}
+.catalog-card-visual{height:282px;background:#fff;padding:22px 24px;border-bottom:1px solid rgba(16,23,22,.06)}
+.catalog-card-visual:after{display:none}
+.catalog-card-visual img{background:#fff;transition:transform .48s var(--ease-out-expo)}
+.catalog-card:hover .catalog-card-visual img{transform:scale(1.045)}
+.catalog-card-visual>span{top:14px;left:14px;color:#111312;background:rgba(244,243,238,.94);border:1px solid rgba(16,23,22,.1);padding:6px 9px;border-radius:999px;font-size:10px;letter-spacing:.07em}
+.catalog-card-visual>small{top:16px;right:14px;left:auto;bottom:auto;color:#626b67;background:rgba(255,255,255,.92);border:1px solid rgba(16,23,22,.08);padding:5px 8px;border-radius:999px;font-size:9px;letter-spacing:.1em;font-weight:700}
+.catalog-card-body{flex:1;display:flex;flex-direction:column}
+.catalog-card-footer{margin-top:auto}
+
+/* Product Detail Page (PDP) Swiss industrial elevation */
+.product-main-image{background:#fff;padding:24px;border:1px solid rgba(16,23,22,.08);border-radius:20px;box-shadow:0 18px 46px rgba(16,23,22,.06)}
+.product-main-image img{background:#fff}
+.product-highlights{display:grid;grid-template-columns:1fr;gap:8px;margin:22px 0 26px}
+.product-highlights span{display:flex;align-items:center;gap:10px;border-radius:10px;padding:10px 14px;background:#fff;border:1px solid rgba(16,23,22,.1);font-size:13.5px;line-height:1.4;color:var(--ink)}
+.product-highlights span:before{content:'';width:6px;height:6px;border-radius:50%;background:var(--lime);flex-shrink:0}
+.product-anchor-nav{position:sticky;top:76px;z-index:20;backdrop-filter:blur(10px);background:rgba(244,243,238,.92);border-top:1px solid rgba(16,23,22,.08);border-bottom:1px solid rgba(16,23,22,.08)}
+.procurement-specs>div:not(.procurement-subhead){transition:background-color .18s ease}
+.procurement-specs>div:not(.procurement-subhead):hover{background:#faf9f4}
+
+/* Machined tactile row hover on decision tables & resource stacks */
+.decision-row:not(.decision-head){transition:background-color .22s ease,box-shadow .24s var(--ease-out-expo),padding-left .24s var(--ease-out-expo)}
+.decision-row:not(.decision-head):hover{background:#fff;box-shadow:inset 3px 0 0 var(--lime)}
+.decision-row:not(.decision-head) b{transition:transform .24s var(--ease-out-expo),color .2s ease}
+.decision-row:not(.decision-head):hover b{color:var(--lime);transform:translateX(4px)}
+.resource-stack a{transition:background-color .22s ease,box-shadow .24s var(--ease-out-expo),transform .24s var(--ease-out-expo)}
+.resource-stack a:hover{box-shadow:inset 3px 0 0 var(--lime);transform:translateX(3px)}
+.discovery-grid a,.trust-links a{transition:transform .28s var(--ease-out-expo),background-color .22s ease,box-shadow .28s var(--ease-out-expo)}
+.discovery-grid a:hover,.trust-links a:hover{transform:translateY(-2px)}
+
+/* Progressive compositor-only scroll reveals */
+.reveal-ready{opacity:0;transform:translate3d(0,18px,0);transition:opacity .62s var(--ease-out-expo) var(--reveal-delay,0ms),transform .62s var(--ease-out-expo) var(--reveal-delay,0ms)}
+.reveal-ready.is-revealed{opacity:1;transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){
+  .reveal-ready{opacity:1;transform:none;transition:none}
+  .scroll-progress{display:none}
+}
+
+/* Mobile 390px visual precision */
+@media(max-width:900px){
+  .hero-sidecard{display:none}
+  .mobile-bottom-bar{padding:6px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+  .mobile-bottom-bar a{white-space:nowrap;font-size:10px;letter-spacing:-.01em;position:relative;gap:3px}
+  .mobile-bottom-bar a.is-active:before{content:'';position:absolute;top:0;width:18px;height:2px;border-radius:2px;background:var(--lime)}
+  .mobile-bottom-bar a.is-cta{background:rgba(255,90,31,.09);color:#d94612;font-weight:700}
+  .product-anchor-nav{top:72px}
+}
+@media(max-width:760px){
+  .hero-v2{height:auto;min-height:calc(100svh - 134px);padding:44px 20px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+  .hero-v2>picture img{object-position:74% center}
+  .hero-shade{background:linear-gradient(180deg,rgba(6,8,7,.84) 0%,rgba(6,8,7,.68) 46%,rgba(6,8,7,.88) 100%)}
+  .hero-v2 .hero-copy{position:relative;left:auto;top:auto;transform:none;width:100%}
+  .hero-v2 .hero-foot{position:relative;left:auto;right:auto;bottom:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+  .hero-v2 .hero-foot>span{display:none}
+  .product-buy-hero{padding:18px 18px 42px;gap:20px}
+  .product-gallery .back-link{margin-bottom:12px}
+  .product-main-image{aspect-ratio:4/3;max-height:265px;padding:12px;border-radius:16px}
+  .product-main-image img{width:100%;height:100%;object-fit:contain}
+  .image-note{margin-top:10px;padding-top:10px}
+  .product-buy-panel h1{font-size:32px;line-height:1.06;margin:8px 0 12px}
+  .product-summary{font-size:15px;line-height:1.55}
+}

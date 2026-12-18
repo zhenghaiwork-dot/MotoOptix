@@ -3,6 +3,12 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 export type ProductEntry = CollectionEntry<'products'>;
 export type ProductPlatform = ProductEntry['data'] & { id: string };
 
+export const PRODUCT_IMAGE_VER = '20261218';
+
+export function productImageUrl(slug: string): string {
+  return `/product-images/${slug}.webp?v=${PRODUCT_IMAGE_VER}`;
+}
+
 export async function getProducts(options: { includeDrafts?: boolean } = {}): Promise<ProductPlatform[]> {
   const entries = await getCollection('products', ({ data }) => options.includeDrafts || !data.draft);
   return entries
@@ -89,7 +95,7 @@ export function toPublicB2BRecord(product: ProductPlatform, origin: string): Pub
     features: product.features,
     evidence_stage: product.evidenceStage,
     url: abs(`/products/${product.id}/`),
-    image_url: abs(`/product-images/${product.id}.webp`),
+    image_url: abs(productImageUrl(product.id)),
     rfq_url: abs(`/contact/?source=pdp&model=${encodeURIComponent(product.code)}&product=${encodeURIComponent(product.id)}`),
     sample_url: abs(`/contact/?source=pdp&intent=sample&model=${encodeURIComponent(product.code)}&product=${encodeURIComponent(product.id)}`),
     moq: product.moq || 'On request',

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getProducts } from '../lib/products';
+import { getProducts, productImageUrl } from '../lib/products';
 import { collectionPageSchema } from '../lib/schema';
 const base = Astro.site?.href || Astro.url.origin;
 const products = await getProducts();
@@ -21,7 +21,7 @@ const products = await getProducts();
     <div class="catalog-grid">
       {products.map((p) => {
         return <article id={p.id} class="catalog-card" data-product-item data-category={p.category} data-channels={p.channels} data-power={p.powerFormat} data-features={p.features.join(' ')} data-search={`${p.name} ${p.code} ${p.type} ${p.highlights.join(' ')}`.toLowerCase()}>
-          <a class="catalog-card-visual" href={`/products/${p.id}/`} aria-label={`View ${p.name}`}><img src={`/product-images/${p.id}.webp`} alt={p.name} width="800" height="800" loading="lazy" decoding="async" /><span>{p.code}</span><small>{p.category === 'display' ? 'SMART COCKPIT' : p.category === 'helmet' ? 'WEARABLE CAMERA' : 'RECORDING SYSTEM'}</small></a>
+          <a class="catalog-card-visual" href={`/products/${p.id}/`} aria-label={`View ${p.name}`}><img src={productImageUrl(p.id)} alt={p.name} width="800" height="800" loading="lazy" decoding="async" /><span>{p.code}</span><small>{p.category === 'display' ? 'SMART COCKPIT' : p.category === 'helmet' ? 'WEARABLE CAMERA' : 'RECORDING SYSTEM'}</small></a>
           <div class="catalog-card-body"><div class="catalog-card-tags"><span>{p.type}</span><span>{p.evidenceStage.replace('-', ' ')}</span></div><h2><a href={`/products/${p.id}/`}>{p.name}</a></h2><p>{p.summary}</p><ul>{p.highlights.slice(0, 3).map(x => <li>{x}</li>)}</ul><div class="catalog-card-footer"><span>{p.configurations.length} configuration{p.configurations.length === 1 ? '' : 's'}</span><div><a href={`/contact/?source=catalog&placement=card-rfq&model=${encodeURIComponent(p.code)}&product=${encodeURIComponent(p.id)}`}>Quick RFQ</a><a href={`/products/${p.id}/`}>View product <b>↗</b></a></div></div></div>
         </article>;
       })}

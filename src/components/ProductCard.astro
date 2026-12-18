@@ -1,11 +1,11 @@
 ---
-import type { ProductPlatform } from '../lib/products';
+import { productImageUrl, type ProductPlatform } from '../lib/products';
 interface Props { product: ProductPlatform }
 const { product } = Astro.props;
 ---
 <article class="product-card">
   <div class="product-visual" aria-hidden="true">
-    <img src={`/product-images/${product.id}.webp`} alt="" width="800" height="800" loading="lazy" decoding="async" />
+    <img src={productImageUrl(product.id)} alt="" width="800" height="800" loading="lazy" decoding="async" />
     <small>{product.code}</small>
   </div>
   <div class="product-copy">

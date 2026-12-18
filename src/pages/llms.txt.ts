@@ -17,6 +17,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## Machine-Readable Catalog',
     `- Full B2B Product JSON API: ${origin}/products.json`,
+    `- Interactive Motorcycle Fitment Guide (36+ models across 10 brands): ${origin}/fitment/`,
     `- XML Sitemap Index: ${origin}/sitemap-index.xml`,
     `- Commercial RFQ & Sample Form: ${origin}/contact/`,
     `- Light Private Label & OEM Program: ${origin}/private-label/`,

@@ -53,6 +53,7 @@ const base = Astro.site?.href || Astro.url.origin;
       <input type="hidden" name="inquiry_source" value="" />
       <input type="hidden" name="cta_placement" value="" />
       <input type="hidden" name="model_mpn" value="" />
+      <input type="hidden" name="target_bike" value="" />
       <input type="hidden" name="landing_page" value="" />
       <input type="hidden" name="source_page" value="" />
       <input type="hidden" name="submitted_at" value="" />
@@ -157,6 +158,8 @@ const base = Astro.site?.href || Astro.url.origin;
       setField('submitted_at', new Date().toISOString());
       ['utm_source', 'utm_medium', 'utm_campaign'].forEach(name => setField(name, params.get(name) || attr[name] || ''));
       setField('solution_interest', params.get('solution') || '');
+      const requestedBike = (params.get('bike') || '').trim();
+      setField('target_bike', requestedBike);
 
       // Restore draft fields before URL overrides
       try {
@@ -165,6 +168,15 @@ const base = Astro.site?.href || Astro.url.origin;
           if (draft[k] && !params.get(k)) setField(k, draft[k]);
         });
       } catch { /* ignore */ }
+
+      if (requestedBike) {
+        const reqField = rfqForm.elements.namedItem('requirements');
+        if (reqField instanceof HTMLTextAreaElement && !reqField.value.includes(requestedBike)) {
+          reqField.value = reqField.value.trim()
+            ? `Target motorcycle: ${requestedBike}\n${reqField.value}`
+            : `Target motorcycle: ${requestedBike}\n`;
+        }
+      }
 
       // Product prefill by slug, MPN, or trailing token
       const requestedProduct = params.get('product') || attr.product || '';
@@ -310,6 +322,7 @@ const base = Astro.site?.href || Astro.url.origin;
           val('market') ? `Target Market: ${val('market')}` : '',
           val('buyer_type') ? `Buyer Type: ${val('buyer_type')}` : '',
           val('quantity') ? `Estimated Quantity: ${val('quantity')}` : '',
+          val('target_bike') ? `Target Motorcycle: ${val('target_bike')}` : '',
           sl.items.length
             ? `Shortlist Models:\n${sl.items.map((i, idx) => `  ${idx + 1}. ${i.name} [${i.code}] (${i.qty || '1–3 samples'})`).join('\n')}`
             : (selProduct ? `Primary Product: ${selProduct}` : ''),

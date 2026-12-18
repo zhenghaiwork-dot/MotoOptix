@@ -1,0 +1,419 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EditorialBanner from '../components/EditorialBanner.astro';
+import { getProducts, productImageUrl } from '../lib/products';
+import { bikeFitmentRecords, fitmentArchitectures, fitmentBrands } from '../data/fitment';
+
+const products = await getProducts();
+const productBySlug = new Map(products.map((p) => [p.id, p]));
+
+const fitmentFaqs = [
+  {
+    q: 'Which BMW motorcycles accept the C6 16-pin OEM cradle display without cutting wires?',
+    a: 'BMW models equipped with the factory Navigation Preparation (16-pin locking cradle on the 12 mm upper bar or handlebar center)—including R 1200 GS LC, R 1250 GS/GSA, R 1300 GS, F 750/850/900 GS, and S 1000 XR—accept the C6 snap-in display directly. Always confirm the customer bike has the factory Nav Prep option installed and check electric windscreen clearance on a sample unit.',
+  },
+  {
+    q: 'Why do you recommend a hidden DVR instead of a CarPlay screen for 2020+ Honda Africa Twin or 2018+ Gold Wing?',
+    a: '2020+ CRF1100L Africa Twin, 2018+ GL1800 Gold Wing, and 2019+ Harley-Davidson Boom! Box GTS / Skyline OS bikes already ship with factory Apple CarPlay. Adding a second handlebar display clutters the cockpit and creates buyer returns. Pairing these bikes with a concealed SE3 dual 1080P ACC DVR gives riders automatic front-and-rear accident evidence without duplicating navigation.',
+  },
+  {
+    q: 'Can standard 22–28 mm handlebar clamps fit Harley-Davidson 1.25-inch cruiser bars or shrouded Vespa scooters?',
+    a: 'No. Many Harley-Davidson and Indian cruisers use 1.25-inch (32 mm) handlebars, which require wider clamps such as the M782 (12–33 mm) or T7 (15–33 mm) brackets. Conversely, Vespa GTS/Primavera and Yamaha NMAX/XMAX scooters hide the handlebar inside plastic shrouds and require 8–10 mm mirror-stalk mounts, helmet cameras (C9/C20), or under-seat hidden DVRs (SE3).',
+  },
+  {
+    q: 'Are these bike fitment mappings verified across every aftermarket windscreen and model-year revision?',
+    a: 'All hardware dimensions and bracket ranges are currently supplier-listed and mapped against factory cockpit geometry. Dealers and importers should always order 1–3 paid evaluation samples to confirm year-specific connector plugs, aftermarket windscreen clearance, and rear camera cable routing before placing a batch stock order.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: fitmentFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const enrichedRecords = bikeFitmentRecords.map((rec) => {
+  const matched = rec.recommendedSlugs
+    .map((slug) => productBySlug.get(slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const kitPayload = matched.map((p) => ({ slug: p.id, code: p.code, name: p.name }));
+  const first = matched[0];
+  const quoteHref = `/contact/?source=fitment&placement=bike-card&bike=${encodeURIComponent(`${rec.brand} ${rec.model}`)}${first ? `&product=${encodeURIComponent(first.id)}&model=${encodeURIComponent(first.code)}` : ''}`;
+  const searchBlob = [
+    rec.brand,
+    rec.model,
+    rec.years,
+    rec.segmentLabel,
+    rec.mountSpec,
+    rec.powerSpec,
+    rec.fitNote,
+    ...matched.map((p) => `${p.code} ${p.name}`),
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  return { ...rec, matched, kitPayload, quoteHref, searchBlob };
+});
+---
+<BaseLayout
+  title="Motorcycle CarPlay & Dash Cam Fitment Guide"
+  description="Check CarPlay display, 12mm crossbar, BMW 16-pin cradle, and dual-DVR fitment across 36+ BMW, Harley, Honda, Yamaha, Vespa, KTM, Ducati, Triumph, and Indian motorcycles."
+  ogImage="/editorial/motorcycle-carplay-cockpit-daylight-touring.webp"
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Fitment Guide', url: '/fitment/' }]}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+  <section class="page-hero">
+    <p class="kicker dark"><span></span> Motorcycle fitment &amp; cockpit engineering</p>
+    <h1>Motorcycle CarPlay &amp; Dash Cam <em>Fitment Guide.</em></h1>
+    <p>Match 36+ mainstream motorcycle models across 10 brands to the right bracket geometry, CAN-bus or switched ACC power rule, and MotoOptix hardware—including bikes that already carry factory CarPlay and only need a hidden dual DVR.</p>
+    <div class="hero-actions">
+      <a class="button button-accent" href="#fitment-lookup">Find your bike model ↓</a>
+      <a class="button button-ghost" href="/contact/?source=fitment&placement=hero">Request a custom fleet fitment check ↗</a>
+    </div>
+  </section>
+
+  <div class="editorial-band">
+    <EditorialBanner
+      src="/editorial/motorcycle-carplay-cockpit-daylight-touring.webp"
+      alt="Adventure motorcycle cockpit in bright daylight fitted with a weatherproof CarPlay display mounted cleanly on a 12mm windscreen crossbar"
+      kicker="FITMENT REALITY CHECK"
+      caption="Good B2B motorcycle electronics sourcing starts with cockpit geometry: 16-pin BMW cradles, 12 mm ADV crossbars, 32 mm cruiser tubes, and shrouded scooter mirrors each demand different brackets and wiring."
+      variant="ribbon"
+      priority={true}
+    />
+  </div>
+
+  <section class="section" id="fitment-lookup">
+    <div class="section-head">
+      <div>
+        <p class="kicker dark"><span></span> Interactive model lookup</p>
+        <h2>Filter by brand, cockpit architecture, or bike model</h2>
+      </div>
+      <p>Every entry below is indexed directly in static HTML and paired with honest sample-check watch-outs. Add a bike's matched kit to your shortlist or pre-fill a quote brief in one click.</p>
+    </div>
+
+    <div class="fitment-controls" data-fitment-controls>
+      <div class="fitment-search-row">
+        <label class="sr-only" for="fitment-search">Search motorcycle brand, model, or bar size</label>
+        <input
+          id="fitment-search"
+          type="search"
+          class="fitment-search-input"
+          placeholder="Search model, year, or bar size (e.g. R1250GS, Africa Twin, Street Glide, Vespa, 12mm)..."
+          autocomplete="off"
+          data-fitment-search
+        />
+        <button type="button" class="button button-ghost button-small" data-fitment-reset hidden>Reset filters</button>
+      </div>
+
+      <div class="fitment-filter-group">
+        <small>BRAND</small>
+        <div class="fitment-pills" role="group" aria-label="Filter by motorcycle brand">
+          <button type="button" class="fitment-pill is-active" data-filter-brand="all">All Brands</button>
+          {fitmentBrands.map((brand) => (
+            <button type="button" class="fitment-pill" data-filter-brand={brand}>{brand}</button>
+          ))}
+        </div>
+      </div>
+
+      <div class="fitment-filter-group">
+        <small>COCKPIT ARCHITECTURE</small>
+        <div class="fitment-pills" role="group" aria-label="Filter by cockpit architecture">
+          <button type="button" class="fitment-pill is-active" data-filter-segment="all">All Architectures</button>
+          <button type="button" class="fitment-pill" data-filter-segment="bmw-cradle">BMW 16-Pin Cradle</button>
+          <button type="button" class="fitment-pill" data-filter-segment="adv-touring">ADV &amp; 12mm Bar</button>
+          <button type="button" class="fitment-pill" data-filter-segment="cruiser">Cruiser &amp; 1.25" Bar</button>
+          <button type="button" class="fitment-pill" data-filter-segment="naked-sport">Naked &amp; Sport</button>
+          <button type="button" class="fitment-pill" data-filter-segment="scooter">Shrouded Scooters</button>
+          <button type="button" class="fitment-pill" data-filter-segment="factory-carplay">Factory CarPlay (DVR Only)</button>
+        </div>
+      </div>
+
+      <p class="fitment-status" aria-live="polite" data-fitment-status>
+        Showing <strong>{enrichedRecords.length}</strong> model groups across {fitmentBrands.length} brands
+      </p>
+    </div>
+
+    <div class="fitment-grid" data-fitment-grid>
+      {enrichedRecords.map((rec) => (
+        <article
+          class={`fitment-card${rec.factoryCarPlay ? ' is-factory-carplay' : ''}`}
+          id={rec.id}
+          data-fitment-card
+          data-brand={rec.brand}
+          data-segment={rec.segment}
+          data-factory={rec.factoryCarPlay ? 'true' : 'false'}
+          data-search={rec.searchBlob}
+        >
+          <div class="fitment-card-top">
+            <span class="fitment-brand">{rec.brand} · {rec.years}</span>
+            <span class={`fitment-tag${rec.factoryCarPlay ? ' fitment-badge-factory' : ''}`}>
+              {rec.factoryCarPlay ? 'Factory CarPlay · DVR Only' : rec.segmentLabel}
+            </span>
+          </div>
+
+          <h3>{rec.model}</h3>
+
+          <dl class="fitment-specs">
+            <div>
+              <dt>Mount geometry</dt>
+              <dd>{rec.mountSpec}</dd>
+            </div>
+            <div>
+              <dt>Electrical rule</dt>
+              <dd>{rec.powerSpec}</dd>
+            </div>
+          </dl>
+
+          <p class="fitment-note">{rec.fitNote}</p>
+
+          <div class="fitment-watchout">
+            <strong>Sample check:</strong> {rec.watchOut}
+          </div>
+
+          <div class="fitment-skus">
+            <small>MATCHED HARDWARE</small>
+            <div class="fitment-sku-list">
+              {rec.matched.map((item) => (
+                <a class="fitment-sku-chip" href={`/products/${item.id}/`}>
+                  <img
+                    src={productImageUrl(item.id)}
+                    alt={`${item.name} (${item.code})`}
+                    width="36"
+                    height="36"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>
+                    <b>{item.code}</b>
+                    <em>{item.name}</em>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="fitment-actions">
+            <button
+              type="button"
+              class="button button-small"
+              data-fitment-add
+              data-kit-json={JSON.stringify(rec.kitPayload)}
+            >
+              + Add matched kit
+            </button>
+            <a class="fitment-quote-link" href={rec.quoteHref}>Quote for this bike ↗</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="fitment-empty" hidden data-fitment-empty>
+      <h3>Don't see your exact motorcycle model listed?</h3>
+      <p>Send us the motorcycle brand, model year, handlebar diameter (or factory cradle type), and whether you need CarPlay navigation or hidden dual-channel recording. We will map the right bracket and power kit for your evaluation sample.</p>
+      <div class="hero-actions">
+        <button type="button" class="button button-ghost" data-fitment-reset-empty>Show all 28 model groups</button>
+        <a class="button button-accent" href="/contact/?source=fitment&placement=unlisted-bike">Ask for a custom bike fitment check ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fitment-matrix-section">
+    <div class="section-head">
+      <div>
+        <p class="kicker dark"><span></span> Dealer quick-reference</p>
+        <h2>Five motorcycle cockpit architectures that cover 90% of B2B orders</h2>
+      </div>
+      <p>Instead of stocking one bracket per model year, successful motorcycle electronics dealers group inventory around these five mechanical and electrical interfaces.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="spec-table fitment-matrix-table">
+        <thead>
+          <tr>
+            <th>Cockpit Architecture</th>
+            <th>Representative Models</th>
+            <th>Primary Hardware Match</th>
+            <th>Power &amp; Verification Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          {fitmentArchitectures.map((arch) => (
+            <tr>
+              <td><strong>{arch.name}</strong></td>
+              <td>{arch.examples}</td>
+              <td>{arch.hardware}</td>
+              <td>{arch.powerRule}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="kicker dark"><span></span> Deep-dive engineering guides</p>
+        <h2>Platform-specific fitment &amp; sourcing playbooks</h2>
+      </div>
+      <p>Read the detailed wiring, bracket diameter, vibration-damping, and competitor-benchmark notes for the three highest-demand motorcycle buyer clusters.</p>
+    </div>
+
+    <div class="fitment-guides-grid">
+      <a class="fitment-guide-card" href="/resources/bmw-gs-rt-xr-carplay-and-dash-cam-fitment-guide/">
+        <small>BMW 16-PIN &amp; CAN-BUS</small>
+        <h3>BMW GS, RT &amp; XR CarPlay &amp; Dash Cam Fitment Guide</h3>
+        <p>16-pin OEM Nav Prep snap-in (C6), Wonder Wheel notes, HEX ezCAN wiring rules, and why 2021+ R 1250 RT 10.25" TFT models pair best with hidden SE3 DVRs.</p>
+        <span>Read BMW guide →</span>
+      </a>
+      <a class="fitment-guide-card" href="/resources/harley-davidson-and-cruiser-carplay-dash-cam-guide/">
+        <small>CRUISER &amp; BAGGER</small>
+        <h3>Harley-Davidson &amp; Cruiser CarPlay &amp; Dash Cam Guide</h3>
+        <p>Solving 1.25-inch (32 mm) bar clamps, V-twin idle vibration, sun hoods on batwing/Road King setups, and separating pre-2019 Boom! 6.5GT bikes from factory-CarPlay GTS/Skyline models.</p>
+        <span>Read cruiser guide →</span>
+      </a>
+      <a class="fitment-guide-card" href="/resources/adv-touring-motorcycle-crossbar-canbus-fitment-guide/">
+        <small>ADV &amp; LONG-RANGE TOURING</small>
+        <h3>ADV Motorcycle CarPlay, 12mm Bar &amp; CAN-Bus Guide</h3>
+        <p>Ténéré 700, Transalp, KTM ACC2 plugs, Ducati Multistrada, offline Android 14 GPX (M23) vs Linux M8D/T7, and honest Africa Twin factory-CarPlay exclusions.</p>
+        <span>Read ADV guide →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="kicker dark"><span></span> Fitment verification FAQ</p>
+        <h2>Common dealer &amp; workshop fitment questions</h2>
+      </div>
+      <p>All fitment mappings reflect current supplier-listed bracket specs and factory cockpit geometry. Always confirm edge cases on a paid 1–3 unit sample.</p>
+    </div>
+
+    <div class="faq-list">
+      {fitmentFaqs.map((item) => (
+        <details class="faq-item">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div>
+      <p class="kicker"><span></span> Build a mixed-bike dealer starter pack</p>
+      <h2>Tell us your top 3 local bike models—we will map your starter SKU mix.</h2>
+      <p>Most independent dealers cover 80% of walk-in demand with 3–4 core platforms (for example: C6 for BMW GS, M8D or T7 for ADV/touring, and SE3 for factory-CarPlay bikes &amp; scooters).</p>
+    </div>
+    <a class="button button-accent" href="/contact/?source=fitment&placement=bottom-cta">Request a bike-mix shortlist ↗</a>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const controls = document.querySelector('[data-fitment-controls]');
+      const cards = [...document.querySelectorAll('[data-fitment-card]')];
+      if (!controls || !cards.length) return;
+
+      const searchInput = controls.querySelector('[data-fitment-search]');
+      const brandBtns = [...controls.querySelectorAll('[data-filter-brand]')];
+      const segBtns = [...controls.querySelectorAll('[data-filter-segment]')];
+      const statusEl = controls.querySelector('[data-fitment-status]');
+      const resetBtn = controls.querySelector('[data-fitment-reset]');
+      const resetEmptyBtn = document.querySelector('[data-fitment-reset-empty]');
+      const emptyEl = document.querySelector('[data-fitment-empty]');
+
+      let activeBrand = 'all';
+      let activeSegment = 'all';
+      let query = '';
+
+      const applyFilters = () => {
+        const q = query.trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const brand = card.getAttribute('data-brand') || '';
+          const segment = card.getAttribute('data-segment') || '';
+          const factory = card.getAttribute('data-factory') === 'true';
+          const blob = card.getAttribute('data-search') || '';
+
+          const matchBrand = activeBrand === 'all' || brand === activeBrand;
+          const matchSeg =
+            activeSegment === 'all' ||
+            (activeSegment === 'factory-carplay' ? factory : segment === activeSegment);
+          const matchQuery = !q || blob.includes(q);
+
+          const show = matchBrand && matchSeg && matchQuery;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        const hasFilter = activeBrand !== 'all' || activeSegment !== 'all' || q.length > 0;
+        if (resetBtn) resetBtn.hidden = !hasFilter;
+        if (emptyEl) emptyEl.hidden = visible > 0;
+        if (statusEl) {
+          statusEl.innerHTML = hasFilter
+            ? `Showing <strong>${visible}</strong> matching model ${visible === 1 ? 'group' : 'groups'} of ${cards.length}`
+            : `Showing <strong>${cards.length}</strong> model groups across 10 brands`;
+        }
+      };
+
+      const resetAll = () => {
+        activeBrand = 'all';
+        activeSegment = 'all';
+        query = '';
+        if (searchInput instanceof HTMLInputElement) searchInput.value = '';
+        brandBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-filter-brand') === 'all'));
+        segBtns.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-filter-segment') === 'all'));
+        applyFilters();
+      };
+
+      brandBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeBrand = btn.getAttribute('data-filter-brand') || 'all';
+          brandBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyFilters();
+        });
+      });
+
+      segBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeSegment = btn.getAttribute('data-filter-segment') || 'all';
+          segBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', () => {
+        if (searchInput instanceof HTMLInputElement) {
+          query = searchInput.value;
+          applyFilters();
+        }
+      });
+
+      resetBtn?.addEventListener('click', resetAll);
+      resetEmptyBtn?.addEventListener('click', resetAll);
+
+      document.querySelectorAll('[data-fitment-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          try {
+            const items = JSON.parse(btn.getAttribute('data-kit-json') || '[]');
+            if (Array.isArray(items) && items.length && window.MotoShortlist) {
+              window.MotoShortlist.addMany(items);
+              window.MotoShortlist.openDrawer();
+            }
+          } catch { /* ignore */ }
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

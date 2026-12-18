@@ -970,7 +970,16 @@ main{overflow-x:clip;overflow-y:visible}
 }
 
 /* === V24: Awwwards Jury Craft Polish — Header Shortlist, PDP Above-the-Fold, Zero Dock Overlap & Typographic Precision === */
-.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:auto;order:2}
+.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:0;order:2}
+@media(min-width:1240px){
+  .site-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+  .site-header .brand{justify-self:start;order:0}
+  .site-header .mega-nav{justify-self:center;order:0}
+  .site-header .header-actions{justify-self:end;margin-left:0;order:0}
+}
+@media(max-width:900px){
+  .header-actions{margin-left:auto;order:2}
+}
 .header-actions .header-cta{background:var(--lime);color:var(--ink);height:40px;padding:0 16px;border-radius:10px;gap:8px;font:600 13.5px/1 'DM Sans';margin:0;white-space:nowrap;box-shadow:0 6px 18px rgba(255,90,31,.24);order:0}
 .header-actions .menu-toggle{order:0}
 .header-actions .header-cta:hover{background:#f04f14}

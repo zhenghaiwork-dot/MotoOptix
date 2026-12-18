@@ -3,9 +3,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import RelatedResources from '../../components/RelatedResources.astro';
 import BuyingPathDeepDive from '../../components/BuyingPathDeepDive.astro';
 import { applications, solutions } from '../../data/site';
+import { getHeroBackdrop } from '../../data/hero-backdrops';
 import { getProducts, productImageUrl } from '../../lib/products';
 export function getStaticPaths() { return applications.map(item => ({ params: { id: item.id }, props: { item } })); }
 const { item } = Astro.props;
+const backdrop = getHeroBackdrop(item.id);
 const products = await getProducts();
 const relatedProducts = products.filter(product => item.recommendedProducts.includes(product.id));
 const relatedSolutions = solutions.filter(solution => item.relatedSolutions.includes(solution.id));
@@ -19,7 +21,7 @@ const heroContactHref = `/contact/?source=application&placement=hero&application
 const protocolContactHref = `/contact/?source=application&placement=protocol&application=${item.id}`;
 ---
 <BaseLayout title={seoTitle} description={item.summary} breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Applications', url: '/applications/' }, { name: item.title, url: `/applications/${item.id}/` }]}>
-  <section class="solution-hero"><div><p class="kicker dark"><span></span> {item.eyebrow}</p><h1>{item.title}</h1><p>{item.summary}</p><a class="button button-accent" href={heroContactHref}>{item.cta} <span>↗</span></a></div><aside><small>THE OPERATING PROBLEM</small><p>{item.problem}</p></aside></section>
+  <section class="solution-hero has-backdrop"><div class="solution-hero-bg" aria-hidden="true"><img src={backdrop.src} alt="" width="1536" height="864" loading="eager" fetchpriority="high" decoding="async" style={`object-position:${backdrop.position}`} /></div><div class="solution-hero-copy"><p class="kicker"><span></span> {item.eyebrow}</p><h1>{item.title}</h1><p>{item.summary}</p><a class="button button-accent" href={heroContactHref}>{item.cta} <span>↗</span></a></div><aside><small>THE OPERATING PROBLEM</small><p>{item.problem}</p></aside></section>
   <section class="solution-columns"><div><small>WHAT TO PLAN</small><ol>{item.priorities.map((value, i) => <li><span>0{i + 1}</span>{value}</li>)}</ol></div><div><small>WHAT TO VERIFY</small><ol>{item.verification.map((value, i) => <li><span>0{i + 1}</span>{value}</li>)}</ol></div></section>
   <BuyingPathDeepDive id={item.id} contactHref={protocolContactHref} ctaLabel={item.cta} />
   <section class="recommended"><div><p class="kicker dark"><span></span> Related paths</p><h2>Move from use case to a real shortlist.</h2><p>These links are starting points. Final suitability remains dependent on the selected supplier revision and sample.</p></div><div>{relatedProducts.map(product => <a class="rec-product-card" href={`/products/${product.id}/`}><img src={productImageUrl(product.id)} alt={product.name} width="64" height="64" loading="lazy" decoding="async" /><div><small>PRODUCT · {product.code}</small><h3>{product.name}</h3><span>Review platform →</span></div></a>)}{relatedSolutions.map(solution => <a href={`/solutions/${solution.id}/`}><small>SOLUTION · {solution.eyebrow}</small><h3>{solution.title}</h3><span>Review buying path →</span></a>)}</div></section>

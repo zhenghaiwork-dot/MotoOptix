@@ -1206,7 +1206,7 @@ main{overflow-x:clip;overflow-y:visible}
 .page-hero>p:last-child,.page-hero>p:not(.kicker){max-width:64ch;font-size:17.5px;line-height:1.68;color:#3c433f;margin:0}
 .page-hero .hero-actions{margin-top:26px}
 
-/* 2. Refined .solution-hero across all 21 buying-path pages (kill 690px bloat, watermark & top bar) */
+/* 2. Refined .solution-hero across all 21 buying-path pages — atmospheric photo backdrop + dark-charcoal scrim */
 .solution-hero{min-height:0;padding:58px max(24px,calc((100vw - 1320px)/2)) 62px;gap:clamp(36px,5vw,76px);align-items:center}
 .solution-hero:before{display:none}
 .solution-hero h1{font:600 clamp(34px,4vw,54px)/1.08 'Manrope';letter-spacing:-.045em;margin:16px 0 18px;text-wrap:balance}
@@ -1215,6 +1215,16 @@ main{overflow-x:clip;overflow-y:visible}
 .solution-hero aside:before,.solution-hero aside:after{display:none}
 .solution-hero aside small{margin-top:0;font:700 10px/1.2 'DM Sans';letter-spacing:.15em;color:var(--lime)}
 .solution-hero aside p{font-size:15.5px;line-height:1.68;color:#dfe3df;margin:14px 0 0}
+
+.solution-hero.has-backdrop{isolation:isolate;background:#141715;color:#fff;padding:66px max(24px,calc((100vw - 1320px)/2)) 72px;border-bottom:1px solid rgba(16,23,22,.12)}
+.solution-hero.has-backdrop>.solution-hero-bg{position:absolute;inset:0;max-width:none;z-index:-2;pointer-events:none;overflow:hidden}
+.solution-hero.has-backdrop>.solution-hero-bg img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72) contrast(1.04);opacity:.74;transform:scale(1.01)}
+.solution-hero.has-backdrop:after{content:'';position:absolute;inset:0;left:0;right:0;top:0;bottom:0;height:auto;z-index:-1;pointer-events:none;background:linear-gradient(96deg,rgba(15,18,16,.91) 0%,rgba(15,18,16,.79) 52%,rgba(15,18,16,.56) 100%),linear-gradient(180deg,rgba(15,18,16,.34) 0%,rgba(15,18,16,.14) 52%,rgba(15,18,16,.46) 100%)}
+.solution-hero.has-backdrop .kicker{color:#dce0db}
+.solution-hero.has-backdrop h1{color:#fff;max-width:18ch}
+.solution-hero.has-backdrop>.solution-hero-copy>p:not(.kicker){color:#e4e7e3;max-width:58ch}
+.solution-hero.has-backdrop aside{background:rgba(14,17,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 48px rgba(0,0,0,.28)}
+.solution-hero.has-backdrop aside p{color:#eef1ee}
 
 /* 3. Lightweight in-page jump navigation (e.g. /fitment/) */
 .page-jump-nav{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding:14px max(24px,calc((100vw - 1320px)/2));background:#fff;border-bottom:1px solid rgba(16,23,22,.09)}
@@ -1308,6 +1318,8 @@ main{overflow-x:clip;overflow-y:visible}
   .page-hero h1{font-size:32px;line-height:1.1}
   .page-hero>p:last-child,.page-hero>p:not(.kicker){font-size:15.5px}
   .solution-hero{padding:28px 18px 40px;gap:24px}
+  .solution-hero.has-backdrop{padding:36px 18px 44px;gap:24px}
+  .solution-hero.has-backdrop:after{background:linear-gradient(180deg,rgba(15,18,16,.84) 0%,rgba(15,18,16,.78) 55%,rgba(15,18,16,.88) 100%)}
   .solution-hero h1{font-size:30px;line-height:1.12}
   .solution-hero>div>p{font-size:15.5px}
   .solution-hero aside{padding:22px}

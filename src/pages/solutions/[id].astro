@@ -2,14 +2,16 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import RelatedResources from '../../components/RelatedResources.astro';
 import { solutions } from '../../data/site';
+import { getHeroBackdrop } from '../../data/hero-backdrops';
 import { getProducts, productImageUrl } from '../../lib/products';
 export function getStaticPaths() { return solutions.map(solution => ({ params: { id: solution.id }, props: { solution } })); }
 const { solution } = Astro.props;
+const backdrop = getHeroBackdrop(solution.id);
 const products = await getProducts();
 const recommended = products.filter(product => solution.recommendedProducts.includes(product.id));
 ---
 <BaseLayout title={solution.title} description={solution.summary} breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Solutions', url: '/solutions/' }, { name: solution.eyebrow, url: `/solutions/${solution.id}/` }]}>
-  <section class="solution-hero"><div><p class="kicker dark"><span></span> {solution.eyebrow}</p><h1>{solution.title}</h1><p>{solution.summary}</p><a class="button button-accent" href={`/contact/?source=solution&placement=hero&solution=${solution.id}`}>{solution.cta} <span>↗</span></a></div><aside><small>THE BUYING PROBLEM</small><p>{solution.problem}</p></aside></section>
+  <section class="solution-hero has-backdrop"><div class="solution-hero-bg" aria-hidden="true"><img src={backdrop.src} alt="" width="1536" height="864" loading="eager" fetchpriority="high" decoding="async" style={`object-position:${backdrop.position}`} /></div><div class="solution-hero-copy"><p class="kicker"><span></span> {solution.eyebrow}</p><h1>{solution.title}</h1><p>{solution.summary}</p><a class="button button-accent" href={`/contact/?source=solution&placement=hero&solution=${solution.id}`}>{solution.cta} <span>↗</span></a></div><aside><small>THE BUYING PROBLEM</small><p>{solution.problem}</p></aside></section>
   <section class="solution-columns"><div><small>DECISION PRIORITIES</small><ol>{solution.priorities.map((item, i) => <li><span>0{i+1}</span>{item}</li>)}</ol></div><div><small>PROGRAM DELIVERABLES</small><ol>{solution.deliverables.map((item, i) => <li><span>0{i+1}</span>{item}</li>)}</ol></div></section>
   <section class="recommended"><div><p class="kicker dark"><span></span> Starting platforms</p><h2>Products worth evaluating.</h2><p>These are starting points, not a claim that every feature or market requirement is already satisfied.</p></div><div>{recommended.map(product => <a class="rec-product-card" href={`/products/${product.id}/`}><img src={productImageUrl(product.id)} alt={product.name} width="64" height="64" loading="lazy" decoding="async" /><div><small>{product.code}</small><h3>{product.name}</h3><span>Review configuration →</span></div></a>)}</div></section>
   <section class="truth-panel"><div><span>COMMERCIAL CHECKPOINT</span><h2>A recommended platform remains provisional until sampled.</h2></div><p>Final suitability depends on the selected supplier revision, installation, documentation, destination requirements and commercial terms. The quotation should identify the exact configuration being offered.</p></section>

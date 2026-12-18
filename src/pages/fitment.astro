@@ -76,7 +76,7 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
     <p>Match 36+ mainstream motorcycle models across 10 brands to the right bracket geometry, CAN-bus or switched ACC power rule, and MotoOptix hardware—including bikes that already carry factory CarPlay and only need a hidden dual DVR.</p>
     <div class="hero-actions">
       <a class="button button-accent" href="#fitment-lookup">Find your bike model ↓</a>
-      <a class="button button-ghost" href="/contact/?source=fitment&placement=hero">Request a custom fleet fitment check ↗</a>
+      <a class="button button-ghost" href="/contact/?source=fitment&placement=hero">Request custom fitment check ↗</a>
     </div>
   </section>
 
@@ -143,7 +143,7 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
     </div>
 
     <div class="fitment-grid" data-fitment-grid>
-      {enrichedRecords.map((rec) => (
+      {enrichedRecords.map((rec, idx) => (
         <article
           class={`fitment-card${rec.factoryCarPlay ? ' is-factory-carplay' : ''}`}
           id={rec.id}
@@ -189,7 +189,7 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
                     alt={`${item.name} (${item.code})`}
                     width="36"
                     height="36"
-                    loading="lazy"
+                    loading={idx < 4 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
                   <span>

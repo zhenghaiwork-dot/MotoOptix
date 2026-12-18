@@ -21,14 +21,28 @@ const articleSchema = {
   author: { '@type': 'Organization', name: 'MotoOptix' },
   publisher: { '@type': 'Organization', name: 'MotoOptix' },
 };
+const matchedProducts = products.filter(x => relatedProductIds.includes(x.id));
+const collectionLinksMap = new Map<string, { label: string; title: string; href: string }>();
+matchedProducts.forEach((p) => {
+  if (p.category === 'display') collectionLinksMap.set('display', { label: 'CATEGORY HUB', title: 'Motorcycle CarPlay & Smart Displays', href: '/collections/motorcycle-carplay-displays/' });
+  else if (p.category === 'dvr') collectionLinksMap.set('dvr', { label: 'CATEGORY HUB', title: 'Dual-Channel Motorcycle DVRs', href: '/collections/dual-channel-motorcycle-dvrs/' });
+  else collectionLinksMap.set('helmet', { label: 'CATEGORY HUB', title: 'Motorcycle Helmet & Commuter Cameras', href: '/collections/motorcycle-helmet-cameras/' });
+});
+if (collectionLinksMap.size === 0) {
+  collectionLinksMap.set('all', { label: 'CATEGORY HUB', title: 'All Motorcycle Dash Cams', href: '/collections/motorcycle-dash-cams/' });
+}
 const related = [
-  ...products.filter(x => relatedProductIds.includes(x.id)).map(x => ({ label: 'PRODUCT PLATFORM', title: x.name, href: `/products/${x.id}/` })),
+  ...collectionLinksMap.values(),
+  { label: 'BIKE COMPATIBILITY', title: 'Interactive Motorcycle Fitment Guide (36+ Models)', href: '/fitment/' },
+  ...matchedProducts.map(x => ({ label: 'PRODUCT PLATFORM', title: x.name, href: `/products/${x.id}/` })),
   ...requirements.filter(x => resource.data.relatedRequirements.includes(x.id)).map(x => ({ label: 'TECHNICAL REQUIREMENT', title: x.title, href: `/requirements/${x.id}/` })),
   ...applications.filter(x => resource.data.relatedApplications.includes(x.id)).map(x => ({ label: 'APPLICATION', title: x.title, href: `/applications/${x.id}/` })),
   ...solutions.filter(x => resource.data.relatedSolutions.includes(x.id)).map(x => ({ label: 'BUYER SOLUTION', title: x.title, href: `/solutions/${x.id}/` })),
   ...supportTopics.filter(x => resource.data.relatedSupport.includes(x.id)).map(x => ({ label: 'BUYER SUPPORT', title: x.title, href: `/support/${x.id}/` })),
   ...comparisonGuides.filter(x => resource.data.relatedComparisons.includes(x.id)).map(x => ({ label: 'COMPARISON GUIDE', title: x.title, href: `/compare/${x.id}/` })),
 ];
+const sidebarCtaHref = `/contact/?source=resource&placement=sidebar&utm_campaign=${encodeURIComponent(resource.id)}`;
+const bottomCtaHref = `/contact/?source=resource&placement=bottom-cta&utm_campaign=${encodeURIComponent(resource.id)}`;
 ---
 <BaseLayout title={resource.data.seo?.title || resource.data.title} description={resource.data.seo?.description || resource.data.description} ogType="article" ogImage={resource.data.cover} breadcrumbs={crumbs}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
@@ -43,7 +57,7 @@ const related = [
       />
     </div>
   )}
-  <div class="article-layout"><aside><span>IN THIS GUIDE</span><ol>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol><a class="button" href="/contact/">Discuss a requirement ↗</a></aside><article class="prose"><Content /></article></div>
+  <div class="article-layout"><aside><span>IN THIS GUIDE</span><ol>{headings.filter(h => h.depth === 2).map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol><a class="button" href={sidebarCtaHref}>Discuss a requirement ↗</a></aside><article class="prose"><Content /></article></div>
   {related.length > 0 && <section class="article-related"><header><p class="kicker dark"><span></span> Continue the buying journey</p><h2>Connect this guide to a product decision.</h2></header><div>{related.map(item => <a href={item.href}><small>{item.label}</small><strong>{item.title}</strong><span>Open related page →</span></a>)}</div></section>}
-  <section class="article-cta"><div><small>NEED A PRODUCT SHORTLIST?</small><h2>Turn the checklist into a buying brief.</h2></div><a class="button button-light" href="/contact/">Request sourcing support ↗</a></section>
+  <section class="article-cta"><div><small>NEED A PRODUCT SHORTLIST?</small><h2>Turn the checklist into a buying brief.</h2></div><a class="button button-light" href={bottomCtaHref}>Request sourcing support ↗</a></section>
 </BaseLayout>

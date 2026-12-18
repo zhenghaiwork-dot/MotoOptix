@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import EditorialBanner from '../../components/EditorialBanner.astro';
+import CollectionCrossNav from '../../components/CollectionCrossNav.astro';
 import { getProducts } from '../../lib/products';
 import { collectionPageSchema } from '../../lib/schema';
 
@@ -58,6 +59,8 @@ const faqSchema = {
     <p>Curated 5-inch to 7-inch waterproof motorcycle CarPlay and Android Auto screens—including dual-camera BSD kits, magnetic quick-release mounts, BMW OEM cradle units and Android 14 4G cockpits. Built for dealers, custom workshops and small moto brands.</p>
   </section>
 
+  <CollectionCrossNav active="carplay" mode="switcher" />
+
   <section class="editorial-ribbon-section">
     <EditorialBanner
       src="/editorial/motorcycle-carplay-cockpit-daylight-touring.webp"
@@ -105,6 +108,16 @@ const faqSchema = {
       <div><span>Related guides</span><b><a href="/requirements/motorcycle-screen-sunlight-readability/">Sunlight readability</a> · <a href="/compare/5-inch-vs-6-25-inch-motorcycle-display/">5" vs 6.25" guide</a></b></div>
     </div>
   </section>
+
+  <CollectionCrossNav
+    active="carplay"
+    mode="guides"
+    guides={[
+      { kicker: 'BMW 16-PIN & CAN-BUS', title: 'BMW GS, RT and XR CarPlay & Dash Cam Guide', summary: '16-pin OEM Nav Prep cradle snap-in (C6), Wonder Wheel notes, and why 2021+ RT models need hidden SE3.', href: '/resources/bmw-gs-rt-xr-carplay-and-dash-cam-fitment-guide/' },
+      { kicker: 'CRUISER & BAGGER', title: 'Harley-Davidson CarPlay and Dash Cam Guide', summary: 'Solving 1.25-inch (32 mm) cruiser bars, V-twin vibration, and pre-2019 Boom! 6.5GT vs factory-CarPlay GTS.', href: '/resources/harley-davidson-and-cruiser-carplay-dash-cam-guide/' },
+      { kicker: 'DEALER PLAYBOOK · 2026', title: 'Best Motorcycle CarPlay Displays for Dealers', summary: 'Screen-size demand ladder (5" vs 6.25" vs 7"), sunlight nit benchmarks, and small-batch stocking mix.', href: '/resources/best-motorcycle-carplay-display-dealer-guide/' },
+    ]}
+  />
 
   <section class="faq-groups">
     <div class="faq-group">

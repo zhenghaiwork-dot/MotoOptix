@@ -1,0 +1,69 @@
+---
+import { productImageUrl } from '../lib/products';
+
+interface GuideLink {
+  kicker: string;
+  title: string;
+  summary: string;
+  href: string;
+}
+
+interface Props {
+  active: 'carplay' | 'dash-cams' | 'dual-dvr' | 'helmet';
+  mode: 'switcher' | 'guides';
+  guides?: GuideLink[];
+  fitmentNote?: string;
+}
+
+const { active, mode, guides = [], fitmentNote = 'Verify 16-pin BMW cradles, 12 mm ADV crossbars, 32 mm cruiser bars, and factory-CarPlay exclusions across 36+ bike models.' } = Astro.props;
+
+const collections = [
+  { id: 'carplay', label: 'CarPlay Displays', href: '/collections/motorcycle-carplay-displays/', thumb: 'vision-pro-625' },
+  { id: 'dash-cams', label: 'Motorcycle Dash Cams', href: '/collections/motorcycle-dash-cams/', thumb: 'carplay-2k-bsd-display-t7' },
+  { id: 'dual-dvr', label: 'Dual-Channel DVRs', href: '/collections/dual-channel-motorcycle-dvrs/', thumb: 'screenless-dual-dvr' },
+  { id: 'helmet', label: 'Helmet & Commuter', href: '/collections/motorcycle-helmet-cameras/', thumb: 'helmet-wifi-camera-c9' },
+] as const;
+---
+
+{mode === 'switcher' && (
+  <nav class="collection-switcher" aria-label="Switch product collection">
+    <div class="collection-switcher-pills">
+      {collections.map((c) => (
+        <a
+          href={c.href}
+          class:list={{ 'is-active': c.id === active }}
+          aria-current={c.id === active ? 'page' : undefined}
+        >
+          <img src={productImageUrl(c.thumb)} alt="" width="28" height="28" loading="eager" decoding="async" />
+          <span>{c.label}</span>
+        </a>
+      ))}
+    </div>
+    <div class="collection-switcher-links">
+      <a href="/fitment/">Check bike fitment (36+ models) →</a>
+      <a href="/compare/">Compare specs →</a>
+    </div>
+  </nav>
+)}
+
+{mode === 'guides' && guides.length > 0 && (
+  <section class="section collection-guides-band">
+    <div class="section-head">
+      <div>
+        <p class="kicker dark"><span></span> Fitment &amp; sourcing guides</p>
+        <h2>Go deeper before selecting your evaluation sample</h2>
+      </div>
+      <p>{fitmentNote} <a class="fitment-inline-link" href="/fitment/">Open interactive bike fitment guide →</a></p>
+    </div>
+    <div class="fitment-guides-grid">
+      {guides.map((g) => (
+        <a class="fitment-guide-card" href={g.href}>
+          <small>{g.kicker}</small>
+          <h3>{g.title}</h3>
+          <p>{g.summary}</p>
+          <span>Read guide →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

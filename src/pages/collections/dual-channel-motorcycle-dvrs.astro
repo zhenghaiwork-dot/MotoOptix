@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import EditorialBanner from '../../components/EditorialBanner.astro';
+import CollectionCrossNav from '../../components/CollectionCrossNav.astro';
 import { getProducts } from '../../lib/products';
 import { collectionPageSchema } from '../../lib/schema';
 
@@ -54,6 +55,8 @@ const faqSchema = {
     <p>Hardwired front-and-rear motorcycle recording systems built around automatic ACC ignition control—from discreet under-seat DVRs for workshops and delivery fleets to cockpit CarPlay screens with integrated dual recording.</p>
   </section>
 
+  <CollectionCrossNav active="dual-dvr" mode="switcher" />
+
   <section class="editorial-ribbon-section">
     <EditorialBanner
       src="/editorial/dual-channel-motorcycle-dvr-rain-road.webp"
@@ -97,6 +100,17 @@ const faqSchema = {
       <div><span>Spare-parts continuity</span><b><a href="/support/spare-parts-and-replacement-planning/">Replacement parts planning →</a></b></div>
     </div>
   </section>
+
+  <CollectionCrossNav
+    active="dual-dvr"
+    mode="guides"
+    fitmentNote="Installing a hidden SE3 or SE7 on a 2020+ Africa Twin, Gold Wing, BMW RT, or scooter fleet? Check model-by-model ACC rules first."
+    guides={[
+      { kicker: 'INSTALLATION · WIRING', title: 'ACC Motorcycle Dash Cam Wiring & Fuse-Tap Guide', summary: '2-wire vs 3-wire kits, 5Ah–18Ah battery drain math, 12.2V–12.4V LVC rules, and CAN-bus bikes.', href: '/resources/planning-acc-hardwired-motorcycle-camera-kit/' },
+      { kicker: 'BUYER GUIDE · 2026', title: 'Best Front-and-Rear Motorcycle Dash Cams', summary: 'Hidden screenless ACC DVRs vs CarPlay dual-DVR kits across installer, touring, and delivery channels.', href: '/resources/best-motorcycle-dash-cam-front-and-rear-guide/' },
+      { kicker: 'IP & SEALING SCOPE', title: 'What Motorcycle Camera IP Ratings Actually Prove', summary: 'Why host, camera lenses, and threaded connectors carry separate waterproofing scopes on real bikes.', href: '/resources/what-motorcycle-camera-ip-ratings-prove/' },
+    ]}
+  />
 
   <section class="faq-groups">
     <div class="faq-group">

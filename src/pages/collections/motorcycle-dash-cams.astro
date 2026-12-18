@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import EditorialBanner from '../../components/EditorialBanner.astro';
+import CollectionCrossNav from '../../components/CollectionCrossNav.astro';
 import { getProducts } from '../../lib/products';
 import { collectionPageSchema } from '../../lib/schema';
 
@@ -54,6 +55,8 @@ const faqSchema = {
     <p>Every recording platform in our catalog organized by installation architecture: hardwired screenless dual DVRs, 6.25-inch CarPlay dash cams with BSD, 4G remote fleet units and battery-powered helmet cameras.</p>
   </section>
 
+  <CollectionCrossNav active="dash-cams" mode="switcher" />
+
   <section class="editorial-ribbon-section">
     <EditorialBanner
       src="/editorial/motorcycle-workshop-acc-wiring-bench.webp"
@@ -96,6 +99,16 @@ const faqSchema = {
       <div><span>DVR vs Smart Screen</span><b><a href="/compare/motorcycle-dvr-vs-smart-display/">Platform decision guide →</a></b></div>
     </div>
   </section>
+
+  <CollectionCrossNav
+    active="dash-cams"
+    mode="guides"
+    guides={[
+      { kicker: 'INSTALL & COST', title: 'Motorcycle Dash Cam Installation Cost & Wiring Guide', summary: 'Workshop labor benchmarks, fuse-tap hardware, and hidden vs handlebar installation scope.', href: '/resources/motorcycle-dash-cam-installation-cost-and-wiring-guide/' },
+      { kicker: 'DEALER BENCHMARKS', title: 'Chigee, Carpuride & INNOVV Alternatives for Dealers', summary: 'Where wholesale platforms compete cleanly on dealer margin, mounting variety, and light private label.', href: '/resources/chigee-carpuride-innovv-alternatives-for-dealers/' },
+      { kicker: 'CHANNEL COMPARISON', title: 'Motorcycle Dash Cams: Installers vs Fleet Operators', summary: 'How workshop retail kits differ from standardized commercial delivery-fleet hardware trials.', href: '/compare/motorcycle-dash-cam-installers-vs-fleets/' },
+    ]}
+  />
 
   <section class="faq-groups">
     <div class="faq-group">

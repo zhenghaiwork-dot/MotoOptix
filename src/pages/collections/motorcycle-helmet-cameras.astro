@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import EditorialBanner from '../../components/EditorialBanner.astro';
+import CollectionCrossNav from '../../components/CollectionCrossNav.astro';
 import { getProducts } from '../../lib/products';
 import { collectionPageSchema } from '../../lib/schema';
 
@@ -54,6 +55,8 @@ const faqSchema = {
     <p>Grab-and-go battery helmet cameras and compact USB/ACC handlebar dash cams for gear retailers, urban scooter shops and small online sellers looking for fast-moving, low-support-friction SKUs.</p>
   </section>
 
+  <CollectionCrossNav active="helmet" mode="switcher" />
+
   <section class="editorial-ribbon-section">
     <EditorialBanner
       src="/editorial/urban-commuter-scooter-city-daylight.webp"
@@ -97,6 +100,17 @@ const faqSchema = {
       <div><span>DVR vs Action Cam</span><b><a href="/compare/hardwired-dvr-vs-action-camera-for-dealers/">Category positioning guide →</a></b></div>
     </div>
   </section>
+
+  <CollectionCrossNav
+    active="helmet"
+    mode="guides"
+    fitmentNote="Stocking cameras for Vespa GTS/Primavera, Yamaha NMAX/XMAX, Honda PCX, or 48V–72V e-scooters? Check mirror-stalk and zero-12V fitment rules."
+    guides={[
+      { kicker: 'SCOOTER & COMMUTER', title: 'Scooter Cam & Urban Commuter Motorcycle Dash Cams', summary: 'Why shrouded bars need mirror mounts, helmet cams, or compact under-seat ACC DVRs.', href: '/applications/scooter-urban-commuter-camera/' },
+      { kicker: 'CATEGORY DECISION', title: 'Hardwired DVR vs Action Camera for Dealers', summary: 'When battery helmet cams win counter sales and when ACC dual DVRs cut after-sales returns.', href: '/compare/hardwired-dvr-vs-action-camera-for-dealers/' },
+      { kicker: 'PRIVATE LABEL · OEM', title: 'Private Label Smart Display & Moto Dash Cam Guide', summary: 'Low-MOQ retail packaging, sticker barcodes, boot logos, and UN38.3 battery freight checklists.', href: '/resources/private-label-without-product-development/' },
+    ]}
+  />
 
   <section class="faq-groups">
     <div class="faq-group">

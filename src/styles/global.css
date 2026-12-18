@@ -916,3 +916,55 @@ main{overflow-x:clip;overflow-y:visible}
   .path-thumb{width:100%;aspect-ratio:16/9}
   .proof-media{max-width:none}
 }
+
+/* === V23: Visible Swiss Breadcrumbs, Nav Active State, Collection Switcher & PDP Bike Strip === */
+.mega-nav>a.is-nav-active{color:var(--lime)}
+
+.site-breadcrumbs{padding:14px max(24px,calc((100vw - 1320px)/2));border-bottom:1px solid rgba(16,23,22,.08);background:rgba(244,243,238,.7)}
+.site-breadcrumbs ol{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font:500 12px/1.4 'DM Sans';color:var(--muted)}
+.site-breadcrumbs li{display:inline-flex;align-items:center;gap:8px}
+.site-breadcrumbs li+li:before{content:'/';color:rgba(16,23,22,.28);font-weight:400}
+.site-breadcrumbs a{color:var(--muted);text-decoration:none;transition:color .18s ease}
+.site-breadcrumbs a:hover{color:var(--ink)}
+.site-breadcrumbs span[aria-current="page"]{color:var(--ink);font-weight:600}
+
+.collection-switcher{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:18px max(24px,calc((100vw - 1320px)/2));background:#fff;border-top:1px solid rgba(16,23,22,.08);border-bottom:1px solid rgba(16,23,22,.09)}
+.collection-switcher-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.collection-switcher-pills a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;border:1px solid rgba(16,23,22,.12);background:#faf9f5;color:var(--ink);text-decoration:none;font:600 13px/1 'DM Sans';transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.collection-switcher-pills a:hover{border-color:var(--ink);background:#fff}
+.collection-switcher-pills a.is-active{background:#161816;color:#fff;border-color:#161816}
+.collection-switcher-pills img{width:26px;height:26px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;flex-shrink:0}
+.collection-switcher-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.collection-switcher-links a{font:600 13px/1 'DM Sans';color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(16,23,22,.26);padding-bottom:2px;transition:color .18s ease,border-color .18s ease}
+.collection-switcher-links a:hover{color:var(--lime);border-color:var(--lime)}
+
+.pdp-back-links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pdp-back-links .back-link{margin:0}
+.pdp-back-links .back-link-muted{color:var(--muted);font-weight:500}
+.pdp-back-links .back-link-muted:hover{color:var(--ink)}
+
+.pdp-fitment-strip{grid-column:1 / -1;background:#fff;border:1px solid rgba(16,23,22,.1);border-radius:18px;padding:26px;display:grid;gap:18px}
+.pdp-fitment-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pdp-fitment-head small{display:block;font:700 10px/1.2 'DM Sans';letter-spacing:.14em;color:var(--lime);margin-bottom:6px}
+.pdp-fitment-head h3{margin:0;font:600 22px/1.2 'Manrope';letter-spacing:-.03em;color:var(--ink)}
+.pdp-fitment-head .fitment-inline-link{margin-top:0}
+.pdp-bike-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pdp-bike-chip{display:flex;flex-direction:column;gap:4px;padding:13px 15px;border-radius:12px;background:#faf9f5;border:1px solid rgba(16,23,22,.09);text-decoration:none;color:var(--ink);transition:border-color .18s ease,background-color .18s ease,transform .2s var(--ease-out-expo)}
+.pdp-bike-chip:hover{background:#fff;border-color:rgba(16,23,22,.24);transform:translateY(-1.5px)}
+.pdp-bike-chip span{font:700 10px/1.2 'DM Sans';letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.pdp-bike-chip b{font:600 14px/1.3 'Manrope';color:var(--ink)}
+.pdp-bike-chip em{font:500 11.5px/1.3 'DM Sans';font-style:normal;color:var(--lime)}
+
+.resource-filter-bar{max-width:1368px;margin:0 auto;padding:0 24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.resource-filter-bar .fitment-inline-link{margin-top:0}
+
+@media(max-width:960px){
+  .pdp-bike-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .site-breadcrumbs{padding:12px 18px}
+  .collection-switcher{padding:14px 18px}
+  .pdp-fitment-strip{padding:18px}
+  .pdp-bike-chips{grid-template-columns:1fr}
+  .resource-filter-bar{padding:0 18px 22px}
+}

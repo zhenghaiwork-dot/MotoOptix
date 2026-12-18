@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProductEntries, getProducts, productImageUrl } from '../../lib/products';
+import { bikeFitmentRecords } from '../../data/fitment';
 import { getCollection, render } from 'astro:content';
 import { productSchema } from '../../lib/schema';
 
@@ -18,9 +19,17 @@ const relatedResources = (await getCollection('resources', ({ data }) => !data.d
   .filter(({ data }) => data.relatedProducts.includes(product.id))
   .slice(0, 3);
 const base = Astro.site?.href || Astro.url.origin;
+const collectionMetaMap = {
+  display: { name: 'Motorcycle CarPlay Displays', url: '/collections/motorcycle-carplay-displays/' },
+  dvr: { name: 'Dual-Channel Motorcycle DVRs', url: '/collections/dual-channel-motorcycle-dvrs/' },
+  helmet: { name: 'Motorcycle Helmet & Commuter Cameras', url: '/collections/motorcycle-helmet-cameras/' },
+  camera: { name: 'Motorcycle Helmet & Commuter Cameras', url: '/collections/motorcycle-helmet-cameras/' },
+} as const;
+const parentCollection = collectionMetaMap[product.category];
+const compatibleBikes = bikeFitmentRecords.filter((rec) => rec.recommendedSlugs.includes(product.id));
 const crumbs = [
   { name: 'Home', url: '/' },
-  { name: 'Products', url: '/products/' },
+  { name: parentCollection.name, url: parentCollection.url },
   { name: product.name, url: `/products/${product.id}/` },
 ];
 const rfqHref = `/contact/?source=pdp&placement=hero-quote&model=${encodeURIComponent(product.code)}&product=${encodeURIComponent(product.id)}`;
@@ -32,7 +41,7 @@ const bestForList = product.bestFor.length > 0 ? product.bestFor : product.ideal
 <BaseLayout title={product.seo?.title || product.name} description={product.seo?.description || product.summary} breadcrumbs={crumbs}>
   {['sample-tested', 'commercially-approved'].includes(product.evidenceStage) && <script is:inline type="application/ld+json" set:html={JSON.stringify(productSchema({ ...product, slug: product.id }, base))}></script>}
   <section class="product-buy-hero">
-    <div class="product-gallery"><a class="back-link" href="/products/">← All product platforms</a><div class="product-main-image"><img src={productImageUrl(product.id)} alt={product.name} width="800" height="800" fetchpriority="high" /></div><div class="image-note"><span>REFERENCE IMAGE</span><p>Final appearance and included accessories follow the approved sample configuration.</p></div></div>
+    <div class="product-gallery"><div class="pdp-back-links"><a class="back-link" href={parentCollection.url}>← {parentCollection.name}</a><a class="back-link back-link-muted" href="/products/">All 12 platforms</a></div><div class="product-main-image"><img src={productImageUrl(product.id)} alt={product.name} width="800" height="800" fetchpriority="high" /></div><div class="image-note"><span>REFERENCE IMAGE</span><p>Final appearance and included accessories follow the approved sample configuration.</p></div></div>
     <div class="product-buy-panel"><p class="product-code">{product.code} · {product.type}</p><h1>{product.name}</h1><p class="product-summary">{product.summary}</p><div class="product-highlights">{product.highlights.map((item) => <span>{item}</span>)}</div>
       <div class="product-buy-actions"><a class="button button-accent" href={rfqHref}>Get volume pricing <span>↗</span></a><a class="button button-ghost" href={sampleHref}>Request a sample</a><button type="button" class="button button-ghost pdp-shortlist-btn" data-shortlist-toggle data-slug={product.id} data-code={product.code} data-name={product.name} aria-pressed="false"><span data-toggle-label>+ Shortlist</span></button></div>
       <div class="buy-expectations"><div><b>MOQ: {product.moq}</b><span>Samples &amp; small batches supported</span></div><div><b>OEM / ODM</b><span>{product.oemOdm}</span></div><div><b>Lead time</b><span>{product.leadTime} (confirmed at RFQ)</span></div></div>
@@ -48,6 +57,26 @@ const bestForList = product.bestFor.length > 0 ? product.bestFor : product.ideal
       <article><small>RECOMMENDED OPERATING FIT</small><h3>Best for</h3><ul>{bestForList.map((x) => <li>{x}</li>)}</ul></article>
       {product.notFor.length > 0 && <article><small>EXCLUSION BOUNDARIES</small><h3>Not recommended for</h3><ul>{product.notFor.map((x) => <li>{x}</li>)}</ul></article>}
     </div>
+    {compatibleBikes.length > 0 && (
+      <div class="pdp-fitment-strip">
+        <div class="pdp-fitment-head">
+          <div>
+            <small>COMPATIBLE MOTORCYCLES · {compatibleBikes.length} MODEL GROUP{compatibleBikes.length === 1 ? '' : 'S'}</small>
+            <h3>Representative bikes mapped for {product.code}</h3>
+          </div>
+          <a class="fitment-inline-link" href="/fitment/">Open full 36+ model fitment hub →</a>
+        </div>
+        <div class="pdp-bike-chips">
+          {compatibleBikes.map((bike) => (
+            <a class="pdp-bike-chip" href={`/fitment/#${bike.id}`}>
+              <span>{bike.brand} · {bike.years}</span>
+              <b>{bike.model}</b>
+              <em>{bike.factoryCarPlay ? 'Factory CarPlay · DVR Only' : bike.segmentLabel}</em>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
     <div id="buyer-checks" class="procurement-checks"><article><small>QUOTATION OPTIONS &amp; COMPANIONS</small><h3>What your RFQ can include</h3><ul>{product.options.map((x) => <li>{x}</li>)}{product.requiredCompanions.map((x) => <li><strong>Companion needed:</strong> {x}</li>)}</ul></article><article><small>VERIFY BEFORE APPROVAL</small><h3>What still needs confirmation</h3><ul>{product.verification.map((x) => <li>{x}</li>)}</ul></article></div>
     <div class="procurement-notes"><div><small>COMMERCIAL NOTES</small><Content /></div><aside><small>PROCUREMENT &amp; EVIDENCE · {product.evidenceStage.replace('-', ' ')}</small><h3>No combined “super-product” claims.</h3><p>Supplier-listed data, marketing claims and conflicting values remain visibly separated until the exact sample and documents support them.</p><p><strong>MPN:</strong> {product.code}<br /><strong>MOQ / Lead time:</strong> {product.moq} / {product.leadTime}<br /><strong>Compliance listed:</strong> {product.certifications.length > 0 ? product.certifications.join(', ') : 'Confirm destination docs at RFQ'}</p><a class="aside-cta" href={bottomRfqHref}>Request spec sheet &amp; sample <span>↗</span></a></aside></div>
   </section>

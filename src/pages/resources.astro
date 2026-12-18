@@ -8,10 +8,20 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Resources', url: '/resource
 ---
 <BaseLayout title="Motorcycle Dash Cam Buyer Resources" description="Technical and sourcing guides for motorcycle camera distributors, installers and brand owners." breadcrumbs={crumbs}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, resources.map(item => ({ name: item.data.title, url: `/resources/${item.id}/`, description: item.data.description }))))}></script>
-  <section class="page-hero"><p class="kicker dark"><span></span> Make the specification do the selling</p><h1>Motorcycle Dash Cam Buyer Guides<br /><em>& Technical Resources.</em></h1><p>Clear, cautious technical content for buyers who need to compare products—not recycle factory adjectives.</p></section>
-  <section class="resource-grid">
+  <section class="page-hero"><p class="kicker dark"><span></span> Make the specification do the selling</p><h1>Motorcycle Dash Cam Buyer Guides<br /><em>&amp; Technical Resources.</em></h1><p>Clear, cautious technical content for buyers who need to compare products—not recycle factory adjectives.</p></section>
+  <div class="resource-filter-bar" data-resource-filters>
+    <div class="fitment-pills" role="group" aria-label="Filter buyer resources by category">
+      <button type="button" class="fitment-pill is-active" data-res-cat="all">All Guides ({resources.length})</button>
+      <button type="button" class="fitment-pill" data-res-cat="Buyer Guide">Buyer Guides</button>
+      <button type="button" class="fitment-pill" data-res-cat="Installation">Installation &amp; Wiring</button>
+      <button type="button" class="fitment-pill" data-res-cat="Sourcing Guide">Sourcing &amp; OEM</button>
+      <button type="button" class="fitment-pill" data-res-cat="Tech Note">Tech Notes</button>
+    </div>
+    <a class="fitment-inline-link" href="/fitment/">Looking for bike compatibility? Open Fitment Guide →</a>
+  </div>
+  <section class="resource-grid" data-resource-grid>
     {resources.map((resource, i) => (
-      <article class="resource-card-editorial">
+      <article class="resource-card-editorial" data-res-card data-category={resource.data.category}>
         {resource.data.cover && (
           <a class="resource-card-thumb" href={`/resources/${resource.id}/`} aria-label={resource.data.title}>
             <img src={resource.data.cover} alt={resource.data.coverAlt || resource.data.title} width="1536" height="864" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
@@ -20,7 +30,7 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Resources', url: '/resource
         <div class="resource-card-inner">
           <div class="resource-card-meta">
             <small>{resource.data.category.toUpperCase()} · {resource.data.readingTime.toUpperCase()}</small>
-            <span>0{i+1}</span>
+            <span>{String(i + 1).padStart(2, '0')}</span>
           </div>
           <h2><a href={`/resources/${resource.id}/`}>{resource.data.title}</a></h2>
           <p>{resource.data.description}</p>
@@ -29,4 +39,21 @@ const crumbs = [{ name: 'Home', url: '/' }, { name: 'Resources', url: '/resource
       </article>
     ))}
   </section>
+  <script is:inline>
+    (() => {
+      const bar = document.querySelector('[data-resource-filters]');
+      const cards = [...document.querySelectorAll('[data-res-card]')];
+      if (!bar || !cards.length) return;
+      const btns = [...bar.querySelectorAll('[data-res-cat]')];
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-res-cat') || 'all';
+          btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          cards.forEach((card) => {
+            card.hidden = cat !== 'all' && card.getAttribute('data-category') !== cat;
+          });
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

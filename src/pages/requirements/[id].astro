@@ -9,7 +9,11 @@ const { item } = Astro.props;
 const products = await getProducts();
 const relatedProducts = products.filter(product => item.recommendedProducts.includes(product.id));
 const relatedSolutions = solutions.filter(solution => item.relatedSolutions.includes(solution.id));
-const seoTitle = item.id === 'motorcycle-camera-storage-and-footage-retrieval' ? 'Motorcycle Camera Storage & Footage Retrieval' : item.title;
+const seoTitles: Record<string, string> = {
+  'motorcycle-camera-storage-and-footage-retrieval': 'Motorcycle Camera Storage & Footage Retrieval',
+  'motorcycle-screen-sunlight-readability': 'Sunlight Readable Motorcycle Display Guide',
+};
+const seoTitle = seoTitles[item.id] || item.title;
 const heroContactHref = `/contact/?source=requirement&placement=hero&requirement=${item.id}`;
 const protocolContactHref = `/contact/?source=requirement&placement=protocol&requirement=${item.id}`;
 ---

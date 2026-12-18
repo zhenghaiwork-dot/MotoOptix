@@ -71,12 +71,26 @@ According to the captured supplier configuration, the retail kit weighs approxim
 - Cable ties, mounting screws, hex key and hook-and-loop fasteners
 - External GPS module and GPS route player software (GPS variant only)
 
+## How SE3 compares against retail 2-camera motorcycle DVR benchmarks
+
+Dealers and fleet managers shopping for a **motorcycle DVR with 2 cameras** typically benchmark hidden dual-channel systems against well-known retail models like the **Thinkware Sports M1** (dual 1080P 30fps, IP66 body, 12V-only), **Viofo MT1** (dual 1080P 30fps, 170° lenses, up to 256 GB), and **INNOVV K6 / K7** (2K front + 1080P or dual-2K, IP67, Sony STARVIS, requiring V30/U3 cards rated at ≥30 MB/s because drops below 22 Mbps in 1080P or 28 Mbps in 2K risk corrupted segments).
+
+| Architectural Factor | Retail Benchmarks (M1 / MT1 / K6) | MotoOptix SE3 (Supplier-Listed) | Why It Matters to Workshops & Fleets |
+| :--- | :--- | :--- | :--- |
+| **Power Input Window** | Typically 12V DC only (M1 explicitly excludes 24V) | **8–36V to 5V ACC smart step-down** | Handles 12V/24V cranking dips and commercial utility vehicles without extra converters |
+| **Thermal Backup** | Supercapacitor on flagship units | **Supercapacitor + internal heatsink** | Zero lithium battery swelling in hot under-seat bays |
+| **Host Footprint** | Compact under-seat boxes | **83 × 54 × 30 mm host** | Fits tight 125cc–300cc commuter scooters and naked-bike tail trays |
+| **Ingress Split** | IP66–IP67 depending on unit | **IP65 host & remote / IP67 lenses** | Separates exposed lens spray protection from under-seat host sealing |
+| **Storage Requirement** | High-endurance U3 / V30 (≥22–30 MB/s) | **Up to 64 GB TF (24h 1fps ≈ 5 GB)** | Always pair with genuine high-endurance U3/V30 cards to avoid frame drops |
+
+*Third-party model attributes reflect published 2026 retail documentation for category context; SE3 values remain supplier-listed until verified on your paid evaluation sample.*
+
 ## Small-batch ordering, sample checks and light private label
 
 This platform is sourced from a 10-year Shenzhen supplier with strong repeat-buyer history and neutral/OEM capability. For small B2B buyers (workshops, regional dealers and micro-brands), we recommend starting with a **paid sample kit** to verify three open technical items before ordering stock:
 
 1. **Resolve the FOV and sensor baseline**: The supplier listing conflicts between **150°** in structured attributes and **120°** in body copy, and does not state the CMOS sensor model. Inspect raw daytime and low-light `.MP4`/`.TS` sample clips for license-plate legibility.
-2. **Confirm low-voltage parking cutoff**: Test the 1fps timelapse parking mode and battery-voltage protection threshold on a real 12V motorcycle battery before offering parking surveillance to customers.
+2. **Confirm low-voltage parking cutoff**: Test the 1fps timelapse parking mode and battery-voltage protection threshold (target **12.2V–12.4V** on small motorcycle batteries) on a real 12V bike before offering parking surveillance to customers.
 3. **Verify compliance scope**: The listing references general certifications without attaching CE or FCC test reports—confirm required destination documents before retail listing.
 
 Neutral export stock and light private-label options (boot/packaging customization) are quoted per configuration after sample sign-off.
@@ -86,5 +100,11 @@ Neutral export stock and light private-label options (boot/packaging customizati
 ### Why choose a screenless dual DVR instead of a CarPlay camera display?
 Screenless DVRs lower cockpit theft risk, simplify handlebars on scooters and commuter bikes, and reduce support calls around phone pairing or screen glare. Choose a screenless DVR when automatic incident recording is the primary job; choose a [6.25-inch CarPlay dash cam](/products/vision-pro-625/) when navigation projection is central to the sale.
 
+### What microSD card speed is needed for a motorcycle DVR with 2 cameras?
+Use a genuine **high-endurance Class 10 / U3 / V30 microSD card** (minimum sustained write speed 30 MB/s) and format it inside the DVR before first use. Industry dual-channel DVR benchmarks show sustained writes below ~22 Mbps in dual-1080P mode frequently trigger dropped frames or corrupted clips under engine vibration.
+
 ### Does the SE3 support 4G remote tracking for delivery fleets?
 No. The SE3 uses local Wi-Fi download plus optional offline GPS route logging. If your delivery or rental fleet needs live 4G remote view and vibration/ignition alerts, compare it with the [SE7 4G Remote Fleet Motorcycle DVR](/products/4g-fleet-dual-dvr-se7/).
+
+### How long does a workshop take to hardwire a 2-camera motorcycle DVR?
+Once a technician maps switched 12V ACC via fuse tap and plans the rear tail-rack lead, standard installs take roughly 60–90 minutes. Review our [ACC Motorcycle Dash Cam Wiring Guide](/resources/planning-acc-hardwired-motorcycle-camera-kit/) for multimeter checks and fuse-tap best practices.

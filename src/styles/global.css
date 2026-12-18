@@ -532,6 +532,13 @@ main{overflow:hidden}
 .editorial-table td strong{color:var(--ink);font-weight:600}
 .editorial-table td a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,90,31,.45)}
 .editorial-table td a:hover{color:var(--lime)}
+.editorial-subband{margin-top:64px;padding-top:52px;border-top:1px solid var(--line)}
+.editorial-footnote{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.procurement-notes table{width:100%;max-width:100%;border-collapse:collapse;margin:24px 0;font-size:13.5px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(min-width:981px){.procurement-notes table{display:table}}
+.procurement-notes th{background:#191b18;color:#fff;font:600 11px/1.35 'DM Sans';letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:12px 14px}
+.procurement-notes td{padding:12px 14px;border-bottom:1px solid rgba(16,23,22,.08);color:#30332f;vertical-align:top}
+.procurement-notes tr:nth-child(even) td{background:#faf9f5}
 
 .about-category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .about-category-grid a{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(16,23,22,.09);border-radius:16px;padding:32px;text-decoration:none;transition:transform .28s var(--ease-out-expo),box-shadow .28s var(--ease-out-expo),border-color .22s ease}

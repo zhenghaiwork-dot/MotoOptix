@@ -9,12 +9,22 @@ export interface PathFaq {
   a: string;
 }
 
+export interface MarketBenchmarkTable {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  cols: string[];
+  rows: string[][];
+  footnote?: string;
+}
+
 export interface BuyingPathDetail {
   eyebrow: string;
   heading: string;
   intro: string;
   tableCols?: [string, string, string];
   benchmarks: PathBenchmark[];
+  marketBenchmarks?: MarketBenchmarkTable;
   protocolHeading: string;
   fieldProtocol: string[];
   faqs: PathFaq[];
@@ -27,60 +37,76 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
      ===================================================================== */
   'motorcycle-screen-sunlight-readability': {
     eyebrow: 'Optical & outdoor engineering benchmarks',
-    heading: 'What actually determines motorcycle screen visibility in direct sunlight.',
+    heading: 'What actually determines motorcycle screen and instrument display visibility at 100,000 lux.',
     intro:
-      'Most motorcycle CarPlay returns happen on the first sunny ride—not on a dark workshop bench. Peak luminance (nits) is only one third of outdoor legibility; optical lamination, cover-glass reflection, thermal backlight throttling, and glove-friendly touch calibration decide whether a rider can read turn-by-turn maps at noon or in heavy rain.',
-    tableCols: ['Visibility Factor', 'Target Workshop Baseline', 'Common Low-Tier Failure Mode'],
+      'Direct midday sunlight imposes roughly 100,000 lux of ambient illuminance on a motorcycle cockpit or instrument display. At that intensity, raw panel brightness (nits) is only half the equation: total surface reflectance (R), optical bonding (OCA/LOCA), circular polarization for polarized sunglasses, wide-temperature stability (-30°C to +85°C industrial targets), and rain-tuned touch determine whether maps and gauges stay legible outdoors.',
+    tableCols: ['Optical & Visibility Factor', 'Target Outdoor Baseline (100,000 Lux)', 'Common Low-Tier Failure Mode'],
     benchmarks: [
       {
+        criterion: 'Surface Reflectance & Optical Bonding (OCA/LOCA)',
+        baseline: 'Optically bonded cover glass (adhesive refractive index n ≈ 1.41–1.50) + AR coating cutting reflectance from ~4.5% down toward ~1.0% and internal air-gap bounce from 4–12% to <0.2%.',
+        failureMode: 'Unbonded air-gap glass reflects ~4.5%+ of 100,000-lux sun, turning a screen into a pocket mirror and trapping internal fog after rain.',
+      },
+      {
         criterion: 'Sustained Panel Luminance (Nits)',
-        baseline: '800–1000 nits listed IPS (e.g., M8D / T7 6.25" 1000-nit, C6 6" 1000-nit, M23 6" 800-nit)',
-        failureMode: '500–600 nit entry panels wash out completely when the sun sits behind the rider\'s shoulder.',
+        baseline: '800–1,000+ nits listed laminated IPS for aftermarket CarPlay displays (M8D / T7 6.25" 1,000-nit, C6 6" 1,000-nit, M23 6" 800-nit); 1,500–2,300 nits on flagship retail tiers.',
+        failureMode: '300–500 nit consumer TFT modules wash out near 1:1 perceived contrast as soon as sunlight sits behind the rider\'s shoulder.',
       },
       {
-        criterion: 'Optical Lamination vs Air-Gap Glass',
-        baseline: 'Full optical lamination between IPS cell and touch glass to cut internal reflection and fogging.',
-        failureMode: 'Air-gap screens act like a pocket mirror outdoors and trap internal condensation after rain.',
+        criterion: 'Polarized Sunglasses & Quarter-Wave Plate (QWP)',
+        baseline: 'Circularly polarized output (linear polarizer + quarter-wave retarder film) keeps ~50% consistent light transmission across head-tilt angles.',
+        failureMode: 'Plain linear-polarized LCD panels suffer complete black-out extinction when a rider tilts their head wearing polarized visors or sunglasses.',
       },
       {
-        criterion: 'Glare Control & Physical Shading',
-        baseline: 'Auto-dimming light sensor (C6) or integrated physical sun visor hood (M782 7-inch touring).',
-        failureMode: 'Fixed manual brightness blinds riders inside tunnels or washes out on open highway climbs.',
+        criterion: 'Glare Control, Hood & Auto-Dimming',
+        baseline: 'Ambient auto-dimming sensor (C6) or integrated physical sun visor hood (M782 7-inch touring) paired with Day/Night map switching.',
+        failureMode: 'Fixed manual brightness blinds riders inside unlit tunnels or washes out immediately on exposed mountain climbs.',
       },
       {
-        criterion: 'Rain-Touch & Riding Glove Sensitivity',
-        baseline: '2.5D rain-tuned capacitive touch (T7) plus wired handlebar remote (M8D / M23) or Wonder Wheel (C6).',
-        failureMode: 'Raindrops trigger phantom map taps, or winter leather gloves fail to register menu presses.',
-      },
-      {
-        criterion: 'Thermal Backlight Stability',
-        baseline: 'Steady brightness over 45–60 minutes of summer sun exposure without sudden auto-dim throttling.',
-        failureMode: 'Undersized heat dissipation drops a "1000-nit" screen to ~450 nits after 15 minutes in traffic.',
+        criterion: 'Thermal Backlight & Rain-Touch Resilience',
+        baseline: 'Steady luminance over 45–60 minutes in summer sun without isotropic LCD blackout, plus 2.5D rain-touch (T7) and wired remote (M8D / M23) or Wonder Wheel (C6).',
+        failureMode: 'Poor thermal dissipation throttles a "1,000-nit" panel below 500 nits in slow traffic, while raindrops trigger phantom map taps.',
       },
     ],
+    marketBenchmarks: {
+      eyebrow: 'Published 2026 market & wholesale reference benchmarks',
+      heading: 'How aftermarket motorcycle displays compare across brightness, sealing, and retail price tiers.',
+      intro:
+        'Before quoting a sunlight-readable motorcycle display or instrument screen for your market, anchor expectations against published 2026 retail benchmarks and MotoOptix single-source wholesale platforms.',
+      cols: ['Reference Model / Tier', 'Screen Size & Published Brightness', 'Ingress & Glare Architecture', 'Typical Market Positioning'],
+      rows: [
+        ['Chigee AIO-6 LTE / Max (Retail Benchmark)', '6.0" 1280 × 720 IPS · 2,300 nits published', 'IP69K display, auto-brightness, quick-release / BMW option', 'Flagship retail benchmark (~$526+ retail)'],
+        ['Garmin zūmo XT2 (Dedicated GPS Benchmark)', '6.0" ultrabright glove-friendly touchscreen', 'IPX7 ruggedized standalone moto GPS (no CarPlay)', 'Premium touring GPS (~$549 retail)'],
+        ['Carpuride W603D / Aoocci C6 Pro (Mid-Retail)', '6.0"–6.25" IPS · ~1,000 nits published', 'IP67 display + optional dual 1080P camera kit', 'Mid-tier direct-to-consumer ($219–$299 retail)'],
+        ['MotoOptix M8D / T7 (Wholesale 6.25" Tier)', '6.25" 1560 × 720 · 1,000 nits supplier-listed', 'Laminated IPS (M8D) / 2.5D rain-touch (T7) + dual DVR & BSD', 'Dealer & workshop core B2B tier (sample-first RFQ)'],
+        ['MotoOptix C6 / M782 (Display-Only Tiers)', '6.0" 1,000-nit auto-dimming (C6) · 7.0" visor hood (M782)', 'BMW 16-pin OEM cradle (C6) · Dual-lock magnetic + sun hood (M782)', 'Specialty BMW & touring wholesale tiers (RFQ)'],
+      ],
+      footnote:
+        'Published third-party retail prices and brightness figures reflect public 2026 manufacturer listings for category context. MotoOptix platform specs remain supplier-listed until confirmed on a paid physical sample.',
+    },
     protocolHeading: '15-minute outdoor sample test protocol before approving stock',
     fieldProtocol: [
-      'Take the powered sample outdoors at midday (clear sky, >60,000 lux) and mount it at a 35–45 degree cockpit tilt with the sun directly behind your back—never evaluate brightness indoors.',
-      'Open Google Maps or Apple Maps in both Light Day Mode and Dark Mode, then inspect street labels through a polarized sunglasses visor; cheap polarizers can black out at 45° head tilt.',
-      'Spray fine water mist across the glass while navigation is running to verify whether droplets trigger ghost taps and whether the wired handlebar remote overrides touch cleanly.',
-      'Leave the display running at 100% brightness in direct sun for 30 minutes and check both rear-housing heat and whether firmware silently dims the backlight.',
+      'Take the powered sample outdoors at midday (clear sky, 60,000–100,000 lux) and mount it at a 35–45 degree cockpit tilt with the sun directly behind your back—never evaluate brightness indoors.',
+      'Open Google Maps or Apple Maps in both Light Day Mode and Dark Mode, then rotate your head 45° left and right while wearing polarized sunglasses to check for LCD polarizer blackout.',
+      'Spray fine water mist across the glass while navigation is running to verify whether droplets trigger ghost taps and whether the wired handlebar remote or BMW Wonder Wheel overrides touch cleanly.',
+      'Leave the display running at 100% brightness in direct summer sun for 30–45 minutes and check rear-housing temperature, isotropic dark patches, and whether firmware silently dims the backlight.',
     ],
     faqs: [
       {
-        q: 'Is 1000 nits always brighter outdoors than an 800-nit motorcycle display?',
-        a: 'Not automatically. A laminated 800-nit IPS panel with low surface glare or a built-in sun visor hood often reads better at noon than an unlaminated air-gap screen claiming "1000 nits" on a spec sheet. Always test side-by-side in direct sun on a paid sample.',
+        q: 'Why does a 1,000-nit optically bonded display beat a brighter air-gap screen in direct sun?',
+        a: 'Under 100,000-lux direct sunlight, ambient reflection scales directly with surface reflectance (L_refl ≈ E × R / π). Cutting total reflectance from ~4.5% on unbonded glass down toward ~1.0% via OCA/LOCA optical bonding and AR coating preserves usable contrast ratio without draining excessive power or overheating the housing.',
       },
       {
-        q: 'Why do polarized sunglasses sometimes make motorcycle CarPlay screens look dark?',
-        a: 'LCD panels emit polarized light. If the panel polarizer aligns perpendicular to polarized riding sunglasses, contrast drops sharply when the rider leans into a turn. Checking polarized-visor angle during sample evaluation prevents surprise retail returns.',
+        q: 'Why do polarized sunglasses sometimes turn motorcycle instrument displays completely black?',
+        a: 'Standard LCD screens emit linearly polarized light. If the panel\'s polarization axis is perpendicular to polarized riding sunglasses or helmet visors, total extinction blackout occurs. Industrial sunlight-readable screens add a quarter-wave retarder film (QWP) to output circularly polarized light; always verify polarized-visor viewing on your paid sample.',
       },
       {
-        q: 'Which MotoOptix display platforms prioritize high-glare touring visibility?',
-        a: 'For 6.25-inch dual-camera cockpits, compare the M8D (1000-nit laminated IPS) and T7 (1000-nit 2.5D rain-touch). For display-only installs, the C6 adds 1000-nit auto-dimming for BMW OEM cradles, while the M782 7-inch adds an integrated physical sun hood.',
+        q: 'How many nits do dealers actually need for a street or adventure motorcycle CarPlay display?',
+        a: 'For everyday street and touring sales, 800–1,000 nits with optical lamination or a physical visor hood is the practical commercial baseline—enough to stay readable in direct sun without pushing retail price into the $500+ flagship tier.',
       },
       {
         q: 'How should dealers position screen brightness before lab measurements are complete?',
-        a: 'State supplier-listed brightness transparently (for example, "1000-nit supplier-listed laminated IPS") until your own outdoor sample test confirms midday readability and polarized-visor behavior.',
+        a: 'State supplier-listed brightness transparently (for example, "1,000-nit supplier-listed laminated IPS") until your own outdoor sample test confirms midday readability, thermal stability, and polarized-visor behavior.',
       },
     ],
   },
@@ -89,56 +115,71 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
      VIP GSC STRIKING-DISTANCE #2: /applications/scooter-urban-commuter-camera/
      ===================================================================== */
   'scooter-urban-commuter-camera': {
-    eyebrow: 'Urban scooter & commuter hardware fit',
-    heading: 'Matching camera architecture to 50cc–300cc scooters and city riders.',
+    eyebrow: 'Urban scooter cam & commuter hardware fit',
+    heading: 'Matching a scooter cam to electric scooters, 50cc–300cc gas scooters, and tight city budgets.',
     intro:
-      'Urban commuter scooters present the opposite engineering constraints of large adventure motorcycles: tight under-seat storage bays, minimal exposed handlebar tube on plastic cowlings, street-side overnight parking theft risk, and budget-sensitive buyers who still need indisputable accident evidence in dense stop-and-go traffic.',
-    tableCols: ['Commuter Hardware Format', 'Best Scooter / Rider Fit', 'Operational Trade-Off to Verify'],
+      'Real commuter buyers searching for a scooter cam face three constraints rarely addressed by touring motorcycle gear: electric scooters have no 12V ACC fuse box, gas scooters (Vespa, PCX, NMAX, 125cc–150cc commuters) run tiny 5Ah–7Ah (YTZ7S) batteries with plastic-shrouded handlebars, and many riders will not spend $400 on a camera for a $1,200 urban scooter.',
+    tableCols: ['Scooter Cam Format', 'Best Scooter / Rider Fit', 'Operational Trade-Off to Verify'],
     benchmarks: [
       {
-        criterion: 'Compact Single-Camera DVR (D8 / MT100)',
-        baseline: 'Small 64–90 mm body with selectable USB-5V or 12V ACC hardwire lead for mirror-stem or fairing mounts.',
-        failureMode: 'Single forward lens misses rear-end traffic impacts; confirm whether customer needs front-only or dual coverage.',
+        criterion: 'Zero-Wiring Battery Helmet / Bar Cam (C9 / C20)',
+        baseline: 'Best electric scooter cam & no-wiring commuter pick: C9 lists 1500mAh (6–8h runtime) + Type-C record-while-charging; C20 adds dual front/rear wearable lenses with 3300mAh battery.',
+        failureMode: 'Requires rider charging habit if not plugged into a USB port; check actual real-world runtime at 1080P 30fps on sample.',
       },
       {
-        criterion: 'Zero-Wiring Helmet / Handlebar Cam (C9 / C20)',
-        baseline: 'Battery-powered wearable camera (C9 1500mAh 6–8h listed; C20 dual-lens 3300mAh) that comes indoors with the rider.',
-        failureMode: 'Requires rider charging discipline unless paired with C9 record-while-charging Type-C USB on a scooter port.',
+        criterion: 'Compact USB or 12V Multi-Mount Cam (MT100 / D8)',
+        baseline: 'Compact 64–90 mm enclosures with selectable 5V USB glovebox power or 12V ACC lead and mirror-stem/adhesive brackets for scooters lacking exposed 22 mm bars.',
+        failureMode: 'Single forward lens misses rear-end traffic impacts; confirm whether local riders require dual-channel rear coverage.',
       },
       {
-        criterion: 'Hidden Under-Seat Dual DVR (SE3)',
-        baseline: 'Compact 83 × 54 × 30 mm concealed host wired to 8–36V ACC with supercapacitor stability and dual 1080P lenses.',
-        failureMode: 'Requires 45–60 minutes of fairing removal during workshop install, but eliminates visible theft targets on street-parked scooters.',
+        criterion: 'Hidden Under-Seat Dual 1080P DVR (SE3)',
+        baseline: '83 × 54 × 30 mm concealed host wired to true switched 8–36V ACC with supercapacitor stability—zero handlebar theft target on street-parked gas scooters.',
+        failureMode: 'Requires 45–60 minutes of fairing removal during workshop install and a true switched 12V ACC tap so it never drains a 5Ah–7Ah scooter battery.',
       },
       {
-        criterion: 'Quick-Release 5" CarPlay Display (M560 / M560CX)',
-        baseline: 'Magnetic quick-release bracket lets commuters detach the screen in two seconds when parking outside an office or apartment.',
-        failureMode: 'Display-only platform (no built-in DVR lenses)—pair with a commuter camera if accident recording is mandatory.',
+        criterion: 'Quick-Release 5" CarPlay Screen (M560 / M560CX)',
+        baseline: 'Magnetic quick-release bracket lets urban commuters pull the navigation display off in two seconds when parking outside offices or apartments.',
+        failureMode: 'Display-only platform (no DVR lenses)—pair with C9 or SE3 if accident video proof is required.',
       },
     ],
-    protocolHeading: 'Urban commuter & scooter dealer validation checklist',
+    marketBenchmarks: {
+      eyebrow: 'Action cam vs dedicated scooter cam reality check',
+      heading: 'Why a $200 action camera (GoPro) fails daily city scooter commuting.',
+      intro:
+        'City scooter riders on Reddit and DashCamTalk frequently ask whether an action camera is enough for urban traffic protection. Comparing daily shift math shows why dealers can easily upsell a dedicated scooter cam or concealed DVR.',
+      cols: ['Daily Commute Metric', 'Consumer Action Cam ($200–$350)', 'Battery Scooter Cam (C9 / C20)', 'Hardwired Scooter DVR (SE3)'],
+      rows: [
+        ['Power & Daily Routine', '60–90 min battery; manual start/stop every ride', '6–8h listed battery (C9) or Type-C USB continuous power', '100% automatic with ignition key (0 rider effort)'],
+        ['Accident Loop & G-Sensor', 'Fills SD card and stops unless loop enabled manually', 'Automatic loop recording + emergency file protection', 'Automatic loop + G-sensor + handlebar SOS lock button'],
+        ['Street-Parking Theft Risk', 'High if left on bar; tedious to unclip 4× per day', 'Clips off with helmet or quick multi-mount base', 'Hidden under seat (83 × 54 × 30 mm); invisible to thieves'],
+        ['Scooter Battery Impact', 'Zero vehicle draw', 'Zero vehicle draw (safe for e-scooters & 50cc bikes)', 'Near-0 mA standby when wired to switched 12V ACC'],
+      ],
+      footnote:
+        'Battery runtime and power figures on C9, C20, and SE3 reflect single-source supplier specifications captured prior to sample lab verification.',
+    },
+    protocolHeading: 'Urban scooter cam & commuter dealer validation checklist',
     fieldProtocol: [
-      'Measure mirror-stalk diameter (typically 8–10 mm) and fairing clearance on your top three local scooter models (e.g., Vespa, NMAX, PCX, or 125cc commuter scooters)—many scooters lack exposed 22 mm handlebars.',
-      'Confirm whether the scooter already includes a factory 5V USB glovebox port (ideal for MT100 / D8 / C9) or requires a switched 12V ACC tap behind the ignition lock (required for SE3).',
-      'Test low-light license plate legibility at 25–45 km/h under urban sodium/LED streetlights and wet asphalt glare, where most commuter insurance disputes occur.',
-      'Check theft-resistance workflow: verify quick-release latch retention (M560CX) or complete under-seat concealment (SE3) plus Wi-Fi phone clip download speed right at the roadside.',
+      'Separate electric scooter buyers (zero 12V ACC circuit → offer C9, C20, or 5V USB MT100) from 50cc–300cc gas scooter riders (5Ah–7Ah YTZ7S battery → offer true switched ACC SE3 or USB D8/MT100).',
+      'Measure mirror-stalk diameter (typically 8–10 mm) and front fairing clearance on your top three local scooters (e.g., Vespa, Honda PCX, Yamaha NMAX)—most scooters have no exposed 22 mm handlebar.',
+      'Test low-light license plate legibility at 25–45 km/h under urban LED/sodium streetlights and wet asphalt glare, where most commuter hit-and-run and lane-change disputes occur.',
+      'Verify theft-resistance and roadside evidence export: test quick-release retention (C9 / M560CX) or under-seat concealment (SE3) plus Wi-Fi app clip download speed to a phone.',
     ],
     faqs: [
       {
-        q: 'Can a motorcycle dash cam mount on a scooter with no exposed handlebar?',
-        a: 'Yes, provided the kit includes mirror-stem brackets or flat adhesive mounts rather than only 22–28 mm handlebar clamps. Confirm mirror-mount hardware on D8, MT100, M560, or concealed lens brackets on SE3 before ordering stock.',
+        q: 'What is the best scooter cam for an electric scooter with no 12V motorcycle battery?',
+        a: 'Electric scooters lack a standard 12V ACC fuse box, so choose a zero-wiring battery camera like the C9 (1500mAh 6–8h listed runtime, multi-mount for helmet/bar/wrist, record-while-charging Type-C) or the dual-lens C20 helmet camera.',
       },
       {
-        q: 'Will a hardwired commuter DVR drain a small 5Ah–7Ah scooter battery overnight?',
-        a: 'Not when properly wired to switched 12V ACC ignition power with a supercapacitor host like SE3, which powers down automatically seconds after key-off. Avoid continuous 24/7 parking-mode draw on small scooter batteries.',
+        q: 'Can a motorcycle dash cam mount on a gas scooter with plastic-covered handlebars?',
+        a: 'Yes, provided the kit uses mirror-stem brackets (8–10 mm), flat 3M adhesive mounts, or concealed bullet lenses rather than only 22–28 mm tubular bar clamps. Confirm mirror-mount hardware on D8, MT100, or SE3 before ordering stock.',
       },
       {
-        q: 'Should an urban dealer stock battery helmet cameras or hardwired DVRs?',
-        a: 'Most successful commuter dealers stock both: a zero-wiring battery or USB option (C9 or MT100) for DIY cash-and-carry riders, and a concealed dual-channel ACC kit (SE3) sold as an installed workshop package.',
+        q: 'Will a hardwired scooter dash cam drain a small 5Ah–7Ah scooter battery overnight?',
+        a: 'Not when wired to true switched 12V ACC ignition power with a supercapacitor host like SE3, which powers down seconds after key-off. Avoid 24/7 continuous parking draw on 5Ah–7Ah commuter batteries—even 150 mA drains a 6Ah battery below cranking voltage inside 24–30 hours.',
       },
       {
-        q: 'How fast can a commuter pull accident footage on the street?',
-        a: 'Built-in Wi-Fi app download lets riders save a 1–3 minute locked clip directly to their smartphone without pulling tools under the seat. Always benchmark actual clip transfer speed on your paid sample.',
+        q: 'Why shouldn\'t city commuters just use a GoPro as a scooter cam?',
+        a: 'Action cameras average 60–90 minutes of battery life, overheat in slow summer traffic, and require manual start/stop on every errand. Dedicated scooter cams deliver automatic loop recording, multi-hour runtime or ACC auto-start, and quick Wi-Fi evidence export.',
       },
     ],
   },

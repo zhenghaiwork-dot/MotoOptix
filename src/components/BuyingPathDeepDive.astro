@@ -39,6 +39,32 @@ const [col1, col2, col3] = detail?.tableCols || ['Evaluation Factor', 'Recommend
           </tbody>
         </table>
       </div>
+      {detail.marketBenchmarks && (
+        <div class="editorial-subband">
+          <div class="editorial-band-head">
+            <p class="kicker dark"><span></span> {detail.marketBenchmarks.eyebrow}</p>
+            <h2>{detail.marketBenchmarks.heading}</h2>
+            <p>{detail.marketBenchmarks.intro}</p>
+          </div>
+          <div class="editorial-table-wrap">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  {detail.marketBenchmarks.cols.map((col) => <th>{col}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {detail.marketBenchmarks.rows.map((cells) => (
+                  <tr>
+                    {cells.map((cell, idx) => <td>{idx === 0 ? <strong>{cell}</strong> : cell}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {detail.marketBenchmarks.footnote && <p class="editorial-footnote">{detail.marketBenchmarks.footnote}</p>}
+        </div>
+      )}
     </section>
 
     <section class="editorial-band editorial-band-alt">

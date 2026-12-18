@@ -535,6 +535,8 @@ main{overflow:hidden}
 .editorial-subband{margin-top:64px;padding-top:52px;border-top:1px solid var(--line)}
 .editorial-footnote{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
 main{overflow-x:clip;overflow-y:visible}
+.procurement-intro{position:static}
+.article-layout aside{top:100px}
 .procurement-notes>div{min-width:0}
 .procurement-notes table{width:100%;max-width:100%;border-collapse:collapse;margin:24px 0;font-size:13.5px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:12px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(min-width:981px){.procurement-notes table{display:table;overflow:hidden}}

@@ -14,7 +14,7 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     llms_txt: `${origin}/llms.txt`,
     contact_url: `${origin}/contact/`,
     inquiry_email: site.email,
-    business_model: 'B2B wholesale, paid sample evaluation and light private-label supply for motorcycle dealers, workshops, fleets and regional brands.',
+    business_model: 'Wholesale supply, paid sample evaluation, and light private-label fulfillment for motorcycle dealers, workshops, fleets, and regional brands.',
     evidence_policy: 'Specifications are tagged by evidence status (supplier-listed, marketing-claim, conflicting, sample-verified, document-verified). Pricing, MOQ and lead time are confirmed per configuration at quotation.',
     collections: [
       { name: 'Motorcycle CarPlay & Smart Displays', url: `${origin}/collections/motorcycle-carplay-displays/` },

@@ -31,9 +31,9 @@ Yet when **independent motorcycle workshops, regional accessory dealers and smal
 
 This guide gives an objective, non-hype breakdown of **what the flagship brands actually deliver**, where **direct-sourced and light private-label platforms** can compete credibly, and what you must verify on samples so you never compromise your shop's reputation.
 
-## Mapping popular flagship archetypes to small-batch B2B alternatives
+## Mapping popular flagship archetypes to small-batch wholesale alternatives
 
-| Popular Retail Benchmark | What Riders Love About It | Comparable MotoOptix Small-B Platform | Key Similarity | Honest Gap / Sample Check Required |
+| Popular Retail Benchmark | What Riders Love About It | Comparable MotoOptix Wholesale Platform | Key Similarity | Honest Gap / Sample Check Required |
 | :--- | :--- | :--- | :--- | :--- |
 | **Chigee AIO-5 / AIO-6** (Premium CarPlay + Dual DVR + BSD/TPMS) | High-brightness laminated screen, polished UI, BSD alerts, BMW Wonder Wheel ecosystems | **[T7 2K BSD](/products/carplay-2k-bsd-display-t7/)** or **[M8D 6.25" BSD](/products/vision-pro-625/)** | 6.25" 1000-nit laminated IPS, Wireless CarPlay, dual cameras, BSD & optional TPMS | Chigee leads in bespoke firmware polish & global brand trust; verify raw night video, BSD calibration & app stability on M8D/T7 samples |
 | **BMW-Cradle Flagships** (AIO-5 Play for BMW / Carpuride W702B) | Zero-wiring snap-in to BMW OEM Nav Prep cradle + Wonder Wheel handlebar control | **[C6 BMW Cradle CarPlay](/products/bmw-cradle-carplay-c6/)** | Direct 16-pin BMW cradle mount, Wonder Wheel control, 1000-nit auto-dimming, light OEM | Confirm exact 6" chassis size, target GS/RT model-year Canbus behavior & CE/FCC/RED docs before stocking |

@@ -43,7 +43,7 @@ const currentPath = Astro.url.pathname;
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={socialImage} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.brand, description: 'A sourcing and wholesale supply partner for motorcycle dash cams and smart display systems.', url: new URL('/', Astro.site || Astro.url.origin).href, email: site.email })}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: site.brand, description: 'A wholesale supplier of motorcycle dash cams, dual-channel DVRs, and smart riding display systems.', url: new URL('/', Astro.site || Astro.url.origin).href, email: site.email })}></script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema(Astro.site?.href || Astro.url.origin))}></script>
     {breadcrumbs && <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(breadcrumbs, Astro.site?.href || Astro.url.origin))}></script>}
     <title>{title} | {site.brand}</title>

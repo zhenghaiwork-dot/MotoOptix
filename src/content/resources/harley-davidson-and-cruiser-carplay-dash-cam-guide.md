@@ -17,7 +17,7 @@ relatedSupport: [installation-and-after-sales-planning]
 
 Cruiser and bagger riders searching for **Harley-Davidson Apple CarPlay** or a **Harley dash cam** run into three hardware problems that generic 22 mm sportbike kits fail completely: **1.0-inch to 1.25-inch (25.4–32 mm) thick cruiser handlebars**, heavy **low-frequency V-twin idle vibration**, and a sharp generational split between **pre-2019 bikes without CarPlay** and **2019+ Boom! Box GTS / Skyline OS models that already have native CarPlay**.
 
-Addressing those three engineering details upfront immediately separates a knowledgeable B2B distributor or custom shop from low-cost marketplace listings—and eliminates the #1 cause of cruiser accessory returns.
+Addressing those three engineering details upfront immediately separates a knowledgeable distributor or custom shop from low-cost marketplace listings—and eliminates the #1 cause of cruiser accessory returns.
 
 ## Harley-Davidson & Indian cruiser fitment matrix
 

@@ -94,7 +94,7 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
         ['Chigee AIO-6 LTE / Max (Retail Benchmark)', '6.0" 1280 × 720 IPS · 2,300 nits published', 'IP69K display, auto-brightness, quick-release / BMW option', 'Flagship retail benchmark (~$526+ retail)'],
         ['Garmin zūmo XT2 (Dedicated GPS Benchmark)', '6.0" ultrabright glove-friendly touchscreen', 'IPX7 ruggedized standalone moto GPS (no CarPlay)', 'Premium touring GPS (~$549 retail)'],
         ['Carpuride W603D / Aoocci C6 Pro (Mid-Retail)', '6.0"–6.25" IPS · ~1,000 nits published', 'IP67 display + optional dual 1080P camera kit', 'Mid-tier direct-to-consumer ($219–$299 retail)'],
-        ['MotoOptix M8D / T7 (Wholesale 6.25" Tier)', '6.25" 1560 × 720 · 1,000 nits supplier-listed', 'Laminated IPS (M8D) / 2.5D rain-touch (T7) + dual DVR & BSD', 'Dealer & workshop core B2B tier (sample-first RFQ)'],
+        ['MotoOptix M8D / T7 (Wholesale 6.25" Tier)', '6.25" 1560 × 720 · 1,000 nits supplier-listed', 'Laminated IPS (M8D) / 2.5D rain-touch (T7) + dual DVR & BSD', 'Dealer & workshop core wholesale tier (sample-first RFQ)'],
         ['MotoOptix C6 / M782 (Display-Only Tiers)', '6.0" 1,000-nit auto-dimming (C6) · 7.0" visor hood (M782)', 'BMW 16-pin OEM cradle (C6) · Dual-lock magnetic + sun hood (M782)', 'Specialty BMW & touring wholesale tiers (RFQ)'],
       ],
       footnote:
@@ -847,7 +847,7 @@ export const buyingPathDetails: Record<string, BuyingPathDetail> = {
         failureMode: 'Customers think the main CarPlay screen failed when only one external valve sensor battery died.',
       },
     ],
-    protocolHeading: 'Building a lean B2B spare-parts schedule',
+    protocolHeading: 'Building a lean dealer & fleet spare-parts schedule',
     fieldProtocol: [
       'When ordering your first 20–50 unit stocking batch, add a 3–5% spare-component pack covering power harnesses, rear lenses, and handlebar bracket kits.',
       'Record connector pinouts and factory hardware revision IDs on your batch sheet so future spare orders remain 100% plug-compatible.',

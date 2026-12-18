@@ -15,7 +15,7 @@ relatedRequirements: [motorcycle-screen-sunlight-readability, acc-hardwired-moto
 relatedSupport: [installation-and-after-sales-planning]
 ---
 
-Adventure and sport-touring motorcycles—led by the **Yamaha Ténéré 700, Honda XL750 Transalp, KTM 790/890/1290 Adventure, Triumph Tiger 900/1200, Ducati Multistrada V4, and Honda CRF1100L Africa Twin**—share one huge mechanical advantage for B2B hardware dealers: almost all of them mount navigation above the TFT cluster on a **12 mm horizontal GPS crossbar** and provide a **factory switched 12V auxiliary plug** behind the headlight cowl.
+Adventure and sport-touring motorcycles—led by the **Yamaha Ténéré 700, Honda XL750 Transalp, KTM 790/890/1290 Adventure, Triumph Tiger 900/1200, Ducati Multistrada V4, and Honda CRF1100L Africa Twin**—share one huge mechanical advantage for wholesale hardware dealers: almost all of them mount navigation above the TFT cluster on a **12 mm horizontal GPS crossbar** and provide a **factory switched 12V auxiliary plug** behind the headlight cowl.
 
 Yet ADV buyers also have the sharpest technical divide in the entire motorcycle market: **connected highway tourers** want lightweight wireless Apple CarPlay with dual recording, **off-road rally riders** want standalone Android GPX apps without risking a \$1,000 smartphone on the bars, and **2020+ Africa Twin owners already have factory CarPlay** and only want concealed dash cams.
 
@@ -39,7 +39,7 @@ ADV dealers frequently lose sales when they confuse **CarPlay mirroring displays
 - **Choose Linux CarPlay + DVR (`M8D` / `T7`) for 80% of highway & mixed ADV riders**: Linux-based units boot quickly, stay thermally stable in summer traffic, mirror Google Maps / Waze / Scenic / Rever / Gaia straight from the rider's pocketed smartphone, and never require a separate SIM card. The [M8D Vision Pro](/products/vision-pro-625/) covers mainstream 6.25" 1000-nit laminated demand, while the [T7 2K BSD Display](/products/carplay-2k-bsd-display-t7/) steps up to 2K dual recording, 4-point anti-vibration mounting, and blind-spot alerts.
 - **Choose Android 14 + 4G (`M23`) for remote backcountry & rally riders**: Riders crossing remote gravel routes outside cell coverage often want **OsmAnd, Locus Map, DMD2, or offline GPX topo layers** running natively on the cockpit device—plus optional 4G SIM remote monitoring. The [M23 Android 14 4G CarPlay DVR](/products/android-4g-carplay-dvr-m23/) gives dealers a dedicated flagship SKU for this niche without forcing everyday commuters into Android complexity.
 
-## Why honest factory-CarPlay exclusions win B2B repeat orders
+## Why honest factory-CarPlay exclusions win repeat dealer orders
 
 One of the fastest ways for an importer or motorcycle workshop to earn trust is telling buyers **when NOT to buy a handlebar screen**:
 

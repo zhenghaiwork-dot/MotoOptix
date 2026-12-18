@@ -65,7 +65,7 @@ const products = defineCollection({
     category: z.enum(['dvr', 'display', 'camera', 'helmet']),
     channels: z.enum(['single', 'dual', 'display-only']),
     powerFormat: z.enum(['hardwired', 'usb', 'battery']),
-    features: z.array(z.enum(['wifi', 'gps', 'tpms', 'carplay'])).default([]),
+    features: z.array(z.enum(['wifi', 'gps', 'tpms', 'carplay', 'bsd', '4g'])).default([]),
     summary: z.string(),
     status: z.string(),
     evidenceStage: z.enum(['source-captured', 'sample-requested', 'sample-tested', 'commercially-approved']),

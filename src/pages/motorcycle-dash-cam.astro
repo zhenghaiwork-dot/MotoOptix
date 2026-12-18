@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getProducts } from '../lib/products';
+import { collectionPageSchema } from '../lib/schema';
+
+const base = Astro.site?.href || Astro.url.origin;
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Products', url: '/products/' },
+  { name: 'Motorcycle Dash Cams', url: '/motorcycle-dash-cam/' },
+];
+const allProducts = await getProducts();
+const dashCamProducts = allProducts.filter((p) => p.channels !== 'display-only');
+
+const faqs = [
+  {
+    q: 'What is the difference between a hidden motorcycle dash cam and a CarPlay dash cam?',
+    a: 'A hidden screenless DVR (such as SE3 or SE7) mounts out of sight under the seat and records automatically via ACC power with zero cockpit clutter. A CarPlay dash cam (such as M8D or T7) combines front-and-rear recording with a handlebar navigation screen, BSD blind spot alerts and TPMS.',
+  },
+  {
+    q: 'Are front-and-rear motorcycle dash cams better than single-lens action cameras?',
+    a: 'For everyday safety evidence, commuter shops and delivery fleets, hardwired front-and-rear dash cams outperform action cameras because they power on automatically with ignition, use loop recording, protect against battery heat with supercapacitors (on models like SE3), and capture rear-end collisions.',
+  },
+  {
+    q: 'What should installers check on a motorcycle dash cam sample before selling it?',
+    a: 'Check native daytime and nighttime plate legibility (not interpolated marketing claims), ACC startup/shutdown delay, waterproof scope separated by host vs lens vs connectors, cable length for your target motorcycles, and microSD card loop stability.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title="Motorcycle Dash Cams — Dual & CarPlay Kits"
+  description="Browse curated front-and-rear motorcycle dash cams, screenless ACC DVRs, 4G fleet cameras, CarPlay dash cams and helmet cameras for dealers, installers and small fleets."
+  breadcrumbs={crumbs}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, dashCamProducts.map((p) => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+  <section class="page-hero">
+    <p class="kicker dark"><span></span> Category hub · Front, rear & wearable recording</p>
+    <h1>Motorcycle Dash Cams<br /><em>for Dealers, Shops & Fleets.</em></h1>
+    <p>Every recording platform in our catalog organized by installation architecture: hardwired screenless dual DVRs, 6.25-inch CarPlay dash cams with BSD, 4G remote fleet units and battery-powered helmet cameras.</p>
+  </section>
+
+  <section class="product-grid section-tight">
+    {dashCamProducts.map((product) => <ProductCard product={product} />)}
+  </section>
+
+  <section class="decision-section">
+    <div class="decision-heading">
+      <p class="kicker dark"><span></span> Architecture selector</p>
+      <h2>Four motorcycle dash cam formats.<br />Pick the one your buyer actually installs.</h2>
+      <p>Use these dedicated category hubs to narrow hardware before requesting a sample or dealer quote.</p>
+    </div>
+    <div class="decision-table" role="table" aria-label="Motorcycle dash cam format comparison">
+      <div class="decision-row decision-head" role="row"><span>Format</span><span>Best fit</span><span>Operational advantage</span><span>Explore</span></div>
+      <a class="decision-row" role="row" href="/dual-channel-motorcycle-dvr/"><strong><small>01 / HIDDEN ACC</small>Dual-Channel Screenless DVR</strong><span>Workshops · delivery fleets</span><span>Hidden under-seat host, supercapacitor or 4G remote alerts, zero theft target.</span><b>View dual DVRs ↗</b></a>
+      <a class="decision-row" role="row" href="/motorcycle-carplay-display/"><strong><small>02 / COCKPIT ALL-IN-ONE</small>CarPlay + Dual Dash Cam</strong><span>Touring dealers · retail shops</span><span>Combines navigation projection, front/rear 1080P–2K DVR, BSD and TPMS.</span><b>View CarPlay kits ↗</b></a>
+      <a class="decision-row" role="row" href="/motorcycle-helmet-camera/"><strong><small>03 / ZERO WIRING</small>Helmet & Portable Camera</strong><span>Gear shops · urban scooters</span><span>60-second mount, battery or USB power, zero workshop installation labor.</span><b>View helmet cams ↗</b></a>
+    </div>
+  </section>
+
+  <section class="split-content">
+    <div>
+      <p class="kicker dark"><span></span> Sourcing discipline for small B2B</p>
+      <h2>Real hardware tradeoffs,<br />never stitched-together spec sheets.</h2>
+      <p>Marketplace listings routinely mix 4K marketing headlines with 1080P hardware or claim whole-system waterproofing when only the lenses are IP67. We document every supplier conflict openly so small dealers avoid costly returns.</p>
+    </div>
+    <div class="check-table">
+      <div><span>Waterproof scope</span><b><a href="/requirements/waterproof-motorcycle-camera-system/">Host vs lens vs connector checklist →</a></b></div>
+      <div><span>ACC hardwiring</span><b><a href="/resources/planning-acc-hardwired-motorcycle-camera-kit/">ACC power & fuse installation guide →</a></b></div>
+      <div><span>DVR vs Action Cam</span><b><a href="/compare/hardwired-dvr-vs-action-camera-for-dealers/">Dealer category comparison →</a></b></div>
+      <div><span>DVR vs Smart Screen</span><b><a href="/compare/motorcycle-dvr-vs-smart-display/">Platform decision guide →</a></b></div>
+    </div>
+  </section>
+
+  <section class="faq-groups">
+    <div class="faq-group">
+      <header><span>FAQ</span><h2>Motorcycle dash cam buying questions</h2></header>
+      <div>
+        {faqs.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.q}<span aria-hidden="true">+</span></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="conversion-split">
+    <a href="/contact/?intent=sample"><small>PAID SAMPLE KIT</small><h2>Test raw footage first</h2><p>Evaluate real night video, mounting hardware and app download speed on 1–3 samples.</p><span>Order evaluation samples ↗</span></a>
+    <a href="/contact/?intent=volume"><small>DEALER & FLEET RFQ</small><h2>Build a stocking shortlist</h2><p>Tell us your market, target retail price and whether you need neutral or branded packaging.</p><span>Request dealer pricing ↗</span></a>
+  </section>
+</BaseLayout>

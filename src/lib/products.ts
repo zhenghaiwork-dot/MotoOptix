@@ -16,9 +16,9 @@ export async function getProductEntries(options: { includeDrafts?: boolean } = {
 }
 
 const legacyProductMap: Record<string, string[]> = {
-  'road-eye-d2': ['screenless-dual-dvr', 'waterproof-dual-dvr-t30a'],
-  'ride-view-5': ['detachable-56-smart-display', 'multi-size-smart-display'],
-  'tour-view-625': ['vision-pro-625'],
+  'road-eye-d2': ['screenless-dual-dvr', '4g-fleet-dual-dvr-se7'],
+  'ride-view-5': ['detachable-56-smart-display', 'bmw-cradle-carplay-c6'],
+  'tour-view-625': ['vision-pro-625', 'carplay-2k-bsd-display-t7', 'touring-display-7'],
 };
 
 export function resolveProductReferences(references: string[]): string[] {

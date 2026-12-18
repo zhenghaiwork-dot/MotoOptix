@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getProducts } from '../lib/products';
+import { collectionPageSchema } from '../lib/schema';
+
+const base = Astro.site?.href || Astro.url.origin;
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Products', url: '/products/' },
+  { name: 'Motorcycle CarPlay Displays', url: '/motorcycle-carplay-display/' },
+];
+const allProducts = await getProducts();
+const displayProducts = allProducts.filter((p) => p.category === 'display');
+
+const faqs = [
+  {
+    q: 'What screen size sells best for motorcycle CarPlay displays: 5-inch, 6.25-inch or 7-inch?',
+    a: '6.25-inch widescreen (1560 × 720) displays are currently the strongest all-round seller because they clear instrument clusters on naked and ADV bikes while showing split-screen maps and rear camera feeds. 5-inch magnetic units serve budget urban commuters, 6-inch BMW cradle units target high-margin ADV riders, and 7-inch screens fit large touring windscreens and cruisers.',
+  },
+  {
+    q: 'Should dealers stock display-only CarPlay screens or dual-camera CarPlay dash cams?',
+    a: 'Stocking both creates an easy upsell ladder. Display-only models like M560CX and M782 install in minutes with just an ACC power lead and generate fewer wiring support questions. Dual-camera units like M8D and T7 command higher retail ticket sizes with integrated 1080P/2K recording, BSD blind spot alerts and optional TPMS.',
+  },
+  {
+    q: 'Can small motorcycle shops or online brands order 1–3 samples before stocking?',
+    a: 'Yes. Every platform in this lineup can start with a paid sample evaluation so your team can verify outdoor sunlight readability, mount retention, helmet-intercom dual Bluetooth audio and compliance documents before ordering 10+ units or light private label.',
+  },
+  {
+    q: 'What light private-label options work for small batches of motorcycle CarPlay screens?',
+    a: 'On OEM-capable models such as M560, M782, M8D and C6, practical small-batch branding focuses on custom startup boot logos, neutral or branded English retail packaging, SKU labels and printed manuals—without paying for custom molds or app development. Exact thresholds are confirmed per SKU at quotation.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title="Motorcycle CarPlay & Android Auto Screens"
+  description="Compare 5-inch, 6-inch BMW cradle, 6.25-inch BSD/2K and 7-inch waterproof motorcycle CarPlay & Android Auto displays with paid samples, dealer tiers and light private label."
+  breadcrumbs={crumbs}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, displayProducts.map((p) => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+  <section class="page-hero">
+    <p class="kicker dark"><span></span> Category hub · Wireless CarPlay & Android Auto</p>
+    <h1>Motorcycle CarPlay<br /><em>& Smart Display Screens.</em></h1>
+    <p>Curated 5-inch to 7-inch waterproof motorcycle CarPlay and Android Auto screens—including dual-camera BSD kits, magnetic quick-release mounts, BMW OEM cradle units and Android 14 4G cockpits. Built for dealers, custom workshops and small moto brands.</p>
+  </section>
+
+  <section class="product-grid section-tight">
+    {displayProducts.map((product) => <ProductCard product={product} />)}
+  </section>
+
+  <section class="decision-section">
+    <div class="decision-heading">
+      <p class="kicker dark"><span></span> Cockpit size & feature ladder</p>
+      <h2>Match the CarPlay screen<br />to the motorcycle and margin tier.</h2>
+      <p>Each model maps to one verified-source supplier configuration. Use this comparison to pick 1–3 samples that cover your target retail price ladder.</p>
+    </div>
+    <div class="decision-table" role="table" aria-label="Motorcycle CarPlay display comparison">
+      <div class="decision-row decision-head" role="row"><span>Platform</span><span>Best fit</span><span>Key differentiator</span><span>Action</span></div>
+      <a class="decision-row" role="row" href="/products/vision-pro-625/"><strong><small>6.25" · DUAL 1080P + BSD</small>M8D CarPlay Dash Cam</strong><span>Dealers · custom shops</span><span>1000-nit laminated IPS, dual 1080P, BSD, optional TPMS, OEM ready.</span><b>Inspect M8D ↗</b></a>
+      <a class="decision-row" role="row" href="/products/carplay-2k-bsd-display-t7/"><strong><small>6.25" · 2K + STARVIS</small>T7 2K CarPlay Dash Cam</strong><span>Premium ADV · online retail</span><span>2K front + 1080P rear, rain-lock touch, 4-point damper, 433MHz TPMS.</span><b>Inspect T7 ↗</b></a>
+      <a class="decision-row" role="row" href="/products/bmw-cradle-carplay-c6/"><strong><small>6" · BMW OEM CRADLE</small>C6 BMW Cradle CarPlay</strong><span>BMW ADV & touring shops</span><span>Zero-wiring snap-in for BMW Nav Prep cradle, Wonder Wheel control, 1000-nit.</span><b>Inspect C6 ↗</b></a>
+      <a class="decision-row" role="row" href="/products/detachable-56-smart-display/"><strong><small>5–5.6" · MAGNETIC QUICK-RELEASE</small>M560 / M560CX Display</strong><span>Entry retail · urban bikes</span><span>Display-only quick detach, CE/FCC/RoHS listed, low-MOQ OEM branding.</span><b>Inspect M560 ↗</b></a>
+      <a class="decision-row" role="row" href="/products/touring-display-7/"><strong><small>7" · TOURING SUN HOOD</small>M782 7-inch Display</strong><span>Cruisers · EU/UK dealers</span><span>Integrated visor, magnetic + lock mount, CE/FCC/RoHS/RED listed.</span><b>Inspect M782 ↗</b></a>
+      <a class="decision-row" role="row" href="/products/android-4g-carplay-dvr-m23/"><strong><small>6" · ANDROID 14 + 4G</small>M23 4G Smart Cockpit</strong><span>Off-road GPX · tour fleets</span><span>Standalone Google Play + 4G SIM + CarPlay + dual 1080P + TPMS.</span><b>Inspect M23 ↗</b></a>
+    </div>
+  </section>
+
+  <section class="split-content">
+    <div>
+      <p class="kicker dark"><span></span> Small-B ordering tiers</p>
+      <h2>Start with 1–3 samples.<br />Scale into dealer or private-label batches.</h2>
+      <p>You do not need a 1,000-unit factory commitment to test motorcycle CarPlay displays in your shop or store. We structure sourcing around practical small-business checkpoints.</p>
+      <p class="muted">All specifications remain clearly tagged by evidence status until confirmed on your selected sample and commercial quotation.</p>
+    </div>
+    <div class="check-table">
+      <div><span>Sample evaluation</span><b>1–3 paid units (verify brightness, BT audio & mount)</b></div>
+      <div><span>Workshop / dealer stock</span><b>Small mixed batches with spare mounts & cables</b></div>
+      <div><span>Light private label</span><b>Boot logo, English box & SKU labels (OEM SKUs)</b></div>
+      <div><span>Compliance check</span><b>CE / FCC / RoHS / RED matched by model before import</b></div>
+      <div><span>Related guides</span><b><a href="/requirements/motorcycle-screen-sunlight-readability/">Sunlight readability</a> · <a href="/compare/5-inch-vs-6-25-inch-motorcycle-display/">5" vs 6.25" guide</a></b></div>
+    </div>
+  </section>
+
+  <section class="faq-groups">
+    <div class="faq-group">
+      <header><span>FAQ</span><h2>Motorcycle CarPlay display questions</h2></header>
+      <div>
+        {faqs.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.q}<span aria-hidden="true">+</span></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="conversion-split">
+    <a href="/contact/?intent=sample"><small>TEST BEFORE STOCKING</small><h2>Order 1–3 CarPlay samples</h2><p>Compare screen brightness, mount rigidity and helmet Bluetooth routing on a real bike.</p><span>Request sample pricing ↗</span></a>
+    <a href="/contact/?intent=volume"><small>DEALER & LIGHT OEM</small><h2>Request small-batch pricing</h2><p>Share your target screen sizes, country and whether you need neutral boxes or boot-logo branding.</p><span>Get a wholesale shortlist ↗</span></a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getProducts } from '../lib/products';
+import { collectionPageSchema } from '../lib/schema';
+
+const base = Astro.site?.href || Astro.url.origin;
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Products', url: '/products/' },
+  { name: 'Motorcycle Helmet & Commuter Cameras', url: '/motorcycle-helmet-camera/' },
+];
+const allProducts = await getProducts();
+const wearableProducts = allProducts.filter((p) => p.category === 'helmet' || p.category === 'camera');
+
+const faqs = [
+  {
+    q: 'Why do helmet and portable commuter cameras sell well in retail gear shops?',
+    a: 'They eliminate the biggest objection for everyday scooter and motorcycle riders: wiring into the bike battery. Customers can clamp or stick the camera onto a helmet or handlebar in under two minutes and review footage via Wi-Fi.',
+  },
+  {
+    q: 'What compliance documents matter when importing battery-powered helmet cameras?',
+    a: 'Beyond CE, FCC and RoHS radio/EMC documentation for Wi-Fi cameras, lithium-battery units require current UN38.3 test summaries and MSDS paperwork for air freight and carrier acceptance.',
+  },
+  {
+    q: 'How should a dealer position helmet cameras alongside hardwired motorcycle DVRs?',
+    a: 'Position helmet and USB portable cameras (C9, C20, MT100, D8) for DIY commuters, e-bike riders and helmet-gear counter sales. Position hardwired dual DVRs (SE3) for permanent, zero-charging installation services and delivery fleets.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title="Motorcycle Helmet & Commuter Cameras"
+  description="Source battery-powered motorcycle helmet cameras and compact USB/ACC commuter dash cams (C9, C20, MT100, D8) with single-unit samples, CE/FCC/RoHS checks and light labeling."
+  breadcrumbs={crumbs}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, wearableProducts.map((p) => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+  <section class="page-hero">
+    <p class="kicker dark"><span></span> Category hub · Zero-wiring helmet & scooter cameras</p>
+    <h1>Motorcycle Helmet<br /><em>& Commuter Cameras.</em></h1>
+    <p>Grab-and-go battery helmet cameras and compact USB/ACC handlebar dash cams for gear retailers, urban scooter shops and small online sellers looking for fast-moving, low-support-friction SKUs.</p>
+  </section>
+
+  <section class="product-grid section-tight">
+    {wearableProducts.map((product) => <ProductCard product={product} />)}
+  </section>
+
+  <section class="decision-section">
+    <div class="decision-heading">
+      <p class="kicker dark"><span></span> Zero-wiring vs compact installed</p>
+      <h2>Four practical options for<br />helmet, scooter and commuter buyers.</h2>
+      <p>Separate battery-powered helmet cameras from USB/ACC handlebar units so customers set accurate expectations on runtime, mounting and night clarity.</p>
+    </div>
+    <div class="decision-table" role="table" aria-label="Motorcycle helmet and portable camera comparison">
+      <div class="decision-row decision-head" role="row"><span>Model</span><span>Mount & power</span><span>Best retail role</span><span>Details</span></div>
+      <a class="decision-row" role="row" href="/products/helmet-wifi-camera-c9/"><strong><small>SINGLE LENS · 1500mAh</small>C9 Helmet & Bar Camera</strong><span>Helmet / bar · battery + Type-C</span><span>Entry counter seller with IR night LEDs, 256GB support & CE/FCC/RoHS listed.</span><b>Review C9 ↗</b></a>
+      <a class="decision-row" role="row" href="/products/helmet-dual-camera-c20/"><strong><small>DUAL LENS · 3300mAh</small>C20 Dual Helmet Camera</strong><span>Helmet wearable · battery</span><span>Front-and-rear wearable evidence recording without touching bike wiring.</span><b>Review C20 ↗</b></a>
+      <a class="decision-row" role="row" href="/products/compact-camera-mt100/"><strong><small>COMPACT 2K · USB / WIRE</small>MT100 Compact Camera</strong><span>Handlebar / adhesive · 5V</span><span>Flexible USB or wired scooter/e-bike mount kit with OTG/Wi-Fi.</span><b>Review MT100 ↗</b></a>
+      <a class="decision-row" role="row" href="/products/mini-dvr-d8/"><strong><small>COMPACT · USB / ACC</small>D8 Mini Motorcycle DVR</strong><span>Handlebar · USB or ACC</span><span>Compact single-channel commuter recorder with selectable power lead.</span><b>Review D8 ↗</b></a>
+    </div>
+  </section>
+
+  <section class="split-content">
+    <div>
+      <p class="kicker dark"><span></span> Retail margin & compliance checklist</p>
+      <h2>Keep returns low on compact<br />battery and commuter cameras.</h2>
+      <p>Low-cost portable cameras can carry high return rates if battery runtime, rain sealing or stabilization expectations are oversold. Test these four items on a paid sample before listing.</p>
+    </div>
+    <div class="check-table">
+      <div><span>Runtime testing</span><b>Verify real 1080P continuous recording with Wi-Fi on vs off</b></div>
+      <div><span>Air freight safety</span><b>Confirm UN38.3 & MSDS battery documents for C9 / C20</b></div>
+      <div><span>Scooter & urban fit</span><b><a href="/applications/scooter-urban-commuter-camera/">Commuter program guide →</a></b></div>
+      <div><span>DVR vs Action Cam</span><b><a href="/compare/hardwired-dvr-vs-action-camera-for-dealers/">Category positioning guide →</a></b></div>
+    </div>
+  </section>
+
+  <section class="faq-groups">
+    <div class="faq-group">
+      <header><span>FAQ</span><h2>Helmet & commuter camera questions</h2></header>
+      <div>
+        {faqs.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.q}<span aria-hidden="true">+</span></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="conversion-split">
+    <a href="/contact/?product=helmet-wifi-camera-c9&intent=sample"><small>COUNTER RETAIL TEST</small><h2>Order helmet camera samples</h2><p>Test battery life, mounting feel and Wi-Fi download speed across 1–3 units.</p><span>Request sample pricing ↗</span></a>
+    <a href="/contact/?intent=volume"><small>SMALL-BATCH STOCKING</small><h2>Plan a commuter SKU mix</h2><p>Combine helmet and compact USB cameras with neutral or stickered retail packaging.</p><span>Request wholesale quote ↗</span></a>
+  </section>
+</BaseLayout>

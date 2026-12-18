@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getProducts } from '../lib/products';
+import { collectionPageSchema } from '../lib/schema';
+
+const base = Astro.site?.href || Astro.url.origin;
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Products', url: '/products/' },
+  { name: 'Dual-Channel Motorcycle DVR', url: '/dual-channel-motorcycle-dvr/' },
+];
+const allProducts = await getProducts();
+const dualDvrProducts = allProducts.filter((p) => p.channels === 'dual' && p.powerFormat === 'hardwired');
+
+const faqs = [
+  {
+    q: 'Why do installers and delivery fleets prefer a screenless dual-channel motorcycle DVR?',
+    a: 'A hidden under-seat DVR removes handlebar clutter and theft risk, starts and stops automatically on switched ACC power, and prevents riders from tampering with settings or forgetting to charge batteries.',
+  },
+  {
+    q: 'Why does a supercapacitor matter in a motorcycle DVR?',
+    a: 'Under-seat storage compartments run hot in summer traffic and cold in winter. Supercapacitors tolerate wider thermal cycles than lithium batteries without swelling, while still saving the final video segment cleanly when ignition turns off.',
+  },
+  {
+    q: 'When should a fleet upgrade from a Wi-Fi dual DVR (SE3) to a 4G remote DVR (SE7)?',
+    a: 'Stay with SE3 when local Wi-Fi retrieval and 64 GB storage meet your incident workflow with zero SIM fees. Upgrade to SE7 when dispatchers or rental managers need remote live view, GPS map tracking, and instant ignition or vibration alerts—after verifying local 4G LTE bands on a sample.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title="Dual-Channel Motorcycle DVR (Hardwired ACC)"
+  description="Compare hardwired dual-channel motorcycle DVRs with 2 cameras—hidden screenless SE3, 4G fleet SE7 and CarPlay dual-DVR displays for workshops and fleets."
+  breadcrumbs={crumbs}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, dualDvrProducts.map((p) => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+  <section class="page-hero">
+    <p class="kicker dark"><span></span> Category hub · Front + rear hardwired ACC systems</p>
+    <h1>Dual-Channel Motorcycle DVR<br /><em>Systems with 2 Cameras.</em></h1>
+    <p>Hardwired front-and-rear motorcycle recording systems built around automatic ACC ignition control—from discreet under-seat DVRs for workshops and delivery fleets to cockpit CarPlay screens with integrated dual recording.</p>
+  </section>
+
+  <section class="product-grid section-tight">
+    {dualDvrProducts.map((product) => <ProductCard product={product} />)}
+  </section>
+
+  <section class="decision-section">
+    <div class="decision-heading">
+      <p class="kicker dark"><span></span> Hidden DVR vs Cockpit DVR</p>
+      <h2>Choose by installation time,<br />fleet visibility and customer budget.</h2>
+      <p>Both hidden hosts and dual-camera displays use front-and-rear waterproof lenses; the difference is cockpit visibility, cellular telemetry and service workload.</p>
+    </div>
+    <div class="decision-table" role="table" aria-label="Dual-channel motorcycle DVR comparison">
+      <div class="decision-row decision-head" role="row"><span>Model</span><span>Architecture</span><span>Standout capability</span><span>Details</span></div>
+      <a class="decision-row" role="row" href="/products/screenless-dual-dvr/"><strong><small>BEST FOR SHOPS & FLEETS</small>SE3 Screenless Dual DVR</strong><span>Hidden under-seat host</span><span>Supercapacitor, 8–36V ACC, IP65/IP67 split, wired lock remote, optional GPS.</span><b>Review SE3 ↗</b></a>
+      <a class="decision-row" role="row" href="/products/4g-fleet-dual-dvr-se7/"><strong><small>BEST FOR REMOTE TRACKING</small>SE7 4G Fleet Dual DVR</strong><span>Hidden 4G SIM host</span><span>Live 4G view, GPS map, vibration & ignition alerts, OTA updates.</span><b>Review SE7 ↗</b></a>
+      <a class="decision-row" role="row" href="/products/vision-pro-625/"><strong><small>BEST COCKPIT UPSELL</small>M8D 6.25" CarPlay DVR</strong><span>1000-nit handlebar screen</span><span>Dual 1080P + Wireless CarPlay + BSD blind spot + optional TPMS.</span><b>Review M8D ↗</b></a>
+      <a class="decision-row" role="row" href="/products/carplay-2k-bsd-display-t7/"><strong><small>BEST 2K RESOLUTION TIER</small>T7 2K CarPlay DVR</strong><span>1000-nit rain-touch screen</span><span>2K front + 1080P rear, Starvis sensor option, 4-point damper, 433MHz TPMS.</span><b>Review T7 ↗</b></a>
+    </div>
+  </section>
+
+  <section class="split-content">
+    <div>
+      <p class="kicker dark"><span></span> Workshop & fleet readiness</p>
+      <h2>Plan wiring, spares and retrieval<br />before scaling past the trial bike.</h2>
+      <p>Installers and fleet operators lose margin on short camera cables, unclear ACC power draw or missing spare brackets—not just unit cost. We include component-level verification points with every sample brief.</p>
+    </div>
+    <div class="check-table">
+      <div><span>Delivery & courier fleets</span><b><a href="/applications/delivery-courier-motorcycle-camera/">Fleet deployment guide →</a></b></div>
+      <div><span>Workshop install program</span><b><a href="/applications/motorcycle-installer-program/">Installer standardization guide →</a></b></div>
+      <div><span>ACC hardwire planning</span><b><a href="/requirements/acc-hardwired-motorcycle-camera-kit/">Power & fuse checklist →</a></b></div>
+      <div><span>Spare-parts continuity</span><b><a href="/support/spare-parts-and-replacement-planning/">Replacement parts planning →</a></b></div>
+    </div>
+  </section>
+
+  <section class="faq-groups">
+    <div class="faq-group">
+      <header><span>FAQ</span><h2>Dual-channel motorcycle DVR questions</h2></header>
+      <div>
+        {faqs.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.q}<span aria-hidden="true">+</span></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="conversion-split">
+    <a href="/contact/?product=screenless-dual-dvr&intent=sample"><small>INSTALLER & FLEET TRIAL</small><h2>Order a dual-DVR sample kit</h2><p>Test ACC startup, cable lengths, waterproof connectors and night plate readability on one bike first.</p><span>Request sample kit ↗</span></a>
+    <a href="/contact/?intent=volume"><small>SMALL-BATCH WHOLESALE</small><h2>Request fleet or shop pricing</h2><p>Tell us your fleet size or monthly workshop installs for tiered pricing and spare-part planning.</p><span>Start an RFQ ↗</span></a>
+  </section>
+</BaseLayout>

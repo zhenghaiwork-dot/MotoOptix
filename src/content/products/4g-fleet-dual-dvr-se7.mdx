@@ -1,0 +1,72 @@
+---
+slug: 4g-fleet-dual-dvr-se7
+code: MO-DVR-SE7
+name: 4G Remote Dual-Channel Motorcycle Fleet DVR (SE7)
+type: 4G connected hidden fleet DVR
+category: dvr
+channels: dual
+powerFormat: hardwired
+features: [wifi, gps, 4g]
+summary: A hidden under-seat 4G dual-1080P motorcycle DVR with remote live viewing, GPS positioning, ignition/vibration alerts and OTA updates for delivery, courier and rental fleets.
+status: Single-source configuration captured (SE7); sample verification required
+evidenceStage: source-captured
+featured: false
+priority: 82
+sourceRefs: ["1688 offer 1050804636559 (SE7)"]
+sourceModels: [SE7]
+idealFor: [Delivery and courier fleets, Motorcycle rental operators, Commercial fleet integrators]
+highlights: [4G SIM remote live view, GPS map & OTA firmware updates, Vibration, ignition & parking alerts via mobile app, Hidden dual 1080P F1.8 6P recording host]
+options: [SE7 host + front/rear cameras + power harness complete kit, Optional local SIM integration (verify destination 4G LTE frequency bands), Fleet trial packs starting from small sample quantities (confirmed at RFQ)]
+verification: [Confirm supported 4G LTE frequency bands for destination country (US/EU/UK/AU/SEA), Verify 32 GB maximum TF card limit and total recording hours per shift, Confirm IP68 waterproof scope (listed in summary copy, absent in structured attributes), Confirm physical enclosure dimensions (130 × 80 × 16 mm attribute vs 93 × 53 × 15 mm diagram), Test remote app latency, cloud server region/privacy compliance and standby battery drain]
+specifications:
+  - { label: Video recording, value: 'Front + Rear 1080P dual-channel, F1.8 6P glass lens, 150° listed', status: supplier-listed }
+  - { label: Cellular & remote telemetry, value: '4G SIM card slot + Wi-Fi + GPS live map & OTA updates', status: supplier-listed, note: 'Verify exact LTE band support for target country before trial.' }
+  - { label: Fleet security alerts, value: 'Vibration alarm, ignition alert, parking alert, remote live snapshot', status: supplier-listed }
+  - { label: Ingress protection, value: 'IP68 with TPE waterproof cables (marketing summary only)', status: marketing-claim, note: 'Not listed in structured attributes; verify seals on sample.' }
+  - { label: Storage limit, value: 'TF card up to 32 GB (lower ceiling than 64–128 GB DVRs)', status: supplier-listed, note: 'Calculate shift hours per 32 GB before deploying on 12h delivery shifts.' }
+  - { label: Power input, value: '12V vehicle power (5V / 1A regulated host input)', status: supplier-listed }
+  - { label: Weight & enclosure size, value: '450 g kit; 93 × 53 × 15 mm (diagram) vs 130 × 80 × 16 mm (attribute)', status: conflicting }
+  - { label: Processor architecture, value: 'Dual-core Cortex-A3 listed; hidden under-seat installation', status: supplier-listed }
+configurations:
+  - name: SE7 Complete 4G Dual-Camera Fleet Kit
+    description: Hidden 4G DVR host paired with front and rear 1080P lenses and 12V vehicle harness for delivery and rental fleet trials.
+    attributes: [Host + dual lenses SKU, SIM slot + TF slot + Type-C port, Remote live view & GPS alerts]
+  - name: SE7 Replacement Host Unit
+    description: Standalone host module available as a spare-unit stock item for existing fleet deployments.
+    attributes: [Host-only spare SKU, Simplifies field swap maintenance]
+relatedProducts: [screenless-dual-dvr, android-4g-carplay-dvr-m23, mini-dvr-d8]
+relatedApplications: [delivery-courier-motorcycle-camera, motorcycle-installer-program]
+relatedRequirements: [acc-hardwired-motorcycle-camera-kit, motorcycle-camera-storage-and-footage-retrieval, waterproof-motorcycle-camera-system]
+relatedSolutions: [fleets, installers]
+relatedSupport: [request-spec-sheet-and-sample, compliance-document-verification, spare-parts-and-replacement-planning]
+seo:
+  title: 4G Motorcycle Fleet Dash Cam (Dual 1080P, GPS)
+  description: Evaluate the SE7 hidden 4G dual-channel motorcycle fleet DVR with remote live view, GPS location, vibration/ignition alerts and OTA updates for courier and rental trials.
+  primaryKeyword: fleet motorcycle dash cam
+  searchIntent: commercial
+---
+
+## Hardware overview and ideal use case
+
+Standard Wi-Fi motorcycle dash cams force fleet managers to physically walk up to a bike and pull an SD card whenever an incident or theft happens. The **SE7** solves that operational bottleneck by putting a **4G SIM slot**, **GPS map positioning**, **remote live view**, and **ignition/vibration alerts** inside a compact, screenless under-seat dual-1080P DVR.
+
+Sourced from the same 10-year Shenzhen manufacturer behind the [SE3 Screenless Dual DVR](/products/screenless-dual-dvr/), the SE7 is built specifically for **delivery fleets, motorcycle rental businesses and security-focused riders** who need remote visibility without a visible handlebar screen.
+
+## Package contents and installation footprint
+
+The hidden host installs inside the under-seat storage bay or side compartment (`~450 g` kit weight) with accessible **TF card, SIM card and USB Type-C** ports along the side edge and sealed TPE waterproof camera cables routed front and rear. Note that the supplier lists both a **complete camera kit** and a **host-only spare SKU**, which helps fleet operators maintain spare hosts for quick swaps.
+
+## Small-batch ordering, sample checks and technical red flags
+
+Because cellular hardware carries stricter regional compatibility and regulatory rules than offline DVRs, **never deploy a 4G fleet DVR without a live local SIM bench and road test**. Five items from our source audit must be confirmed on your evaluation sample:
+
+1. **4G LTE frequency bands & SIM compatibility**: Confirm whether the cellular modem matches North American, European, UK, Australian or Southeast Asian LTE bands—and verify whether the bundled SIM applies only to mainland China (always test with your local carrier SIM).
+2. **32 GB storage ceiling**: The listing specifies a **32 GB maximum TF card**, which is smaller than standard 64–128 GB DVRs. Measure actual GB-per-hour dual-1080P consumption so you know the exact loop window for full delivery shifts.
+3. **Cloud server & data privacy**: Test the companion app for English language support, remote streaming latency, subscription/cloud fees (if any), and GDPR/local privacy compliance.
+4. **Standby battery draw & lead time**: Measure 4G standby current draw on parked bikes over 48–72 hours, and note the supplier's listed 10-day dispatch lead time and non-OEM default status.
+5. **Enclosure dimensions & IP68**: Reconcile the `93 × 53 × 15 mm` diagram against `130 × 80 × 16 mm` attributes and inspect SIM/TF port sealing gaskets.
+
+## Common buyer questions
+
+### Should a local delivery fleet choose SE7 (4G) or SE3 (offline Wi-Fi + GPS)?
+Choose **SE7** if dispatchers need **live GPS tracking, theft/vibration alerts and remote video pull** without recalling the rider. Choose [SE3](/products/screenless-dual-dvr/) if you want **supercapacitor reliability, 64 GB storage, 1fps timelapse, lower unit cost and zero SIM/data fees**.

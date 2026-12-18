@@ -1,0 +1,2039 @@
+[
+  {
+    "item_id": "675341388536",
+    "source_url": "https://detail.1688.com/offer/675341388536.html",
+    "category": "dvr",
+    "chinese_title": "无屏双录摩托车电动车行车记录仪高清1080P夜视WiFi骑行整机防水G",
+    "model_codes": [
+      "SE3"
+    ],
+    "supplier": {
+      "company_name": "第六元素(深圳)科技有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "51.9%",
+      "years_active": 10,
+      "supports_oem": true,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 5,
+          "price": 255.0
+        },
+        {
+          "min_qty": 5,
+          "price": 275.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "黑色 SE3带GPS",
+          "price_cny": 274.0,
+          "stock": null
+        },
+        {
+          "name": "SE3不带GPS",
+          "price_cny": null,
+          "stock": null
+        }
+      ],
+      "moq_sample": "5套起订（¥255/¥275，按是否带GPS）",
+      "oem_notes": "详情：自有品牌及中性现货供应，支持OEM加工、礼品机定制；单个及少量48小时内发货",
+      "lead_time": "承诺48小时发货（大货发货时间联系客服）"
+    },
+    "specs": {
+      "screen_size": null,
+      "screen_brightness_nits": null,
+      "channels": "dual",
+      "sensor_chip": null,
+      "video_resolution": "1080P 30fps 双AHD（前后双录）",
+      "viewing_angle": "150°（属性）；正文多处120°",
+      "waterproof_rating": "主机/线控器 IP65、镜头 IP67（详情宣称）",
+      "power_input": "8–36V 转 5V（ACC降压线/智能降压线）",
+      "connectivity": [
+        "WiFi（APP直连）",
+        "GPS（选配）",
+        "USB",
+        "HDMI"
+      ],
+      "safety_features": [
+        "G-sensor 碰撞锁定",
+        "循环录像",
+        "缩时录影 1fps（停车监控）",
+        "24h 停车监控低压保护",
+        "超级电容",
+        "防水线控器一键锁存/抓拍"
+      ],
+      "storage": "TF卡，最大64GB",
+      "mounting": "车把支架（双螺丝孔位）+3M胶；主机可隐蔽安装（座位下）",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": [
+        "主机",
+        "前后摄像头",
+        "双支架（车把+镜头）",
+        "3M胶",
+        "线控器",
+        "ACC电源线",
+        "USB电源线",
+        "延长线",
+        "GPS控制线（选配）",
+        "GPS播放器（选配）",
+        "扎带/螺丝/扳手/魔术贴"
+      ],
+      "unit_weight_and_box_size": "500g；主机 83×54×30mm，包装 190×110×72mm"
+    },
+    "images": {
+      "main_images": [
+        "images/675341388536/main_01.jpg",
+        "images/675341388536/main_02.jpg",
+        "images/675341388536/main_03.jpg",
+        "images/675341388536/main_04.jpg",
+        "images/675341388536/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/675341388536/detail_01.jpg",
+        "images/675341388536/detail_02.jpg",
+        "images/675341388536/detail_03.jpg",
+        "images/675341388536/detail_04.jpg",
+        "images/675341388536/detail_05.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "无屏分体双录：主机+前后摄像头，1080P 30fps 双AHD",
+      "主机/线控器 IP65、镜头 IP67；内置金属导热块散热",
+      "双星光夜视 + WDR + 六玻璃镜片，电子防抖",
+      "WiFi APP 零流量回放；GPS轨迹选配（PC端专用播放器）",
+      "缩时录影 1fps（24h约5GB）；停车监控低压护电，ACC上电自动开机",
+      "OEM加工/中性现货/礼品机定制；单品及少量48h内发货；回购率51.9%、10年老店"
+    ],
+    "red_flags": [
+      "广角角度冲突：属性150° vs 详情正文多处120°",
+      "未标注主控/图像传感器具体型号",
+      "价格档255/275对应SE3不带GPS/带GPS两个规格（起订量均5套），SKU-价格映射未页面明示；搜索接口带GPS款标价274元",
+      "未标注任何具体认证（仅称拥有外观设计专利及产品认证）"
+    ]
+  },
+  {
+    "item_id": "1050804636559",
+    "source_url": "https://detail.1688.com/offer/1050804636559.html",
+    "category": "dvr",
+    "chinese_title": "跨境4G无屏1080P摩托车机车行车记录仪前后摄像头APP远程停车监控",
+    "model_codes": [
+      "SE7"
+    ],
+    "supplier": {
+      "company_name": "第六元素(深圳)科技有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "51.9%",
+      "years_active": 10,
+      "supports_oem": null,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 2,
+          "price": 280.0
+        },
+        {
+          "min_qty": 2,
+          "price": 450.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "单主机",
+          "price_cny": 277.5,
+          "stock": null
+        },
+        {
+          "name": "主机+镜头+流量卡",
+          "price_cny": null,
+          "stock": null
+        }
+      ],
+      "moq_sample": "2套起订（¥280–450，按配置）",
+      "oem_notes": null,
+      "lead_time": "承诺10天发货（页面标注10天发货）"
+    },
+    "specs": {
+      "screen_size": null,
+      "screen_brightness_nits": null,
+      "channels": "dual",
+      "sensor_chip": null,
+      "video_resolution": "1080P 前后双录",
+      "viewing_angle": "150°",
+      "waterproof_rating": "IP68（详情摘要宣称；属性未列）",
+      "power_input": "12V（供电5V/1A）",
+      "connectivity": [
+        "4G全网通（SIM卡）",
+        "WiFi/APP远程监控",
+        "USB 2.0"
+      ],
+      "safety_features": [
+        "4G 远程定位/电子地图",
+        "震动报警",
+        "点火提醒",
+        "停放提醒",
+        "智能防抖",
+        "星光夜视",
+        "APP 远程直播/抓拍",
+        "OTA 在线升级"
+      ],
+      "storage": "TF卡，最大32GB",
+      "mounting": "无屏主机，安装于摩托车车厢内",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": null,
+      "unit_weight_and_box_size": "450g；13×8×1.6cm（详情参数图 93×53×15mm）"
+    },
+    "images": {
+      "main_images": [
+        "images/1050804636559/main_01.jpg",
+        "images/1050804636559/main_02.jpg",
+        "images/1050804636559/main_03.jpg",
+        "images/1050804636559/main_04.jpg",
+        "images/1050804636559/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/1050804636559/detail_01.jpg",
+        "images/1050804636559/detail_02.jpg",
+        "images/1050804636559/detail_03.jpg",
+        "images/1050804636559/detail_04.jpg",
+        "images/1050804636559/detail_05.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "4G 全网通无屏双录：APP 远程监控/直播/定位，点火与震动报警",
+      "CORTEX-A3 双核，F1.8 6P 全玻璃镜头，星光夜视，智能防抖",
+      "IP68 防水（TPE 防水线材）；最大 32GB TF 卡",
+      "10 年老店（第六元素，回购率 51.9%），跨境出口专供"
+    ],
+    "red_flags": [
+      "价格档 ¥280/¥450 对应『单主机』与『主机+镜头+流量卡』两个SKU（起订量均2套），非数量阶梯；搜索接口单主机标价277.5元",
+      "详情未提及 OEM/贴牌定制",
+      "IP68 仅见详情摘要，1688 属性未列防水等级",
+      "存储上限仅 32GB，低于同类（64–256GB）",
+      "起订2套但承诺10天发货（同厂SE3为48h）；机身尺寸属性13×8×1.6cm与详情图93×53×15mm不一致"
+    ]
+  },
+  {
+    "item_id": "993816921648",
+    "source_url": "https://detail.1688.com/offer/993816921648.html",
+    "category": "dvr",
+    "chinese_title": "东南亚热销摩托车行车记录仪1080p防盗WiF双镜头骑行防抖隐蔽DVR",
+    "model_codes": [
+      "MTDVR01"
+    ],
+    "supplier": {
+      "company_name": "东莞市凯普乐电子科技有限公司",
+      "location": "广东东莞",
+      "is_factory": null,
+      "repeat_rate": "45.9%",
+      "years_active": 2,
+      "supports_oem": true,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 5,
+          "price": 84.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "MTDVR01",
+          "price_cny": 84.0,
+          "stock": 0
+        }
+      ],
+      "moq_sample": "5件起订（¥84/件）",
+      "oem_notes": "详情：支持定制LOGO/丝印/颜色/UI界面；页面自述源头工厂直供（1688超级工厂/深度验厂标签）",
+      "lead_time": "最快支付后7天发货（支持48小时发货）"
+    },
+    "specs": {
+      "screen_size": null,
+      "screen_brightness_nits": null,
+      "channels": "dual",
+      "sensor_chip": null,
+      "video_resolution": "宣称2K/1080p（属性像素30万，参数矛盾）",
+      "viewing_angle": "120°",
+      "waterproof_rating": "IP67（详情宣称）；-20~+70℃",
+      "power_input": "USB Type-C 供电（内置电池，容量未标）",
+      "connectivity": [
+        "WiFi直连（APP查看/管理）",
+        "USB Type-C"
+      ],
+      "safety_features": [
+        "防盗WiFi（密码保护）",
+        "防抖降噪",
+        "循环录制",
+        "重要文件一键锁定"
+      ],
+      "storage": "Micro SD/TF，最大32GB",
+      "mounting": "支架/后视镜位固定（免工具DIY，USB即插即用）",
+      "languages": [
+        "多语言（详情称多语言兼容，未列语种）"
+      ],
+      "certifications_claimed": [
+        "CE（2021）",
+        "RoHS（2021）"
+      ],
+      "package_contents": [
+        "主机（70×40mm）",
+        "Type-C电源线",
+        "安装配件/支架"
+      ],
+      "unit_weight_and_box_size": "165g；70×40×40mm"
+    },
+    "images": {
+      "main_images": [
+        "images/993816921648/main_01.jpg",
+        "images/993816921648/main_02.jpg",
+        "images/993816921648/main_03.jpg",
+        "images/993816921648/main_04.jpg",
+        "images/993816921648/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/993816921648/detail_01.jpg",
+        "images/993816921648/detail_02.jpg",
+        "images/993816921648/detail_03.jpg",
+        "images/993816921648/detail_04.jpg",
+        "images/993816921648/detail_05.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "东南亚/南亚热销入门款前后双摄DVR，1688超级工厂+深度验厂（页面自述）",
+      "WiFi直连APP、防盗WiFi、防抖降噪、循环录制",
+      "USB Type-C 即插即用；IP67；-20~+70℃",
+      "支持LOGO/丝印/颜色/UI定制，¥84/件、5件起订"
+    ],
+    "red_flags": [
+      "库存风险：可售库存0（storeAmount=0、canBookedAmount=0）",
+      "像素口径矛盾：属性『30万』vs 标题/详情 2K/1080p（文案多处混用）",
+      "起订5件但最快支付后7天发货；多项属性填『咨询客服』",
+      "未标主控/传感器型号，未见包装清单与尺寸图之外的结构信息"
+    ]
+  },
+  {
+    "item_id": "1091319698091",
+    "source_url": "https://detail.1688.com/offer/1091319698091.html",
+    "category": "dvr",
+    "chinese_title": "跨境摩托车行车记录仪2K高清防水广角循环录像摄像头源头厂家批发",
+    "model_codes": [
+      "MTDVR04"
+    ],
+    "supplier": {
+      "company_name": "东莞市卡普乐电子科技有限公司",
+      "location": "广东东莞",
+      "is_factory": null,
+      "repeat_rate": "47.8%",
+      "years_active": 1,
+      "supports_oem": true,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 2,
+          "price": 40.0
+        },
+        {
+          "min_qty": 2,
+          "price": 165.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "MTDVR04整机（前后双摄+2K+全机防水+WiFi）",
+          "price_cny": 154.5,
+          "stock": null
+        },
+        {
+          "name": "32GB内存卡（配件）",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "64GB内存卡（配件）",
+          "price_cny": null,
+          "stock": null
+        }
+      ],
+      "moq_sample": "2件起订（整机¥165档，搜索接口标价154.5）",
+      "oem_notes": "详情：支持彩盒定制、Logo/丝印定制、UI定制",
+      "lead_time": "预计7小时发货，承诺48小时发货"
+    },
+    "specs": {
+      "screen_size": null,
+      "screen_brightness_nits": null,
+      "channels": "dual",
+      "sensor_chip": null,
+      "video_resolution": "2K（前后双摄；属性像素200万）",
+      "viewing_angle": "140°",
+      "waterproof_rating": "全机防水（详情图称IP67、-20~70℃，属性未列等级）",
+      "power_input": "车机供电（接线：ACC/倒车灯+12V黄线、红/黑电源线）",
+      "connectivity": [
+        "WiFi（扫码下载APP）"
+      ],
+      "safety_features": [
+        "F1.8大光圈",
+        "WDR宽动态",
+        "循环录像",
+        "停车监控"
+      ],
+      "storage": "TF卡，最大256GB",
+      "mounting": "车头+车尾（前后双摄像头）",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": [
+        "主机（90×35mm）",
+        "前/后镜头（35×17mm）",
+        "电源线",
+        "说明书",
+        "螺丝",
+        "3M胶"
+      ],
+      "unit_weight_and_box_size": "468g；主机 90×35mm、镜头 35×17mm（详情图）"
+    },
+    "images": {
+      "main_images": [
+        "images/1091319698091/main_01.jpg",
+        "images/1091319698091/main_02.jpg",
+        "images/1091319698091/main_03.jpg",
+        "images/1091319698091/main_04.jpg",
+        "images/1091319698091/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/1091319698091/detail_01.jpg",
+        "images/1091319698091/detail_02.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "无屏前后双摄2K，WiFi APP查看；140°广角、F1.8+WDR夜视",
+      "全机防水（详情图IP67、-20~70℃），最大256GB TF卡",
+      "支持彩盒/Logo/丝印/UI定制；2件起订，48h发货",
+      "销量100件、可售库存5749"
+    ],
+    "red_flags": [
+      "低价误导：¥40档为内存卡（SKU重量0.01kg）而非整机；整机为¥165档（搜索接口154.5元）",
+      "供应商『东莞市卡普乐电子科技有限公司』与『东莞市凯普乐电子科技有限公司』名称高度近似但为不同主体（1年店 vs 2年店），需核实是否关联或山寨",
+      "属性多项为『咨询客服』；未标主控/传感器型号；属性防水栏为空（仅详情图称IP67）",
+      "详情残留『头盔式…1080P』等模板错配文案（与2K双摄标题不一致）"
+    ]
+  },
+  {
+    "item_id": "961193102394",
+    "source_url": "https://detail.1688.com/offer/961193102394.html",
+    "category": "display",
+    "chinese_title": "摩托车车机导航仪智能carplay5寸可拆卸防水高清摩托车行车记录仪",
+    "model_codes": [
+      "M560CX",
+      "M560"
+    ],
+    "supplier": {
+      "company_name": "东莞市凯普乐电子科技有限公司",
+      "location": "广东东莞",
+      "is_factory": null,
+      "repeat_rate": "45.9%",
+      "years_active": 2,
+      "supports_oem": true,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 2,
+          "price": 145.0
+        },
+        {
+          "min_qty": 2,
+          "price": 155.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "凯普乐M560-固定支架款",
+          "price_cny": 145.0,
+          "stock": null
+        },
+        {
+          "name": "凯普乐M560CX-磁吸可拆卸款",
+          "price_cny": 155.0,
+          "stock": null
+        }
+      ],
+      "moq_sample": "2台起订（固定支架M560 ¥145 / 磁吸可拆卸M560CX ¥155）",
+      "oem_notes": "详情：OEM/ODM，支持UI界面定制、LOGO印刷、颜色定制",
+      "lead_time": "最快支付后7天发货（支持48小时发货）"
+    },
+    "specs": {
+      "screen_size": "5.6寸（属性尺寸；标题/详情写5寸）",
+      "screen_brightness_nits": null,
+      "channels": "display-only",
+      "sensor_chip": null,
+      "video_resolution": null,
+      "viewing_angle": "170°（属性）",
+      "waterproof_rating": "IP67（详情宣称）；-20~+70℃",
+      "power_input": "5V/2.5A（属性：1.2A 5V）",
+      "connectivity": [
+        "无线CarPlay",
+        "Android Auto",
+        "蓝牙5.0",
+        "5.8GHz WiFi",
+        "Siri/Google语音"
+      ],
+      "safety_features": [
+        "护眼模式（明/暗亮度）",
+        "胎压监测（部分版本）"
+      ],
+      "storage": "TF卡",
+      "mounting": "磁吸可拆卸底座（M560CX）/固定支架（M560）；夹持21–28mm",
+      "languages": [
+        "多国语言（详情称，未列语种）"
+      ],
+      "certifications_claimed": [
+        "CE",
+        "FCC",
+        "RoHS"
+      ],
+      "package_contents": [
+        "主机",
+        "固定支架/磁吸底座",
+        "电源线",
+        "说明书"
+      ],
+      "unit_weight_and_box_size": "650g；主机139×90mm（详情图138×83mm，5英寸）"
+    },
+    "images": {
+      "main_images": [
+        "images/961193102394/main_01.jpg",
+        "images/961193102394/main_02.jpg",
+        "images/961193102394/main_03.jpg",
+        "images/961193102394/main_04.jpg"
+      ],
+      "sku_images": [
+        "images/961193102394/sku_01.jpg"
+      ],
+      "detail_images": [
+        "images/961193102394/detail_01.jpg",
+        "images/961193102394/detail_02.jpg",
+        "images/961193102394/detail_03.jpg",
+        "images/961193102394/detail_04.jpg",
+        "images/961193102394/detail_05.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "5.6寸（属性）磁吸可拆卸 CarPlay/AA 屏，凯普乐 OEM/ODM 工厂款",
+      "蓝牙5.0 + 5.8GHz WiFi，Siri/Google语音，护眼模式",
+      "IP67，-20~+70℃；CE/FCC/RoHS",
+      "支持UI/Logo/颜色定制；2台起订，¥145/¥155",
+      "销量2326台（凯普乐店内高销）"
+    ],
+    "red_flags": [
+      "尺寸冲突：标题/详情写5寸，属性『尺寸:5.6寸』；详情尺寸图写5英寸138×83mm",
+      "标题写『行车记录仪』且属性含像素100万/角度170°，但配件清单与详情未见摄像头→按 display-only 收录，是否带录像需确认",
+      "屏幕亮度未标注",
+      "SKU价：skuImageList M560CX ¥155 vs 搜索接口 144.5元；可售库存仅3台",
+      "『13年质保』为原文笔误"
+    ]
+  },
+  {
+    "item_id": "739824353816",
+    "source_url": "https://detail.1688.com/offer/739824353816.html",
+    "category": "display",
+    "chinese_title": "摩托车机车骑行无线carplay苹果5寸便携式GPS导航仪摩托车记录仪",
+    "model_codes": [
+      "MG100",
+      "MG50",
+      "MG618"
+    ],
+    "supplier": {
+      "company_name": "深圳市车道宽电子有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "53.0%",
+      "years_active": 4,
+      "supports_oem": null,
+      "cross_border_supply": false
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 2,
+          "price": 199.0
+        },
+        {
+          "min_qty": 2,
+          "price": 669.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "【无线投屏导航款】",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "【无线投屏导航款+前后记录仪】",
+          "price_cny": 499.0,
+          "stock": null
+        },
+        {
+          "name": "【无线投屏导航款+前后记录仪+胎压监测】",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "【6.25寸无线投屏导航款+前后记录仪】",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "【6.25寸无线投屏导航款+前后记录仪+胎压监测】",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "MG618【6.25寸投屏导航款】",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "MG50【5寸无线投屏导航款】",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "【6.86寸无线投屏款】",
+          "price_cny": null,
+          "stock": null
+        }
+      ],
+      "moq_sample": "2套起订（¥199–669，按配置/尺寸）",
+      "oem_notes": null,
+      "lead_time": "承诺48小时发货（常发圆通快递）"
+    },
+    "specs": {
+      "screen_size": "5寸（另有6.25/6.86寸SKU）",
+      "screen_brightness_nits": null,
+      "channels": "dual",
+      "sensor_chip": null,
+      "video_resolution": "前1080P + 后1080P（前后双录，选配SKU；200万像素）",
+      "viewing_angle": "120°",
+      "waterproof_rating": "IP65（详情宣称）；-10~60℃",
+      "power_input": "12–30V / 12–42V 宽压（降压线供电）",
+      "connectivity": [
+        "无线CarPlay",
+        "Android Auto",
+        "WiFi",
+        "蓝牙",
+        "GPS（轨迹/电子罗盘/海拔）"
+      ],
+      "safety_features": [
+        "G-sensor三档灵敏度/紧急锁片",
+        "24小时停车监控",
+        "GPS轨迹回放",
+        "循环覆盖录像",
+        "360°降噪麦克风"
+      ],
+      "storage": "TF卡，最大256GB",
+      "mounting": "车把安装（金属外壳，标配降压线与防水配件）",
+      "languages": [
+        "英语",
+        "日语",
+        "法语",
+        "德语",
+        "意大利语",
+        "西班牙语",
+        "俄语"
+      ],
+      "certifications_claimed": [],
+      "package_contents": [
+        "主机",
+        "降压线",
+        "防水配件（官方标配）"
+      ],
+      "unit_weight_and_box_size": "1.0kg；8.28×16.8cm"
+    },
+    "images": {
+      "main_images": [
+        "images/739824353816/main_01.jpg",
+        "images/739824353816/main_02.jpg",
+        "images/739824353816/main_03.jpg",
+        "images/739824353816/main_04.jpg",
+        "images/739824353816/main_05.jpg"
+      ],
+      "sku_images": [
+        "images/739824353816/sku_01.jpg",
+        "images/739824353816/sku_02.jpg",
+        "images/739824353816/sku_03.jpg",
+        "images/739824353816/sku_04.jpg",
+        "images/739824353816/sku_05.jpg",
+        "images/739824353816/sku_06.jpg"
+      ],
+      "detail_images": [
+        "images/739824353816/detail_01.jpg",
+        "images/739824353816/detail_02.jpg",
+        "images/739824353816/detail_03.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "5寸 HD IPS 触控屏：无线CarPlay/AA + 前后双1080P + GPS轨迹三合一",
+      "Cortex-A7 + DDR3 128MB，Linux 嵌入式；IP65，12–30V 宽压，金属外壳",
+      "24h 停车监控，G-sensor 三档灵敏度；7语界面",
+      "销量 30,648 套，48h 发货；官方标配降压线与防水配件"
+    ],
+    "red_flags": [
+      "1688属性『是否跨境出口专供货源: 否』（与跨境定位不符）",
+      "详情未提及 OEM/贴牌定制",
+      "价格跨 ¥199–669，含6.25/6.86寸、胎压、头盔蓝牙耳机等8+SKU，SKU-价格对应关系未页面明示；基础款为单投屏（display-only），双录为选配SKU",
+      "详情称『不支持无理由退换（安装后仅限维修或折价退货）』",
+      "平台较旧：Cortex-A7 / DDR3 128MB，非智能系统、无OTA"
+    ]
+  },
+  {
+    "item_id": "927478040025",
+    "source_url": "https://detail.1688.com/offer/927478040025.html",
+    "category": "display",
+    "chinese_title": "6.25寸前后摄像头摩托车车机记录仪 BSD盲区预警 Carplay胎压监测",
+    "model_codes": [
+      "M8D",
+      "M8D-1080",
+      "M8D-307"
+    ],
+    "supplier": {
+      "company_name": "东莞市创视记录科技有限公司",
+      "location": "广东惠州（发货地；公司注册东莞，详情称工厂在深圳宝安）",
+      "is_factory": null,
+      "repeat_rate": "65.4%",
+      "years_active": 2,
+      "supports_oem": true,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 1,
+          "price": 385.0
+        },
+        {
+          "min_qty": 1,
+          "price": 650.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "M8D单导航",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "M8D-1080",
+          "price_cny": 525.0,
+          "stock": null
+        },
+        {
+          "name": "m8d-1080-胎压",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "M8D-307",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "M8D-307-胎压",
+          "price_cny": null,
+          "stock": null
+        }
+      ],
+      "moq_sample": "1套起订（¥385–650，按配置）",
+      "oem_notes": "详情：与多家国内外品牌商合作，提供技术支持和OEM加工定制；标配机不含内存卡",
+      "lead_time": "承诺48小时发货（常发圆通快递）"
+    },
+    "specs": {
+      "screen_size": "6.25寸 IPS 全贴合触摸屏 1560×720",
+      "screen_brightness_nits": 1000,
+      "channels": "dual",
+      "sensor_chip": null,
+      "video_resolution": "前1080P（300万像素主摄）+ 后1080P",
+      "viewing_angle": "150°（主摄）",
+      "waterproof_rating": "IP67；-20~+70℃",
+      "power_input": "12–24V（属性）/ 5V 2A",
+      "connectivity": [
+        "无线CarPlay",
+        "华为HiCar",
+        "Android Auto",
+        "WiFi直连（零流量APP）",
+        "双蓝牙",
+        "GPS轨迹"
+      ],
+      "safety_features": [
+        "BSD盲区监测（声光预警）",
+        "TPMS胎压（选配SKU）",
+        "GPS轨迹",
+        "自动昼夜模式",
+        "一键线控（锁存/拍照/开WiFi）",
+        "前后分屏/画中画"
+      ],
+      "storage": "SD/TF，最大128GB（无内置存储，标配不带卡）",
+      "mounting": "车把 / 横杆 / 后视镜支架",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": null,
+      "unit_weight_and_box_size": "1420g；168×90×26.5mm"
+    },
+    "images": {
+      "main_images": [
+        "images/927478040025/main_01.jpg",
+        "images/927478040025/main_02.jpg",
+        "images/927478040025/main_03.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/927478040025/detail_01.jpg",
+        "images/927478040025/detail_02.jpg",
+        "images/927478040025/detail_03.jpg",
+        "images/927478040025/detail_04.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "6.25寸 1560×720 IPS，1000 nit 自动调节；IP67，-20~70℃",
+      "BSD盲区预警 + 前300万/1080P 150° + 后1080P 双录",
+      "CarPlay/HiCar/Android Auto，WiFi直连APP，GPS轨迹（海拔/经纬度）",
+      "一键线控（锁存/拍照/开WiFi）；胎压选配；支持OEM定制",
+      "1套起订，¥385–650"
+    ],
+    "red_flags": [
+      "发货地惠州，与东莞注册公司不一致（详情称工厂/办公在深圳宝安，900㎡）",
+      "属性『品牌：中性』但店铺为东莞市创视记录科技；详情售后为『7天后保修1年』店保",
+      "标配不含内存卡；M8D-307 SKU名疑似指IMX307传感器但详情未明示；M8D-307/胎压 SKU 页面无标价",
+      "BSD描述称含毫米波雷达芯片但未列型号；属性供电同时写 5V 2A 与 12–24V"
+    ]
+  },
+  {
+    "item_id": "785632956546",
+    "source_url": "https://detail.1688.com/offer/785632956546.html",
+    "category": "display",
+    "chinese_title": "跨境摩托车行车记录仪骑行carplay6.25寸GPS导航仪全功能防盗支架",
+    "model_codes": [
+      "MG600",
+      "MG618"
+    ],
+    "supplier": {
+      "company_name": "深圳市车道宽电子有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "53.0%",
+      "years_active": 4,
+      "supports_oem": null,
+      "cross_border_supply": false
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 2,
+          "price": 299.0
+        },
+        {
+          "min_qty": 2,
+          "price": 609.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "MG618单投屏",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "MG600投屏+前后摄像头",
+          "price_cny": 559.0,
+          "stock": null
+        },
+        {
+          "name": "MG600投屏+前后摄像头+胎压",
+          "price_cny": null,
+          "stock": null
+        }
+      ],
+      "moq_sample": "2套起订（¥299–609，按配置）",
+      "oem_notes": null,
+      "lead_time": "承诺48小时发货（常发圆通快递）"
+    },
+    "specs": {
+      "screen_size": "6.25寸 IPS 全贴合 1560×720",
+      "screen_brightness_nits": 1500,
+      "channels": "dual",
+      "sensor_chip": null,
+      "video_resolution": "前2K + 后1080P（前后双摄选配）",
+      "viewing_angle": "150°（正文）；标题120°",
+      "waterproof_rating": "未标IP等级（详情仅称防尘防水、耐高温、抗紫外线）",
+      "power_input": "12–30V（属性）/ 12–24V（参数表），降压线供电",
+      "connectivity": [
+        "无线CarPlay",
+        "华为HiCar",
+        "Android Auto",
+        "5.8GHz WiFi",
+        "蓝牙5.0（双蓝牙）",
+        "FM发射87.5–108MHz",
+        "GPS"
+      ],
+      "safety_features": [
+        "24小时停车守卫",
+        "TF卡循环录像",
+        "胎压监测（选配）",
+        "铝合金防盗支架",
+        "三喇叭外放/头盔耳机"
+      ],
+      "storage": "TF卡，最大128GB（标配无内存卡）",
+      "mounting": "铝合金防盗支架：横杆/后视镜/油壶支架套件",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": [
+        "主机",
+        "前后摄像头（按SKU）",
+        "铝合金防盗支架套件（横杆/后视镜/油壶支架、螺丝、工具）",
+        "降压线/线材（ACC、GPS/天线、电瓶接线）"
+      ],
+      "unit_weight_and_box_size": "1.2kg；8.28×16.8cm（详情参数表136×91.5×28mm）"
+    },
+    "images": {
+      "main_images": [
+        "images/785632956546/main_01.jpg",
+        "images/785632956546/main_02.jpg",
+        "images/785632956546/main_03.jpg",
+        "images/785632956546/main_04.jpg",
+        "images/785632956546/main_05.jpg"
+      ],
+      "sku_images": [
+        "images/785632956546/sku_01.jpg"
+      ],
+      "detail_images": [
+        "images/785632956546/detail_01.jpg",
+        "images/785632956546/detail_02.jpg",
+        "images/785632956546/detail_03.jpg",
+        "images/785632956546/detail_04.jpg",
+        "images/785632956546/detail_05.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "6.25寸 1560×720 IPS全贴合，1500 nit（池内最高亮度）",
+      "前2K + 后1080P 双录，5.8GHz WiFi + 蓝牙5.0 + FM发射",
+      "CarPlay / HiCar / Android Auto；GPS轨迹；胎压选配",
+      "车规Linux，-40~+120℃ 宽温；双蓝牙三端协同，三喇叭外放",
+      "标配铝合金防盗支架（横杆/油壶/后视镜）",
+      "销量 30,046 套；2套起订 ¥299–609"
+    ],
+    "red_flags": [
+      "1688属性『是否跨境出口专供货源: 否』",
+      "未标IP防水等级（仅宣传防尘防水、耐高温）",
+      "详情未提及 OEM/贴牌定制",
+      "主图/详情多图带『CZJK』第三方水印",
+      "属性120° vs 正文150°；正文『TF≥46』为笔误（应为64GB）；尺寸8.28×16.8cm vs 参数表136×91.5×28mm",
+      "标准品不含内存卡；SKU-价格未页面明示（仅 MG600投屏+前后摄像头 搜索接口559元）"
+    ]
+  },
+  {
+    "item_id": "862136696677",
+    "source_url": "https://detail.1688.com/offer/862136696677.html",
+    "category": "display",
+    "chinese_title": "跨境CarPlay摩托车记录仪智能车机2K前后录像BSD盲区胎压监测机车",
+    "model_codes": [
+      "T7",
+      "T7A",
+      "T7B",
+      "T7C",
+      "T7D"
+    ],
+    "supplier": {
+      "company_name": "深圳市业亿创新科技有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "55.5%",
+      "years_active": 13,
+      "supports_oem": null,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 1,
+          "price": 423.0
+        },
+        {
+          "min_qty": 1,
+          "price": 839.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "T7A-投屏双镜头+BSD+GPS轨迹+胎压",
+          "price_cny": 670.0,
+          "stock": null
+        },
+        {
+          "name": "T7B-投屏双镜头+BSD+GPS轨迹",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "T7C-投屏双镜头+BSD",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "T7D-投屏双镜头(IMX662)+BSD+GPS轨迹+胎压",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "T7-单投屏（不支持胎压功能）",
+          "price_cny": null,
+          "stock": null
+        }
+      ],
+      "moq_sample": "1套起订（¥423–839，按版本）",
+      "oem_notes": null,
+      "lead_time": "承诺48小时发货（常发圆通快递）"
+    },
+    "specs": {
+      "screen_size": "6.25寸 IPS 全贴合 1560×720（2.5D防水珠触控）",
+      "screen_brightness_nits": 1000,
+      "channels": "dual",
+      "sensor_chip": "IMX662（仅T7D，详情原文）；T7A/T7B/T7C为GC2083（详情文字）",
+      "video_resolution": "前2K（2160×1440）+ 后1080P（1920×1080）",
+      "viewing_angle": "150°×2（前后双150°）",
+      "waterproof_rating": "主机IP65、前/后镜头与降压线IP67（详情原文）；摘要称整机IP67",
+      "power_input": "12–24V ACC；或 USB 5V/2A",
+      "connectivity": [
+        "无线CarPlay",
+        "百度CarLife",
+        "华为HiCar",
+        "WiFi（ELookK Pro APP）",
+        "蓝牙（头盔耳机直连）",
+        "GPS"
+      ],
+      "safety_features": [
+        "BSD盲区监测（RCW碰撞预警/LCA变道辅助）",
+        "TPMS胎压（433MHz，选配版本）",
+        "GPS轨迹",
+        "线控器（锁存/拍照）",
+        "屏幕防误触锁定",
+        "4孔减震支架"
+      ],
+      "storage": "TF卡，最大128GB（TS分段，循环录像/断电续录）",
+      "mounting": "U型球头车把支架（15–33mm圆管）+ 绑带式线控器",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": [
+        "主机",
+        "前后摄像头",
+        "车把支架",
+        "降压线/电源线",
+        "线控器",
+        "胎压传感器（按版本）",
+        "说明书及工具"
+      ],
+      "unit_weight_and_box_size": "主机约480g（含镜头整机1560g）；主机168×90×26.5mm，包装23×18×8.3cm"
+    },
+    "images": {
+      "main_images": [
+        "images/862136696677/main_01.jpg",
+        "images/862136696677/main_02.jpg",
+        "images/862136696677/main_03.jpg",
+        "images/862136696677/main_04.jpg",
+        "images/862136696677/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/862136696677/detail_01.jpg",
+        "images/862136696677/detail_02.jpg",
+        "images/862136696677/detail_03.jpg",
+        "images/862136696677/detail_04.jpg",
+        "images/862136696677/detail_05.jpg",
+        "images/862136696677/detail_06.jpg",
+        "images/862136696677/detail_07.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "6.25寸 1560×720 2.5D触控，峰值亮度≥1000nit，湿手可触",
+      "前2K（T7D用索尼IMX662）+ 后1080P，双150°星光夜视",
+      "BSD盲区预警（RCW/LCA）+ TPMS 433MHz + GPS轨迹",
+      "CarPlay / CarLife / HiCar 三协议；ELookK Pro APP 零流量回放",
+      "5档配置 T7A–T7D；IP67全防护；-10~60℃；1套起订",
+      "13年老店（池内最久），深度验厂，Top20回购商家"
+    ],
+    "red_flags": [
+      "传感器型号矛盾：属性/SKU写T7D=IMX662，详情S04图写T7D(IMX307)",
+      "防水口径冲突：详情摘要称整机IP67，原文写主机IP65+镜头/降压线IP67",
+      "详情明示『不支持停车监控和重力感应』",
+      "仅跨境销售（详情『仅供跨境』）；未提及OEM/贴牌",
+      "SKU价格仅T7A=670元可核实，其余4档需询价（页面区间423–839）",
+      "质保为店铺7天包换+7天后店保1年"
+    ]
+  },
+  {
+    "item_id": "990563535166",
+    "source_url": "https://detail.1688.com/offer/990563535166.html",
+    "category": "display",
+    "chinese_title": "摩托车车机磁吸可拆卸款Carplay7寸IP67高清防水摩托车行车记录仪",
+    "model_codes": [
+      "M782"
+    ],
+    "supplier": {
+      "company_name": "东莞市凯普乐电子科技有限公司",
+      "location": "广东东莞",
+      "is_factory": null,
+      "repeat_rate": "45.9%",
+      "years_active": 2,
+      "supports_oem": true,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 2,
+          "price": 248.0
+        },
+        {
+          "min_qty": 200,
+          "price": 246.1
+        },
+        {
+          "min_qty": 500,
+          "price": 243.24
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "M782-蓝牙5.0+无线carplay+磁吸快拆底座",
+          "price_cny": 248.0,
+          "stock": 6455
+        }
+      ],
+      "moq_sample": "2台起订；200台¥246.1 / 500台¥243.24",
+      "oem_notes": "详情：ODM/OEM，支持UI界面、LOGO丝印、颜色、外箱定制，24h出样；面单打印/改箱贴标等外贸服务",
+      "lead_time": "预计6小时发货，承诺48小时发货"
+    },
+    "specs": {
+      "screen_size": "7寸（184×55×25mm）",
+      "screen_brightness_nits": null,
+      "channels": "display-only",
+      "sensor_chip": null,
+      "video_resolution": null,
+      "viewing_angle": "120°（属性）",
+      "waterproof_rating": "IP67；-20~+70℃",
+      "power_input": "未明示（电源线ACC红/GND黑接电瓶）",
+      "connectivity": [
+        "无线CarPlay",
+        "Android Auto",
+        "蓝牙5.0",
+        "Siri/Google语音"
+      ],
+      "safety_features": [
+        "护眼模式/夜间亮度自动手动调节",
+        "胎压监测（选配）",
+        "磁吸+物理锁扣双保险快拆"
+      ],
+      "storage": "SD/TF，最大64GB",
+      "mounting": "磁吸快拆底座+可调支架（夹持12–33mm，180°旋转）",
+      "languages": null,
+      "certifications_claimed": [
+        "CE",
+        "FCC",
+        "RoHS",
+        "RED（含TCB签发ECR-RED证书）"
+      ],
+      "package_contents": [
+        "磁吸式屏幕（主机）",
+        "独立固定支架",
+        "电源线",
+        "说明书",
+        "磁扣"
+      ],
+      "unit_weight_and_box_size": "1030g；主机184×55×25mm（详情图184×116mm）"
+    },
+    "images": {
+      "main_images": [
+        "images/990563535166/main_01.jpg",
+        "images/990563535166/main_02.jpg",
+        "images/990563535166/main_03.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/990563535166/detail_01.jpg",
+        "images/990563535166/detail_02.jpg",
+        "images/990563535166/detail_03.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "7寸大屏磁吸快拆：无线CarPlay/AA + 蓝牙5.0 + Siri/Google语音",
+      "IP67，-20~+70℃；夜间护眼模式",
+      "磁吸+物理锁扣双保险；夹持12–33mm，180°旋转",
+      "CE/FCC/RoHS/RED认证；支持UI/LOGO/颜色/外箱定制，24h出样",
+      "2台起订 ¥248 → 200台¥246.1 → 500台¥243.24"
+    ],
+    "red_flags": [
+      "标题写『行车记录仪』且属性含像素100万/角度120°，但配件清单无摄像头→按 display-only 收录，需确认是否有带摄像头版本",
+      "屏幕亮度未标注",
+      "属性重量1030g/主机尺寸184×55×25mm 与详情图184×116mm不一致",
+      "『13年质保』为原文笔误；属性电源/电压/存储时间均填『咨询客服』"
+    ]
+  },
+  {
+    "item_id": "932642536965",
+    "source_url": "https://detail.1688.com/offer/932642536965.html",
+    "category": "display",
+    "chinese_title": "可拆卸6.5寸摩托车行车记录仪导航屏Carplay高清防水摩托车车机",
+    "model_codes": [
+      "M630pro",
+      "M630MAX"
+    ],
+    "supplier": {
+      "company_name": "东莞市凯普乐电子科技有限公司",
+      "location": "广东东莞",
+      "is_factory": null,
+      "repeat_rate": "45.9%",
+      "years_active": 2,
+      "supports_oem": true,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 2,
+          "price": 277.0
+        },
+        {
+          "min_qty": 2,
+          "price": 337.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "M630pro固定支架",
+          "price_cny": 256.5,
+          "stock": null
+        },
+        {
+          "name": "M630MAX可拆卸支架+usb",
+          "price_cny": null,
+          "stock": null
+        }
+      ],
+      "moq_sample": "2个起订（¥277–337，按支架版本）",
+      "oem_notes": "详情：ODM/OEM，支持UI界面定制、LOGO丝印、颜色、外箱定制（≤500件免费小批量）；打样/中英文资料包/面单打印/改箱贴标",
+      "lead_time": "预计6小时发货，承诺48小时发货"
+    },
+    "specs": {
+      "screen_size": "6.5寸（另写6.3inch）IPS 1560×720",
+      "screen_brightness_nits": 700,
+      "channels": "display-only",
+      "sensor_chip": null,
+      "video_resolution": null,
+      "viewing_angle": "150°（属性）",
+      "waterproof_rating": "IPX6/IPX7；-20~80℃",
+      "power_input": "5V–30V宽压（12V电池线红正黑负 / 5V USB供电）",
+      "connectivity": [
+        "无线CarPlay",
+        "Android Auto",
+        "蓝牙5.0",
+        "Siri/Google语音"
+      ],
+      "safety_features": [
+        "胎压监测（选配TPMS）",
+        "纳米疏水涂层",
+        "日夜模式/多语言"
+      ],
+      "storage": "Micro SD/TF，最大64GB",
+      "mounting": "M630pro固定支架 / M630MAX可拆卸支架+USB；摩托车头安装",
+      "languages": [
+        "英文（默认）",
+        "中文（资料包）"
+      ],
+      "certifications_claimed": [
+        "CE",
+        "FCC",
+        "RoHS",
+        "RED",
+        "ECR-RED"
+      ],
+      "package_contents": [
+        "主机（165×82×17mm）",
+        "M630 Pro固定支架 / M630 Max快拆支架（按SKU）",
+        "12V电池电源线（Pro）/ 5V USB电源线（Max）",
+        "配件",
+        "可选TPMS"
+      ],
+      "unit_weight_and_box_size": "685g；165×82×17mm"
+    },
+    "images": {
+      "main_images": [
+        "images/932642536965/main_01.jpg",
+        "images/932642536965/main_02.jpg",
+        "images/932642536965/main_03.jpg",
+        "images/932642536965/main_04.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/932642536965/detail_01.jpg",
+        "images/932642536965/detail_02.jpg",
+        "images/932642536965/detail_03.jpg",
+        "images/932642536965/detail_04.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "6.5寸 1560×720 IPS，700nit（可定制800–1200nit）",
+      "可拆卸M630MAX支架+USB供电；宽压5–30V",
+      "CarPlay/AA，蓝牙5.0，多语言，日夜模式，纳米疏水涂层",
+      "IPX6/IPX7，-20~80℃；CE/FCC/RoHS/RED",
+      "ODM/OEM（UI/LOGO/颜色/外箱，≤500件免费定制）；1688超级工厂（页面自述）"
+    ],
+    "red_flags": [
+      "标题写『行车记录仪』、属性像素100万/角度150°，但配件清单无摄像头→按 display-only 收录，需确认",
+      "尺寸/分辨率口径乱：6.5寸 vs 属性6.3inch；宣传『原生真1080P』与属性1560×720/100万像素矛盾",
+      "搜索接口价256.5元低于页面价格区间277–337，SKU-价格映射未页面明示",
+      "『13年质保』为原文笔误；属性电源/电流等多项填『咨询客服』"
+    ]
+  },
+  {
+    "item_id": "734866200535",
+    "source_url": "https://detail.1688.com/offer/734866200535.html",
+    "category": "helmet",
+    "chinese_title": "1080P高清摩托自行车单车头盔骑行防水记录仪wifi摄像机运动相机",
+    "model_codes": [
+      "C9"
+    ],
+    "supplier": {
+      "company_name": "深圳市车道宽电子有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "53.0%",
+      "years_active": 4,
+      "supports_oem": true,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 1,
+          "price": 169.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "C9运动相机",
+          "price_cny": 169.0,
+          "stock": 99938
+        }
+      ],
+      "moq_sample": "1台起订（¥169/台）",
+      "oem_notes": "属性：支持贴标『是』、有可授权的自有品牌『是』；详情：提供专利私模素材包，支持一件代发/混批",
+      "lead_time": "承诺48小时发货（常发圆通快递）；最快3天出货"
+    },
+    "specs": {
+      "screen_size": "无屏",
+      "screen_brightness_nits": null,
+      "channels": "single",
+      "sensor_chip": null,
+      "video_resolution": "1080P 30fps（1920×1080，H.264）；拍照1200万（4032×3024）",
+      "viewing_angle": "170°",
+      "waterproof_rating": "标题宣称防水，未标IP等级",
+      "power_input": "1500mAh锂电，Type-C充电，边充边录",
+      "connectivity": [
+        "WiFi直连（APP实时预览/传输）"
+      ],
+      "safety_features": [
+        "循环录像",
+        "红外夜视",
+        "防抖锁紧结构",
+        "边充边录"
+      ],
+      "storage": "TF卡，最大256GB",
+      "mounting": "多功能底座：头盔/车把/手腕/手掌",
+      "languages": null,
+      "certifications_claimed": [
+        "CE",
+        "FCC",
+        "RoHS（详情证书图）"
+      ],
+      "package_contents": [
+        "主机",
+        "配件",
+        "多功能底座"
+      ],
+      "unit_weight_and_box_size": "重量未标（属性尺寸字段无效填『1』）；电池1500mAh"
+    },
+    "images": {
+      "main_images": [
+        "images/734866200535/main_01.jpg",
+        "images/734866200535/main_02.jpg",
+        "images/734866200535/main_03.jpg",
+        "images/734866200535/main_04.jpg",
+        "images/734866200535/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/734866200535/detail_01.jpg",
+        "images/734866200535/detail_02.jpg",
+        "images/734866200535/detail_03.jpg",
+        "images/734866200535/detail_04.jpg",
+        "images/734866200535/detail_05.jpg",
+        "images/734866200535/detail_06.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "头盔/骑行运动相机：1080P + 1200万拍照，170°超广角",
+      "1500mAh，标称6–8h续航，Type-C边充边录",
+      "WiFi直连APP；红外夜视；循环录像；最高256GB",
+      "属性：支持贴标、可授权自有品牌；一件代发/混批",
+      "销量15,066台，1台起订 ¥169；车道宽（4年店/回购53.0%）"
+    ],
+    "red_flags": [
+      "属性多项无效：产品尺寸『1』、电池续航『6』（无单位）；重量未提供",
+      "防水仅标题宣称，无IP等级",
+      "图像传感器型号未标注（200万像素），防抖为结构防滑非电子防抖"
+    ]
+  },
+  {
+    "item_id": "1071719092776",
+    "source_url": "https://detail.1688.com/offer/1071719092776.html",
+    "category": "portable",
+    "chinese_title": "电动车行车记录仪骑行无线记录仪1080P易拆app手机互联不限车型",
+    "model_codes": [
+      "MT1"
+    ],
+    "supplier": {
+      "company_name": "深圳市车道宽电子有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "53.0%",
+      "years_active": 4,
+      "supports_oem": null,
+      "cross_border_supply": false
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 2,
+          "price": 52.0
+        },
+        {
+          "min_qty": 500,
+          "price": 49.0
+        },
+        {
+          "min_qty": 1000,
+          "price": 48.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "MT1",
+          "price_cny": 52.0,
+          "stock": 99889
+        }
+      ],
+      "moq_sample": "2台起订 ¥52；500台¥49 / 1000台¥48",
+      "oem_notes": null,
+      "lead_time": "常发圆通快递（页面未承诺发货时效）"
+    },
+    "specs": {
+      "screen_size": "无屏",
+      "screen_brightness_nits": null,
+      "channels": "single",
+      "sensor_chip": null,
+      "video_resolution": "1080P（前置单摄，F1.6，WDR）",
+      "viewing_angle": "144°（详情参数表）；属性150°",
+      "waterproof_rating": "宣称防水防尘，未标IP等级",
+      "power_input": "5V 1A（USB供电）；续航约50分钟",
+      "connectivity": [
+        "WiFi 2.4GHz（APP）",
+        "蓝牙"
+      ],
+      "safety_features": [
+        "循环录像",
+        "WDR宽动态",
+        "易拆设计"
+      ],
+      "storage": "TF卡，最大512GB（详情参数表）；属性写256GB",
+      "mounting": "后视镜/车把（易拆）",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": null,
+      "unit_weight_and_box_size": "50g；机身50mm（属性）"
+    },
+    "images": {
+      "main_images": [
+        "images/1071719092776/main_01.jpg",
+        "images/1071719092776/main_02.jpg",
+        "images/1071719092776/main_03.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/1071719092776/detail_01.jpg",
+        "images/1071719092776/detail_02.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "电动车/摩托通用便携记录仪：1080P + 144° + F1.6/WDR",
+      "WiFi APP互联，循环录像，续航约50分钟，USB 5V供电",
+      "50g超轻，2台起订¥52，500台¥49 / 1000台¥48",
+      "销量60,102台（池内最高）"
+    ],
+    "red_flags": [
+      "1688属性『是否跨境出口专供货源: 否』",
+      "存储容量冲突：属性256GB vs 详情参数表512GB",
+      "视角144°（参数表）vs 150°（属性）",
+      "无IP等级；未提OEM；主控/传感器/电池容量未标",
+      "详情多为功能海报，高信息图仅2张（参数表+安装实拍）"
+    ]
+  },
+  {
+    "item_id": "1008902539174",
+    "source_url": "https://detail.1688.com/offer/1008902539174.html",
+    "category": "portable",
+    "chinese_title": "跨境新品防水摩托车行车记录仪WiFi电动车记录仪户外防雨骑行相机",
+    "model_codes": [],
+    "supplier": {
+      "company_name": "深圳市捷睿时讯电子有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "48.8%",
+      "years_active": 11,
+      "supports_oem": true,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 2,
+          "price": 79.0
+        },
+        {
+          "min_qty": 100,
+          "price": 75.0
+        },
+        {
+          "min_qty": 1000,
+          "price": 73.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "标准款（不带内存卡）",
+          "price_cny": 73.0,
+          "stock": 9595
+        }
+      ],
+      "moq_sample": "2套起订 ¥79；100套¥75 / 1000套¥73",
+      "oem_notes": "详情：外贸出口中性包装（无厂家/地址/电话信息）；可定制LOGO；所有价格不含内存卡",
+      "lead_time": "承诺48小时发货（常发韵达快递）"
+    },
+    "specs": {
+      "screen_size": "无屏",
+      "screen_brightness_nits": null,
+      "channels": "single",
+      "sensor_chip": null,
+      "video_resolution": "2K（500万像素）",
+      "viewing_angle": "170°",
+      "waterproof_rating": "宣称防水（防雨骑行），未标IP等级",
+      "power_input": "5V（USB），内置锂电池（容量未标）",
+      "connectivity": [
+        "WiFi（APP远程监控）"
+      ],
+      "safety_features": [
+        "循环录像（满存自动覆盖）"
+      ],
+      "storage": "TF卡，最大64GB",
+      "mounting": "车把手安装",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": null,
+      "unit_weight_and_box_size": "118g；11×9.2×6.5cm"
+    },
+    "images": {
+      "main_images": [
+        "images/1008902539174/main_01.jpg",
+        "images/1008902539174/main_02.jpg",
+        "images/1008902539174/main_03.jpg",
+        "images/1008902539174/main_04.jpg",
+        "images/1008902539174/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/1008902539174/detail_01.jpg",
+        "images/1008902539174/detail_02.jpg",
+        "images/1008902539174/detail_03.jpg",
+        "images/1008902539174/detail_04.jpg",
+        "images/1008902539174/detail_05.jpg",
+        "images/1008902539174/detail_06.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "便携防水2K（500万像素）骑行记录仪，170°广角",
+      "WiFi APP互联，循环录像，5V USB供电，内置电池",
+      "外贸中性包装、可定制LOGO，价格不含内存卡",
+      "¥79 → 100套¥75 → 1000套¥73；11年店（回购48.8%）"
+    ],
+    "red_flags": [
+      "无型号编码；电池容量、续航、IP等级、传感器均未标",
+      "「本店所有展示价格不含税、不含运费」，需发票另加点数（详情）",
+      "属性『品牌：无』；11×9.2×6.5cm 是否为包装尺寸未说明",
+      "高信息详情图少（6张）：2张车把安装实拍+1张防水实拍+广角示意，无参数表"
+    ]
+  },
+  {
+    "item_id": "916690444596",
+    "source_url": "https://detail.1688.com/offer/916690444596.html",
+    "category": "display",
+    "chinese_title": "跨境版6英寸摩托车记录仪前后高清1080P摄像头4G+WIFI版安卓系统",
+    "model_codes": [
+      "M23"
+    ],
+    "supplier": {
+      "company_name": "深圳市摩兽科技有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "49.5%",
+      "years_active": 2,
+      "supports_oem": null,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 1,
+          "price": 988.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "M23【4G版本+前后双录+胎压】",
+          "price_cny": 988.0,
+          "stock": 352
+        }
+      ],
+      "moq_sample": "1个起订（¥988/个）",
+      "oem_notes": null,
+      "lead_time": "承诺48小时发货（常发圆通快递）"
+    },
+    "specs": {
+      "screen_size": "6寸触摸屏（800nit）",
+      "screen_brightness_nits": 800,
+      "channels": "dual",
+      "sensor_chip": null,
+      "video_resolution": "前后双1080P",
+      "viewing_angle": "110°（详情）；属性105°",
+      "waterproof_rating": "IP67；储存温度-20~+70℃",
+      "power_input": "12V",
+      "connectivity": [
+        "4G全网通（SIM）",
+        "2G/3G",
+        "WiFi热点",
+        "蓝牙（头盔耳机）",
+        "GPS+北斗",
+        "Android 14（Google Play）",
+        "无线CarPlay",
+        "Android Auto"
+      ],
+      "safety_features": [
+        "TPMS胎压（无线传感器）",
+        "GPS+北斗双模",
+        "磁吸支架+防盗解锁工具",
+        "有线遥控器",
+        "前后双录"
+      ],
+      "storage": "TF卡，最大128GB",
+      "mounting": "手把/横杆磁吸支架（含专用解锁防盗工具）",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": [
+        "主机",
+        "磁吸支架",
+        "有线遥控器",
+        "GPS模块",
+        "前后摄像头",
+        "胎压监测（按配置）",
+        "解锁工具"
+      ],
+      "unit_weight_and_box_size": "1.35kg；主机170×100mm（尺寸图）"
+    },
+    "images": {
+      "main_images": [
+        "images/916690444596/main_01.jpg",
+        "images/916690444596/main_02.jpg",
+        "images/916690444596/main_03.jpg",
+        "images/916690444596/main_04.jpg",
+        "images/916690444596/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/916690444596/detail_01.jpg",
+        "images/916690444596/detail_02.jpg",
+        "images/916690444596/detail_03.jpg",
+        "images/916690444596/detail_04.jpg",
+        "images/916690444596/detail_05.jpg",
+        "images/916690444596/detail_06.jpg",
+        "images/916690444596/detail_07.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "6寸800nit触控屏 + Android 14 + 八核CPU（Google Play）",
+      "4G全网通 + WiFi + GPS/北斗双模，支持远程监控/定位",
+      "前后双1080P 110° + TPMS胎压 + 磁吸防盗支架 + 有线遥控器",
+      "IP67；跨境版适配海外；1台起订 ¥988（池内客单价最高）",
+      "深度验厂（页面自述）"
+    ],
+    "red_flags": [
+      "详情强提示：『跨境版，不支持国内版本/国内使用』",
+      "角度冲突：属性105° vs 详情110°",
+      "详情未提及OEM/贴牌；加工定制属性未列",
+      "工作温度仅列储存温度（-20~70℃），运行温度未标；八核CPU型号未标",
+      "搜索接口库存352 vs 可售351"
+    ]
+  },
+  {
+    "item_id": "987584318567",
+    "source_url": "https://detail.1688.com/offer/987584318567.html",
+    "category": "display",
+    "chinese_title": "跨境爆款热销适用于宝马摩托车carplay寸导航屏带Canbus原车协议",
+    "model_codes": [
+      "M3A",
+      "M3A-Pro"
+    ],
+    "supplier": {
+      "company_name": "深圳市摩兽科技有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "49.5%",
+      "years_active": 2,
+      "supports_oem": false,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 1,
+          "price": 528.0
+        },
+        {
+          "min_qty": 1,
+          "price": 728.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "【M3A】不带协议 5寸宝马专用摩托车CarPlay",
+          "price_cny": 528.0,
+          "stock": null
+        },
+        {
+          "name": "【M3A-Pro】内置协议 5寸宝马专用摩托车CarPlay",
+          "price_cny": 728.0,
+          "stock": null
+        }
+      ],
+      "moq_sample": "1个起订（M3A ¥528 / M3A-Pro ¥728）",
+      "oem_notes": "属性：加工定制『否』，无自有品牌授权",
+      "lead_time": "承诺48小时发货（常发圆通快递）"
+    },
+    "specs": {
+      "screen_size": "5寸电容屏 1024×600",
+      "screen_brightness_nits": null,
+      "channels": "display-only",
+      "sensor_chip": null,
+      "video_resolution": null,
+      "viewing_angle": null,
+      "waterproof_rating": "IP67（详情宣称）",
+      "power_input": "未明示（宝马原车导航支架直插）",
+      "connectivity": [
+        "无线CarPlay",
+        "无线Android Auto",
+        "WiFi",
+        "蓝牙",
+        "Wonder Wheel原车旋钮控制"
+      ],
+      "safety_features": [
+        "宝马原车Wonder Wheel控制",
+        "IP67防水",
+        "Plug and Play直插即用"
+      ],
+      "storage": "运行内存1GB；机身内存128GB（属性）",
+      "mounting": "宝马原车导航支架位（直插即用）",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": [
+        "主机",
+        "螺丝刀",
+        "屏幕保护膜",
+        "说明书"
+      ],
+      "unit_weight_and_box_size": "430g；5英寸"
+    },
+    "images": {
+      "main_images": [
+        "images/987584318567/main_01.jpg",
+        "images/987584318567/main_02.jpg",
+        "images/987584318567/main_03.jpg",
+        "images/987584318567/main_04.jpg",
+        "images/987584318567/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/987584318567/detail_01.jpg",
+        "images/987584318567/detail_02.jpg",
+        "images/987584318567/detail_03.jpg",
+        "images/987584318567/detail_04.jpg",
+        "images/987584318567/detail_05.jpg",
+        "images/987584318567/detail_06.jpg",
+        "images/987584318567/detail_07.jpg",
+        "images/987584318567/detail_08.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "宝马摩托车专用5寸 1024×600 电容屏，Plug and Play 原车位安装",
+      "无线CarPlay / 无线Android Auto，支持宝马Wonder Wheel原车旋钮",
+      "Linux双核，IP67，430g，金属机身",
+      "两档：M3A不带协议¥528 / M3A-Pro内置协议¥728；1个起订，销量931件",
+      "深度验厂（页面自述）"
+    ],
+    "red_flags": [
+      "属性『加工定制: 否』→ 不做贴牌",
+      "属性『屏幕尺寸: 无屏幕』与5英寸矛盾；型号写M3A-Pro但规格含M3A（1688类目属性填错）",
+      "亮度未标；纯导航屏无摄像头",
+      "商品使用 BMW/宝马 字样，B2B上架需做兼容性声明，避免品牌误导"
+    ]
+  },
+  {
+    "item_id": "901903042652",
+    "source_url": "https://detail.1688.com/offer/901903042652.html",
+    "category": "display",
+    "chinese_title": "6.2寸跨境爆款适用于宝马摩托车carplay寸导航屏带Canbus原车协议",
+    "model_codes": [
+      "M13A-Pro"
+    ],
+    "supplier": {
+      "company_name": "深圳市摩兽科技有限公司",
+      "location": "广东深圳",
+      "is_factory": null,
+      "repeat_rate": "49.5%",
+      "years_active": 2,
+      "supports_oem": false,
+      "cross_border_supply": true
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 1,
+          "price": 688.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "【M13A-Pro】6.2寸带宝马Canbus原车协议",
+          "price_cny": 688.0,
+          "stock": 238
+        }
+      ],
+      "moq_sample": "1个起订（¥688/个）",
+      "oem_notes": "属性：加工定制『否』",
+      "lead_time": "承诺48小时发货（常发圆通快递）"
+    },
+    "specs": {
+      "screen_size": "6.2寸电容屏 1024×600",
+      "screen_brightness_nits": null,
+      "channels": "display-only",
+      "sensor_chip": null,
+      "video_resolution": null,
+      "viewing_angle": null,
+      "waterproof_rating": "IP67（详情宣称）",
+      "power_input": "未明示（原车支架直插）",
+      "connectivity": [
+        "无线CarPlay",
+        "无线Android Auto",
+        "WiFi",
+        "蓝牙",
+        "Canbus原车协议"
+      ],
+      "safety_features": [
+        "Canbus原车协议（手把旋钮控制）",
+        "IP67防水"
+      ],
+      "storage": "运行内存 无内存；机身内存 16GB（属性）",
+      "mounting": "宝马原车导航支架位（只限DVR版本）",
+      "languages": null,
+      "certifications_claimed": [],
+      "package_contents": [
+        "主机",
+        "螺丝刀",
+        "钢化玻璃保护膜",
+        "说明书"
+      ],
+      "unit_weight_and_box_size": "600g（skuWeight）；主机154×98.6×28.2mm（尺寸图）"
+    },
+    "images": {
+      "main_images": [
+        "images/901903042652/main_01.jpg",
+        "images/901903042652/main_02.jpg",
+        "images/901903042652/main_03.jpg",
+        "images/901903042652/main_04.jpg",
+        "images/901903042652/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/901903042652/detail_01.jpg",
+        "images/901903042652/detail_02.jpg",
+        "images/901903042652/detail_03.jpg",
+        "images/901903042652/detail_04.jpg",
+        "images/901903042652/detail_05.jpg",
+        "images/901903042652/detail_06.jpg",
+        "images/901903042652/detail_07.jpg",
+        "images/901903042652/detail_08.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "宝马专用6.2寸 1024×600 电容屏，内置Canbus原车协议",
+      "无线CarPlay / 无线Android Auto；合金机身 IP67",
+      "Linux双核，原车手把旋钮/按键控制",
+      "1个起订 ¥688，销量292件；深度验厂（页面自述）"
+    ],
+    "red_flags": [
+      "属性：加工定制『否』、运行内存『无内存』、屏幕尺寸填『无屏幕』（类目属性填错）",
+      "亮度/防水测试标准未标；纯导航屏无摄像头",
+      "详情强调『只限DVR版本，严禁强行开盖否则影响防水』",
+      "商品使用 BMW/宝马 字样，B2B上架需做兼容性声明"
+    ]
+  },
+  {
+    "item_id": "1038833673578",
+    "source_url": "https://detail.1688.com/offer/1038833673578.html",
+    "category": "display",
+    "chinese_title": "6英寸适用宝马摩托车滚轮控带原车协议LINUX系统Carplay/Android",
+    "model_codes": [
+      "C6"
+    ],
+    "supplier": {
+      "company_name": "东莞莱维特科技有限公司",
+      "location": "广东东莞",
+      "is_factory": null,
+      "repeat_rate": "36.8%",
+      "years_active": 2,
+      "supports_oem": true,
+      "cross_border_supply": false
+    },
+    "commercial": {
+      "price_tiers_cny": [
+        {
+          "min_qty": 10,
+          "price": 800.0
+        },
+        {
+          "min_qty": 10,
+          "price": 993.0
+        }
+      ],
+      "sku_variants": [
+        {
+          "name": "C6",
+          "price_cny": 800.0,
+          "stock": null
+        },
+        {
+          "name": "C6(支持胎压)",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "C6（球头支架）",
+          "price_cny": null,
+          "stock": null
+        },
+        {
+          "name": "C6(方形支架)",
+          "price_cny": null,
+          "stock": null
+        }
+      ],
+      "moq_sample": "10件起订（¥800–993，按SKU）",
+      "oem_notes": "属性：加工定制『是』、可授权自有品牌『是』；详情：支持Logo印刷、包装定制等",
+      "lead_time": "承诺48小时发货（常发顺丰速运）"
+    },
+    "specs": {
+      "screen_size": "7英寸（属性；标题/详情尺寸图写6英寸）电容屏 1280×720",
+      "screen_brightness_nits": 1000,
+      "channels": "display-only",
+      "sensor_chip": null,
+      "video_resolution": null,
+      "viewing_angle": null,
+      "waterproof_rating": "IP68（详情宣称；未见检测报告结论页）",
+      "power_input": "降压线 / 防水USB供电",
+      "connectivity": [
+        "无线CarPlay",
+        "Android Auto",
+        "原车滚轮控（OEM车把/仪表控件）",
+        "TF卡"
+      ],
+      "safety_features": [
+        "自动调光（光线感应）",
+        "胎压监测（按SKU）",
+        "一秒拆装（免工具）",
+        "原车控件操作"
+      ],
+      "storage": "TF卡（可选）",
+      "mounting": "宝马原厂导航支架直插；球头支架/方形支架（SKU）；悬臂支架",
+      "languages": null,
+      "certifications_claimed": [
+        "检测报告（深南方讯检，详情图）"
+      ],
+      "package_contents": null,
+      "unit_weight_and_box_size": "600g；162×92×20mm（属性）/ 尺寸图157×88mm（6英寸屏）"
+    },
+    "images": {
+      "main_images": [
+        "images/1038833673578/main_01.jpg",
+        "images/1038833673578/main_02.jpg",
+        "images/1038833673578/main_03.jpg",
+        "images/1038833673578/main_04.jpg",
+        "images/1038833673578/main_05.jpg"
+      ],
+      "sku_images": [],
+      "detail_images": [
+        "images/1038833673578/detail_01.jpg",
+        "images/1038833673578/detail_02.jpg",
+        "images/1038833673578/detail_03.jpg",
+        "images/1038833673578/detail_04.jpg",
+        "images/1038833673578/detail_05.jpg",
+        "images/1038833673578/detail_06.jpg",
+        "images/1038833673578/detail_07.jpg",
+        "images/1038833673578/detail_08.jpg"
+      ]
+    },
+    "raw_highlights": [
+      "宝马摩托专用大屏，1000 Nit 自动调光，无线CarPlay/Android Auto",
+      "支持宝马原厂导航支架直插、原车滚轮控（OEM车把/仪表控件）操作",
+      "Linux双核 2GB，Type-C+TF卡，降压线/防水USB供电",
+      "加工定制=是：支持Logo印刷、包装定制",
+      "10件起订 ¥800；球头/方形支架/胎压 4个SKU"
+    ],
+    "red_flags": [
+      "尺寸矛盾：标题『6英寸』、尺寸图『6英寸屏 157×88mm』，属性『7英寸』『162×92×20mm』",
+      "属性『是否跨境出口专供货源: 否』（与跨境定位相反）",
+      "IP68仅详情文案自称，未附报告结论；『60FPS高帧率』宣传与纯导航屏/1280×720参数不匹配",
+      "起订10件（池内最高门槛）、回头率36.8%（池内偏低）",
+      "详情称『支持宝马原厂导航支架』，使用BMW字样需注意兼容性声明"
+    ]
+  }
+]

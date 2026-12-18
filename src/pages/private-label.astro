@@ -1,15 +1,171 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const levels = [
-  ['Level 01','Standard supply','Factory-standard product, packaging and documentation. Best for initial samples and fast market evaluation.'],
-  ['Level 02','Market preparation','English or market-specific inserts, SKU labels, accessory bundles and carton markings where available.'],
-  ['Level 03','Private label','Boot logo, product labels, branded packaging and manuals, each subject to its own MOQ and supplier capability.'],
-  ['Level 04','Configuration project','Cable, bracket, camera or firmware configuration changes considered only when demand and engineering support justify them.'],
+import { getProducts } from '../lib/products';
+
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Private Label', url: '/private-label/' },
 ];
+
+const levels = [
+  ['Level 01', 'Neutral export stock', 'Unbranded English hardware, neutral box and clean user manual. Fastest start for 1–3 paid samples and initial shop or e-commerce market validation.'],
+  ['Level 02', 'Market & FBA preparation', 'SKU barcode labels, English warning/warranty inserts, accessory bundles (mounts, fuse taps, microSD) and export carton markings where supported.'],
+  ['Level 03', 'Light private label', 'Custom startup boot logo, housing silkscreen or badge, branded retail box/sleeve and localized manual—each quoted separately by supplier MOQ.'],
+  ['Level 04', 'Configuration & ODM', 'Custom cable lengths, bracket hardware, panel brightness upgrades or firmware tweaks—scoped only after repeat order demand justifies engineering effort.'],
+];
+
+const oemMatrix = [
+  {
+    slug: 'detachable-56-smart-display',
+    model: 'M560 / M560CX (5–5.6" CarPlay)',
+    oemStatus: 'OEM / ODM supported',
+    options: 'Boot logo, UI skin, housing color, branded box',
+    fit: 'Entry private-label retail & urban dealers',
+  },
+  {
+    slug: 'touring-display-7',
+    model: 'M782 (7" Magnetic CarPlay)',
+    oemStatus: 'OEM / ODM + export prep',
+    options: 'Boot logo, silkscreen, UI, carton & FBA label prep (CE/FCC/RoHS/RED listed)',
+    fit: 'EU/UK touring & cruiser brands',
+  },
+  {
+    slug: 'vision-pro-625',
+    model: 'M8D (6.25" CarPlay + Dual DVR + BSD)',
+    oemStatus: 'OEM customization supported',
+    options: 'Boot logo, packaging & technical support (confirmed at RFQ)',
+    fit: 'Flagship accessory brands & custom shops',
+  },
+  {
+    slug: 'bmw-cradle-carplay-c6',
+    model: 'C6 (6" BMW OEM Cradle CarPlay)',
+    oemStatus: 'Logo & packaging OEM supported',
+    options: 'Housing logo print & custom retail packaging (higher starter batch)',
+    fit: 'BMW ADV & touring specialty brands',
+  },
+  {
+    slug: 'screenless-dual-dvr',
+    model: 'SE3 (Screenless Dual 1080P DVR)',
+    oemStatus: 'Neutral stock & OEM supported',
+    options: 'Neutral export stock, gift-box OEM & custom branding',
+    fit: 'Workshop kits, fleets & value moto brands',
+  },
+  {
+    slug: 'helmet-wifi-camera-c9',
+    model: 'C9 (1080P Helmet & Bar Camera)',
+    oemStatus: 'Labeling & private-mold pack',
+    options: 'Brand stickers/labels, private-mold media assets (CE/FCC/RoHS listed)',
+    fit: 'Gear shops & commuter e-commerce sellers',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Can a small motorcycle brand start private label without ordering 1,000 units?',
+    a: 'Often yes—provided you focus on light private label (boot screen logo, box sticker/sleeve, English manual and SKU labels) rather than custom plastic molds or bespoke mobile apps. Exact minimum quantities vary by factory and component, and are confirmed in writing after sample selection.',
+  },
+  {
+    q: 'Which motorcycle smart displays in the MotoOptix catalog support light private label?',
+    a: 'Based on our supplier intake records, M560/M560CX, M782, M8D and C6 explicitly support OEM branding options, along with SE3 (screenless dual DVR) and C9 (helmet camera). Models like T7, M23 and SE7 are currently sourced as ready-stock platforms without factory OEM listed.',
+  },
+  {
+    q: 'Why do boot logo, housing silkscreen and printed boxes have different MOQs?',
+    a: 'Firmware boot screens are applied during flashing, silkscreen happens on the assembly line, and offset-printed retail boxes come from an external packaging printer. Quoting each item separately lets small B2B buyers launch with branded boxes or boot logos first without over-ordering.',
+  },
+  {
+    q: 'Should I order an unbranded sample before designing private-label artwork?',
+    a: 'Always. Test an unbranded paid sample for display brightness, CarPlay/intercom audio, camera footage, cable lengths and waterproof seals first. Lock the hardware revision before paying for die-lines, box printing or localized manuals.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const allProducts = await getProducts();
+const oemCount = allProducts.filter((p) => oemMatrix.some((m) => m.slug === p.id)).length;
 ---
-<BaseLayout title="Practical Private Label for Motorcycle Electronics" description="Understand MotoOptix logo, packaging, manual and configuration options without unnecessary custom hardware development.">
-  <section class="page-hero"><p class="kicker dark"><span></span> Build recognition without engineering debt</p><h1>Private-Label Motorcycle Dash Cams<br /><em>& Smart Displays.</em></h1><p>Most distributors need a consistent, supportable product presentation—not a new enclosure, PCB and app. We prioritize the branding work customers can actually see and use.</p></section>
-  <section class="level-grid">{levels.map(level => <article><small>{level[0]}</small><h2>{level[1]}</h2><p>{level[2]}</p></article>)}</section>
-  <section class="split-content"><div><p class="kicker dark"><span></span> Quoted separately</p><h2>One “custom MOQ” is rarely the whole truth.</h2><p>Firmware logos, printed boxes, housing marks and manuals may come from different vendors and production steps. We confirm the MOQ, setup charge and lead time for each requested item.</p></div><div class="check-table"><div><span>Boot logo</span><b>Supplier dependent</b></div><div><span>Product label</span><b>Usually lower MOQ</b></div><div><span>Printed packaging</span><b>Printing MOQ applies</b></div><div><span>Manual / insert</span><b>Language and print scope</b></div><div><span>App branding</span><b>Not assumed available</b></div><div><span>New enclosure / PCB</span><b>Separate development project</b></div></div></section>
-  <section class="detail-cta"><p class="kicker"><span></span> Prepare your brand brief</p><h2>Start with the product.<br />Add only useful identity.</h2><a class="button button-light" href="/contact/">Ask about branding MOQ ↗</a></section>
+<BaseLayout
+  title="Private Label Motorcycle Smart Displays & DVRs"
+  description="Launch private-label motorcycle CarPlay smart displays and dash cams with practical small-batch boot logos, English packaging and manuals—without custom hardware R&D."
+  breadcrumbs={crumbs}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+  <section class="page-hero">
+    <p class="kicker dark"><span></span> Low-MOQ branding without engineering debt</p>
+    <h1>Private-Label Motorcycle<br /><em>Smart Displays & Dash Cams.</em></h1>
+    <p>Most regional distributors, workshops and online moto brands do not need a new enclosure, PCB or custom app. We match your brand to {oemCount} OEM-capable platforms from our catalog and quote every branding component separately—starting from a paid unbranded sample.</p>
+  </section>
+
+  <section class="level-grid">
+    {levels.map((level) => (
+      <article>
+        <small>{level[0]}</small>
+        <h2>{level[1]}</h2>
+        <p>{level[2]}</p>
+      </article>
+    ))}
+  </section>
+
+  <section class="decision-section">
+    <div class="decision-heading">
+      <p class="kicker dark"><span></span> OEM-capable catalog shortlist</p>
+      <h2>Which platforms actually support<br />light private label?</h2>
+      <p>We separate OEM-capable supplier platforms from ready-stock-only units so you do not waste weeks designing packaging for hardware that cannot be branded. Final MOQ and setup fees are confirmed per configuration at RFQ.</p>
+    </div>
+    <div class="decision-table" role="table" aria-label="OEM-capable motorcycle display and DVR platforms">
+      <div class="decision-row decision-head" role="row"><span>Platform</span><span>Supplier OEM status</span><span>Available branding scope</span><span>Inspect</span></div>
+      {oemMatrix.map((row) => (
+        <a class="decision-row" role="row" href={`/products/${row.slug}/`}>
+          <strong><small>{row.fit.toUpperCase()}</small>{row.model}</strong>
+          <span>{row.oemStatus}</span>
+          <span>{row.options}</span>
+          <b>View platform ↗</b>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="split-content">
+    <div>
+      <p class="kicker dark"><span></span> Quoted by component</p>
+      <h2>One “custom MOQ” is rarely<br />the whole truth.</h2>
+      <p>Firmware boot screens, printed boxes, housing silkscreen and localized manuals come from different production steps. Separating each line item lets small B2B buyers keep starter capital lean while still shipping a cohesive branded product.</p>
+      <p class="muted">Want the full operational sequence before requesting quotes? Read our <a href="/resources/private-label-without-product-development/">Private Label Without Product Development Guide</a> or review <a href="/support/private-label-artwork-and-boot-logo/">Artwork &amp; Boot-Logo Planning</a>.</p>
+    </div>
+    <div class="check-table">
+      <div><span>Boot logo / splash screen</span><b>Firmware flash step — confirm persistence across updates</b></div>
+      <div><span>Product &amp; box labels</span><b>Lowest barrier — fast start for small retail batches</b></div>
+      <div><span>Printed retail box / sleeve</span><b>Packaging printer MOQ applies; approve die-line proof</b></div>
+      <div><span>Manual &amp; support insert</span><b>Localized English/EU instructions cut return rates</b></div>
+      <div><span>Mobile app branding</span><b>Not assumed available; verify before promising</b></div>
+      <div><span>New enclosure / PCB</span><b>Separate engineering project; rarely needed for v1</b></div>
+    </div>
+  </section>
+
+  <section class="faq-groups">
+    <div class="faq-group">
+      <header><span>FAQ</span><h2>Private-label smart display &amp; DVR questions</h2></header>
+      <div>
+        {faqs.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.q}<span aria-hidden="true">+</span></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="conversion-split">
+    <a href="/contact/?intent=sample"><small>STEP 01 · UNBRANDED SAMPLE</small><h2>Validate the hardware first</h2><p>Order 1–3 unbranded samples to verify brightness, mounts and footage before printing artwork.</p><span>Request sample pricing ↗</span></a>
+    <a href="/contact/?solution=distributors"><small>STEP 02 · BRANDING QUOTE</small><h2>Ask for component-level OEM MOQs</h2><p>Share your target platform, market and branding level (boot logo, box, manual or labels).</p><span>Build a private-label brief ↗</span></a>
+  </section>
 </BaseLayout>

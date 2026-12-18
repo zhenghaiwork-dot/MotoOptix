@@ -7,7 +7,7 @@ publishedDate: 2026-08-09
 featured: true
 targetBuyers: [distributors, installers, fleets]
 funnelStage: awareness
-relatedProducts: [waterproof-dual-dvr-t30a, screenless-dual-dvr, vision-pro-625]
+relatedProducts: [screenless-dual-dvr, vision-pro-625, carplay-2k-bsd-display-t7]
 relatedRequirements: [waterproof-motorcycle-camera-system]
 relatedSupport: [compliance-document-verification]
 ---

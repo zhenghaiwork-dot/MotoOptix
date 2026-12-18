@@ -8,3 +8,4 @@ dev-server-error.log
 *.local
 coverage/
 .workbuddy/
+intake/batch_new/images/

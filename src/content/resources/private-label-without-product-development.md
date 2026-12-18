@@ -7,13 +7,13 @@ publishedDate: 2026-08-09
 featured: true
 targetBuyers: [distributors, accessory-brands]
 funnelStage: consideration
-relatedProducts: [detachable-56-smart-display, vision-pro-625]
+relatedProducts: [detachable-56-smart-display, vision-pro-625, touring-display-7, bmw-cradle-carplay-c6]
 relatedSolutions: [distributors]
 relatedSupport: [private-label-artwork-and-boot-logo]
 relatedComparisons: [5-inch-vs-6-25-inch-motorcycle-display]
 ---
 
-Most new motorcycle electronics programs do not need a new enclosure, PCB or mobile application. They need a stable existing product presented consistently for a defined market.
+Most new motorcycle electronics programs do not need a new enclosure, PCB or mobile application. They need a stable existing product presented consistently for a defined market. If you are ready to inspect which current hardware models support light branding, see our [Private-Label Motorcycle Smart Displays & Dash Cams hub](/private-label/).
 
 ## Start with the customer experience
 

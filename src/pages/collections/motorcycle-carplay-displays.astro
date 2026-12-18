@@ -1,14 +1,14 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { getProducts } from '../lib/products';
-import { collectionPageSchema } from '../lib/schema';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getProducts } from '../../lib/products';
+import { collectionPageSchema } from '../../lib/schema';
 
 const base = Astro.site?.href || Astro.url.origin;
 const crumbs = [
   { name: 'Home', url: '/' },
   { name: 'Products', url: '/products/' },
-  { name: 'Motorcycle CarPlay Displays', url: '/motorcycle-carplay-display/' },
+  { name: 'Motorcycle CarPlay Displays', url: '/collections/motorcycle-carplay-displays/' },
 ];
 const allProducts = await getProducts();
 const displayProducts = allProducts.filter((p) => p.category === 'display');
@@ -108,7 +108,7 @@ const faqSchema = {
   </section>
 
   <section class="conversion-split">
-    <a href="/contact/?intent=sample"><small>TEST BEFORE STOCKING</small><h2>Order 1–3 CarPlay samples</h2><p>Compare screen brightness, mount rigidity and helmet Bluetooth routing on a real bike.</p><span>Request sample pricing ↗</span></a>
-    <a href="/contact/?intent=volume"><small>DEALER & LIGHT OEM</small><h2>Request small-batch pricing</h2><p>Share your target screen sizes, country and whether you need neutral boxes or boot-logo branding.</p><span>Get a wholesale shortlist ↗</span></a>
+    <a href="/contact/?source=collection-carplay&placement=bottom-sample&intent=sample"><small>TEST BEFORE STOCKING</small><h2>Order 1–3 CarPlay samples</h2><p>Compare screen brightness, mount rigidity and helmet Bluetooth routing on a real bike.</p><span>Request sample pricing ↗</span></a>
+    <a href="/contact/?source=collection-carplay&placement=bottom-volume&intent=volume"><small>DEALER & LIGHT OEM</small><h2>Request small-batch pricing</h2><p>Share your target screen sizes, country and whether you need neutral boxes or boot-logo branding.</p><span>Get a wholesale shortlist ↗</span></a>
   </section>
 </BaseLayout>

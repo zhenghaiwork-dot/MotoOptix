@@ -84,9 +84,41 @@ export function productSchema(
     type: string;
     idealFor: string[];
     slug: string;
+    bestFor?: string[];
+    notFor?: string[];
+    requiredCompanions?: string[];
+    oemOdm?: string;
+    moq?: string;
+    leadTime?: string;
+    certifications?: string[];
+    specifications?: { label: string; value: string; status: string }[];
   },
   base: string,
 ) {
+  const additionalProperty: { '@type': 'PropertyValue'; name: string; value: string }[] = [
+    ...(p.specifications || []).map((spec) => ({
+      '@type': 'PropertyValue' as const,
+      name: spec.label,
+      value: `${spec.value} (${spec.status})`,
+    })),
+    { '@type': 'PropertyValue', name: 'MOQ', value: p.moq || 'On request' },
+    { '@type': 'PropertyValue', name: 'Lead Time', value: p.leadTime || 'On request' },
+    { '@type': 'PropertyValue', name: 'OEM / ODM', value: p.oemOdm || 'On request' },
+    ...(p.certifications?.length
+      ? [{ '@type': 'PropertyValue' as const, name: 'Listed Compliance Documents', value: p.certifications.join(', ') }]
+      : []),
+    ...(p.bestFor?.length
+      ? [{ '@type': 'PropertyValue' as const, name: 'Best For', value: p.bestFor.join('; ') }]
+      : []),
+    ...(p.notFor?.length
+      ? [{ '@type': 'PropertyValue' as const, name: 'Not Recommended For', value: p.notFor.join('; ') }]
+      : []),
+    ...(p.requiredCompanions?.length
+      ? [{ '@type': 'PropertyValue' as const, name: 'Required Companions', value: p.requiredCompanions.join('; ') }]
+      : []),
+  ];
+
+  // Pure-inquiry B2B Product JSON-LD: intentionally omits incomplete `offers`.
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -94,8 +126,10 @@ export function productSchema(
     category: p.type,
     description: p.summary,
     sku: p.code,
+    mpn: p.code,
     brand: { '@type': 'Brand', name: 'MotoOptix' },
     audience: p.idealFor.map((a) => ({ '@type': 'BusinessAudience', name: a })),
     url: abs(`/products/${p.slug}/`, base),
+    additionalProperty,
   };
 }

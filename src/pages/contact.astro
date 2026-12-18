@@ -18,6 +18,10 @@ const base = Astro.site?.href || Astro.url.origin;
       <input type="hidden" name="subject" value="New MotoOptix buying brief" />
       <input type="hidden" name="solution_interest" value="" />
       <input type="hidden" name="inquiry_intent" value="pricing" />
+      <input type="hidden" name="inquiry_source" value="" />
+      <input type="hidden" name="cta_placement" value="" />
+      <input type="hidden" name="model_mpn" value="" />
+      <input type="hidden" name="landing_page" value="" />
       <input type="hidden" name="source_page" value="" />
       <input type="hidden" name="submitted_at" value="" />
       <input type="hidden" name="utm_source" value="" />
@@ -26,7 +30,7 @@ const base = Astro.site?.href || Astro.url.origin;
       <div class="field-row"><label>Your name<input name="name" autocomplete="name" required /></label><label>Business email<input type="email" name="email" autocomplete="email" required /></label></div>
       <label>Company / business <small>(optional)</small><input name="company" autocomplete="organization" /></label>
       <div class="field-row"><label>Buyer type <small>(optional)</small><select name="buyer_type"><option value="">Select one</option><option>Distributor / importer</option><option>Accessory brand</option><option>Installer / dealer</option><option>Delivery / local fleet</option><option>Other business buyer</option></select></label><label>Estimated quantity <small>(optional)</small><select name="quantity"><option value="">Select range</option><option>1–3 samples</option><option>10–49 units</option><option>50–199 units</option><option>200+ units</option></select></label></div>
-      <label>Product interest<select name="product"><option value="">Not sure — recommend a product</option>{products.map(item => <option value={item.id}>{item.name} · {item.code}</option>)}</select></label>
+      <label>Product interest<select name="product"><option value="">Not sure — recommend a product</option>{products.map(item => <option value={item.id} data-mpn={item.code}>{item.name} · {item.code}</option>)}</select></label>
       <label>Market and must-have requirements<textarea name="requirements" rows="6" required placeholder="Target country, required features, price position, logo or packaging needs..."></textarea></label>
       <label class="consent-field"><input type="checkbox" name="privacy_consent" value="yes" required /><span>I agree that MotoOptix may use these details to respond to this request, as described in the <a href="/privacy/">Privacy Policy</a>.</span></label>
       <button class="button" type="submit">Send buying brief ↗</button><small>{usesMailClient ? 'Preview mode: submission opens your email application. Set PUBLIC_FORM_ENDPOINT before launch to enable direct delivery.' : 'Your information is used only to assess and respond to this business request.'} We normally reply within 1–2 business days with a focused shortlist, open specification questions and sample next steps. Review the <a href="/faq/">Buyer FAQ</a>.</small>
@@ -36,17 +40,38 @@ const base = Astro.site?.href || Astro.url.origin;
     const rfqForm = document.querySelector('[data-rfq-form]');
     if (rfqForm instanceof HTMLFormElement) {
       const params = new URLSearchParams(window.location.search);
+      let attr = {};
+      try { attr = JSON.parse(sessionStorage.getItem('mo_attr_v1') || '{}'); } catch { attr = {}; }
       const setField = (name, value) => {
         const field = rfqForm.elements.namedItem(name);
         if (field instanceof HTMLInputElement) field.value = value;
       };
-      setField('source_page', window.location.href);
+      setField('source_page', attr.last_page || document.referrer || window.location.pathname);
+      setField('landing_page', attr.landing_page || window.location.pathname);
+      setField('inquiry_source', params.get('source') || attr.source || 'direct');
+      setField('cta_placement', params.get('placement') || attr.placement || 'contact-page');
       setField('submitted_at', new Date().toISOString());
-      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(name => setField(name, params.get(name) || ''));
+      ['utm_source', 'utm_medium', 'utm_campaign'].forEach(name => setField(name, params.get(name) || attr[name] || ''));
       setField('solution_interest', params.get('solution') || '');
-      const requestedProduct = params.get('product') || '';
+      const requestedProduct = params.get('product') || attr.product || '';
+      const requestedModel = (params.get('model') || attr.model || '').toUpperCase();
       const productField = rfqForm.elements.namedItem('product');
-      if (productField instanceof HTMLSelectElement && [...productField.options].some(option => option.value === requestedProduct)) productField.value = requestedProduct;
+      if (productField instanceof HTMLSelectElement) {
+        const opts = [...productField.options];
+        const bySlug = opts.find(option => option.value === requestedProduct);
+        const byMpn = requestedModel ? opts.find(option => (option.dataset.mpn || '').toUpperCase() === requestedModel) : null;
+        const matched = bySlug || byMpn;
+        if (matched) {
+          productField.value = matched.value;
+          setField('model_mpn', matched.dataset.mpn || requestedModel);
+        } else if (requestedModel) {
+          setField('model_mpn', requestedModel);
+        }
+        productField.addEventListener('change', () => {
+          const sel = productField.selectedOptions[0];
+          setField('model_mpn', sel?.dataset.mpn || '');
+        });
+      }
       const intent = params.get('intent') === 'sample' ? 'sample' : 'pricing';
       setField('inquiry_intent', intent);
       if (intent === 'sample') {

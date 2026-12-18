@@ -1,14 +1,14 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { getProducts } from '../lib/products';
-import { collectionPageSchema } from '../lib/schema';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getProducts } from '../../lib/products';
+import { collectionPageSchema } from '../../lib/schema';
 
 const base = Astro.site?.href || Astro.url.origin;
 const crumbs = [
   { name: 'Home', url: '/' },
   { name: 'Products', url: '/products/' },
-  { name: 'Dual-Channel Motorcycle DVR', url: '/dual-channel-motorcycle-dvr/' },
+  { name: 'Dual-Channel Motorcycle DVR', url: '/collections/dual-channel-motorcycle-dvrs/' },
 ];
 const allProducts = await getProducts();
 const dualDvrProducts = allProducts.filter((p) => p.channels === 'dual' && p.powerFormat === 'hardwired');
@@ -100,7 +100,7 @@ const faqSchema = {
   </section>
 
   <section class="conversion-split">
-    <a href="/contact/?product=screenless-dual-dvr&intent=sample"><small>INSTALLER & FLEET TRIAL</small><h2>Order a dual-DVR sample kit</h2><p>Test ACC startup, cable lengths, waterproof connectors and night plate readability on one bike first.</p><span>Request sample kit ↗</span></a>
-    <a href="/contact/?intent=volume"><small>SMALL-BATCH WHOLESALE</small><h2>Request fleet or shop pricing</h2><p>Tell us your fleet size or monthly workshop installs for tiered pricing and spare-part planning.</p><span>Start an RFQ ↗</span></a>
+    <a href="/contact/?source=collection-dvr&placement=bottom-sample&model=MO-DVR-SE3&product=screenless-dual-dvr&intent=sample"><small>INSTALLER & FLEET TRIAL</small><h2>Order a dual-DVR sample kit</h2><p>Test ACC startup, cable lengths, waterproof connectors and night plate readability on one bike first.</p><span>Request sample kit ↗</span></a>
+    <a href="/contact/?source=collection-dvr&placement=bottom-volume&intent=volume"><small>SMALL-BATCH WHOLESALE</small><h2>Request fleet or shop pricing</h2><p>Tell us your fleet size or monthly workshop installs for tiered pricing and spare-part planning.</p><span>Start an RFQ ↗</span></a>
   </section>
 </BaseLayout>

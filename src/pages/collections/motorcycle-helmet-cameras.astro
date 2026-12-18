@@ -1,14 +1,14 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { getProducts } from '../lib/products';
-import { collectionPageSchema } from '../lib/schema';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getProducts } from '../../lib/products';
+import { collectionPageSchema } from '../../lib/schema';
 
 const base = Astro.site?.href || Astro.url.origin;
 const crumbs = [
   { name: 'Home', url: '/' },
   { name: 'Products', url: '/products/' },
-  { name: 'Motorcycle Helmet & Commuter Cameras', url: '/motorcycle-helmet-camera/' },
+  { name: 'Motorcycle Helmet & Commuter Cameras', url: '/collections/motorcycle-helmet-cameras/' },
 ];
 const allProducts = await getProducts();
 const wearableProducts = allProducts.filter((p) => p.category === 'helmet' || p.category === 'camera');
@@ -100,7 +100,7 @@ const faqSchema = {
   </section>
 
   <section class="conversion-split">
-    <a href="/contact/?product=helmet-wifi-camera-c9&intent=sample"><small>COUNTER RETAIL TEST</small><h2>Order helmet camera samples</h2><p>Test battery life, mounting feel and Wi-Fi download speed across 1–3 units.</p><span>Request sample pricing ↗</span></a>
-    <a href="/contact/?intent=volume"><small>SMALL-BATCH STOCKING</small><h2>Plan a commuter SKU mix</h2><p>Combine helmet and compact USB cameras with neutral or stickered retail packaging.</p><span>Request wholesale quote ↗</span></a>
+    <a href="/contact/?source=collection-helmet&placement=bottom-sample&model=MO-HELMET-C9&product=helmet-wifi-camera-c9&intent=sample"><small>COUNTER RETAIL TEST</small><h2>Order helmet camera samples</h2><p>Test battery life, mounting feel and Wi-Fi download speed across 1–3 units.</p><span>Request sample pricing ↗</span></a>
+    <a href="/contact/?source=collection-helmet&placement=bottom-volume&intent=volume"><small>SMALL-BATCH STOCKING</small><h2>Plan a commuter SKU mix</h2><p>Combine helmet and compact USB cameras with neutral or stickered retail packaging.</p><span>Request wholesale quote ↗</span></a>
   </section>
 </BaseLayout>

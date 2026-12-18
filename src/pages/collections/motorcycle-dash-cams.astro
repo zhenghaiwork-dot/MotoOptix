@@ -1,14 +1,14 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { getProducts } from '../lib/products';
-import { collectionPageSchema } from '../lib/schema';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { getProducts } from '../../lib/products';
+import { collectionPageSchema } from '../../lib/schema';
 
 const base = Astro.site?.href || Astro.url.origin;
 const crumbs = [
   { name: 'Home', url: '/' },
   { name: 'Products', url: '/products/' },
-  { name: 'Motorcycle Dash Cams', url: '/motorcycle-dash-cam/' },
+  { name: 'Motorcycle Dash Cams', url: '/collections/motorcycle-dash-cams/' },
 ];
 const allProducts = await getProducts();
 const dashCamProducts = allProducts.filter((p) => p.channels !== 'display-only');
@@ -64,9 +64,9 @@ const faqSchema = {
     </div>
     <div class="decision-table" role="table" aria-label="Motorcycle dash cam format comparison">
       <div class="decision-row decision-head" role="row"><span>Format</span><span>Best fit</span><span>Operational advantage</span><span>Explore</span></div>
-      <a class="decision-row" role="row" href="/dual-channel-motorcycle-dvr/"><strong><small>01 / HIDDEN ACC</small>Dual-Channel Screenless DVR</strong><span>Workshops · delivery fleets</span><span>Hidden under-seat host, supercapacitor or 4G remote alerts, zero theft target.</span><b>View dual DVRs ↗</b></a>
-      <a class="decision-row" role="row" href="/motorcycle-carplay-display/"><strong><small>02 / COCKPIT ALL-IN-ONE</small>CarPlay + Dual Dash Cam</strong><span>Touring dealers · retail shops</span><span>Combines navigation projection, front/rear 1080P–2K DVR, BSD and TPMS.</span><b>View CarPlay kits ↗</b></a>
-      <a class="decision-row" role="row" href="/motorcycle-helmet-camera/"><strong><small>03 / ZERO WIRING</small>Helmet & Portable Camera</strong><span>Gear shops · urban scooters</span><span>60-second mount, battery or USB power, zero workshop installation labor.</span><b>View helmet cams ↗</b></a>
+      <a class="decision-row" role="row" href="/collections/dual-channel-motorcycle-dvrs/"><strong><small>01 / HIDDEN ACC</small>Dual-Channel Screenless DVR</strong><span>Workshops · delivery fleets</span><span>Hidden under-seat host, supercapacitor or 4G remote alerts, zero theft target.</span><b>View dual DVRs ↗</b></a>
+      <a class="decision-row" role="row" href="/collections/motorcycle-carplay-displays/"><strong><small>02 / COCKPIT ALL-IN-ONE</small>CarPlay + Dual Dash Cam</strong><span>Touring dealers · retail shops</span><span>Combines navigation projection, front/rear 1080P–2K DVR, BSD and TPMS.</span><b>View CarPlay kits ↗</b></a>
+      <a class="decision-row" role="row" href="/collections/motorcycle-helmet-cameras/"><strong><small>03 / ZERO WIRING</small>Helmet & Portable Camera</strong><span>Gear shops · urban scooters</span><span>60-second mount, battery or USB power, zero workshop installation labor.</span><b>View helmet cams ↗</b></a>
     </div>
   </section>
 
@@ -99,7 +99,7 @@ const faqSchema = {
   </section>
 
   <section class="conversion-split">
-    <a href="/contact/?intent=sample"><small>PAID SAMPLE KIT</small><h2>Test raw footage first</h2><p>Evaluate real night video, mounting hardware and app download speed on 1–3 samples.</p><span>Order evaluation samples ↗</span></a>
-    <a href="/contact/?intent=volume"><small>DEALER & FLEET RFQ</small><h2>Build a stocking shortlist</h2><p>Tell us your market, target retail price and whether you need neutral or branded packaging.</p><span>Request dealer pricing ↗</span></a>
+    <a href="/contact/?source=collection-dashcam&placement=bottom-sample&intent=sample"><small>PAID SAMPLE KIT</small><h2>Test raw footage first</h2><p>Evaluate real night video, mounting hardware and app download speed on 1–3 samples.</p><span>Order evaluation samples ↗</span></a>
+    <a href="/contact/?source=collection-dashcam&placement=bottom-volume&intent=volume"><small>DEALER & FLEET RFQ</small><h2>Build a stocking shortlist</h2><p>Tell us your market, target retail price and whether you need neutral or branded packaging.</p><span>Request dealer pricing ↗</span></a>
   </section>
 </BaseLayout>

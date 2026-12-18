@@ -14,6 +14,9 @@ interface Props {
 const { title, description, ogType, breadcrumbs, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
 const socialImage = new URL('/og.png', Astro.site || Astro.url.origin);
+const whatsappUrl = import.meta.env.PUBLIC_WHATSAPP_URL || '';
+const mobileChatHref = whatsappUrl || '/contact/?source=mobile-bar&placement=direct-chat';
+const currentPath = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="en">
@@ -31,6 +34,7 @@ const socialImage = new URL('/og.png', Astro.site || Astro.url.origin);
     <link rel="alternate" hreflang="en" href={canonical} />
     <meta name="theme-color" content="#0b1412" />
     <meta property="og:type" content={ogType ?? 'website'} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={`${title} | ${site.brand}`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -58,9 +62,9 @@ const socialImage = new URL('/og.png', Astro.site || Astro.url.origin);
           <summary>Products <span>⌄</span></summary>
           <div class="mega-panel mega-panel-wide mega-products">
             <div class="mega-intro"><small>PRODUCT PLATFORMS</small><p class="mega-title">Hardware selected around a real buying job.</p><p>Reference categories today. Verified models and fixed specifications after sample approval.</p><a href="/products/">View all products →</a></div>
-            <div class="mega-list"><a href="/motorcycle-carplay-display/"><b>Motorcycle CarPlay displays</b><span>5", 6" BMW cradle, 6.25" & 7" screens</span></a><a href="/dual-channel-motorcycle-dvr/"><b>Dual-channel motorcycle DVRs</b><span>Hidden ACC & 4G fleet systems</span></a><a href="/motorcycle-helmet-camera/"><b>Helmet & commuter cameras</b><span>Zero-wiring battery & USB options</span></a></div>
-            <div class="mega-links"><small>BROWSE & VERIFY</small><a href="/motorcycle-dash-cam/">All motorcycle dash cams</a><a href="/compare/">Compare platforms</a><a href="/private-label/">Private label options</a><a href="/quality/">Quality & evidence</a></div>
-            <a class="mega-feature" href="/contact/"><small>NEED A SHORTLIST?</small><strong>Tell us the market, buyer and target quantity.</strong><span>Request product guidance ↗</span></a>
+            <div class="mega-list"><a href="/collections/motorcycle-carplay-displays/"><b>Motorcycle CarPlay displays</b><span>5", 6" BMW cradle, 6.25" &amp; 7" screens</span></a><a href="/collections/dual-channel-motorcycle-dvrs/"><b>Dual-channel motorcycle DVRs</b><span>Hidden ACC &amp; 4G fleet systems</span></a><a href="/collections/motorcycle-helmet-cameras/"><b>Helmet &amp; commuter cameras</b><span>Zero-wiring battery &amp; USB options</span></a></div>
+            <div class="mega-links"><small>BROWSE &amp; VERIFY</small><a href="/collections/motorcycle-dash-cams/">All motorcycle dash cams</a><a href="/compare/">Compare platforms</a><a href="/private-label/">Private label options</a><a href="/quality/">Quality &amp; evidence</a></div>
+            <a class="mega-feature" href="/contact/?source=mega-menu&placement=products-feature"><small>NEED A SHORTLIST?</small><strong>Tell us the market, buyer and target quantity.</strong><span>Request product guidance ↗</span></a>
           </div>
         </details>
         <details class="nav-group">
@@ -102,7 +106,7 @@ const socialImage = new URL('/og.png', Astro.site || Astro.url.origin);
         <a href="/about/">About</a>
       </nav>
       <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
-      <a class="button button-small header-cta" href="/contact/"><span class="header-cta-desktop">Request pricing</span><span class="header-cta-mobile">Get quote</span><span class="header-cta-arrow" aria-hidden="true">↗</span></a>
+      <a class="button button-small header-cta" href="/contact/?source=header&placement=nav-cta"><span class="header-cta-desktop">Request pricing</span><span class="header-cta-mobile">Get quote</span><span class="header-cta-arrow" aria-hidden="true">↗</span></a>
     </header>
     <main id="main"><slot /></main>
     <footer>
@@ -111,13 +115,35 @@ const socialImage = new URL('/og.png', Astro.site || Astro.url.origin);
           <a class="brand brand-light" href="/"><span class="brand-mark"><i></i><i></i></span><span><strong>MotoOptix</strong><small>Motorcycle Vision Supply</small></span></a>
           <p>Market-ready motorcycle camera and smart display systems for distributors, installers and accessory brands.</p>
         </div>
-        <div><b>Products</b><a href="/motorcycle-carplay-display/">CarPlay displays</a><a href="/motorcycle-dash-cam/">Motorcycle dash cams</a><a href="/dual-channel-motorcycle-dvr/">Dual-channel DVRs</a><a href="/motorcycle-helmet-camera/">Helmet cameras</a><a href="/products/">All platforms</a></div>
+        <div><b>Products</b><a href="/collections/motorcycle-carplay-displays/">CarPlay displays</a><a href="/collections/motorcycle-dash-cams/">Motorcycle dash cams</a><a href="/collections/dual-channel-motorcycle-dvrs/">Dual-channel DVRs</a><a href="/collections/motorcycle-helmet-cameras/">Helmet cameras</a><a href="/products/">All platforms</a></div>
         <div><b>Solutions</b><a href="/solutions/distributors/">Distributors & brands</a><a href="/solutions/installers/">Installers & dealers</a><a href="/solutions/fleets/">Delivery & local fleets</a><a href="/solutions/">All solutions</a></div>
         <div><b>Compare & research</b><a href="/compare/">Compare product platforms</a><a href="/compare/motorcycle-dvr-vs-smart-display/">DVR vs smart display</a><a href="/compare/5-inch-vs-6-25-inch-motorcycle-display/">5-inch vs 6.25-inch display</a><a href="/resources/">Buyer resources</a></div>
         <div><b>Company & help</b><a href="/how-we-work/">Sample to volume</a><a href="/quality/">Verification process</a><a href="/faq/">Buyer FAQ</a><a href="/contact/">Contact</a></div>
       </div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} MotoOptix</span><span class="legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></span><span>Specifications are confirmed against the selected configuration before order.</span></div>
     </footer>
+    <nav class="mobile-bottom-bar" aria-label="Mobile quick navigation">
+      <a href="/" class:list={{ 'is-active': currentPath === '/' }}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="/products/" class:list={{ 'is-active': currentPath.startsWith('/products') || currentPath.startsWith('/collections') }}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>
+        <span>Products</span>
+      </a>
+      <a href={mobileChatHref} rel={whatsappUrl ? 'noopener noreferrer' : undefined}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a href="/about/" class:list={{ 'is-active': currentPath.startsWith('/about') }}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></svg>
+        <span>About Us</span>
+      </a>
+      <a href="/contact/?source=mobile-bar&placement=bottom-inquiry" class:list={{ 'is-active': currentPath.startsWith('/contact'), 'is-cta': true }}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+        <span>Inquiry</span>
+      </a>
+    </nav>
     <script is:inline>
       const toggle = document.querySelector('.menu-toggle');
       const nav = document.querySelector('#main-nav');
@@ -169,6 +195,33 @@ const socialImage = new URL('/og.png', Astro.site || Astro.url.origin);
           toggle?.focus();
         }
       });
+      try {
+        const key = 'mo_attr_v1';
+        const saved = JSON.parse(sessionStorage.getItem(key) || '{}');
+        const urlParams = new URLSearchParams(window.location.search);
+        if (!saved.landing_page) saved.landing_page = window.location.pathname;
+        for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'source', 'placement', 'model', 'product']) {
+          const val = urlParams.get(k);
+          if (val && val.length <= 80) saved[k] = val;
+        }
+        if (!window.location.pathname.startsWith('/contact')) {
+          saved.last_page = window.location.pathname;
+        }
+        sessionStorage.setItem(key, JSON.stringify(saved));
+        document.addEventListener('click', (event) => {
+          const link = event.target instanceof Element ? event.target.closest('a[href*="/contact"]') : null;
+          if (!link) return;
+          const href = link.getAttribute('href') || '';
+          const linkUrl = new URL(href, window.location.origin);
+          const next = JSON.parse(sessionStorage.getItem(key) || '{}');
+          next.last_page = window.location.pathname;
+          next.source = linkUrl.searchParams.get('source') || next.source || window.location.pathname;
+          next.placement = linkUrl.searchParams.get('placement') || (link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'body-cta');
+          if (linkUrl.searchParams.get('model')) next.model = linkUrl.searchParams.get('model');
+          if (linkUrl.searchParams.get('product')) next.product = linkUrl.searchParams.get('product');
+          sessionStorage.setItem(key, JSON.stringify(next));
+        });
+      } catch { /* ignore private-mode storage errors */ }
     </script>
   </body>
 </html>

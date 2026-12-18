@@ -13,6 +13,10 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: (page) => !page.includes('/inquiry-success/') && !page.includes('/form-error/'),
+      serialize: (item) => ({
+        ...item,
+        lastmod: new Date().toISOString(),
+      }),
     }),
   ],
   output: 'static',

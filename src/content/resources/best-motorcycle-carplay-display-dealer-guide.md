@@ -21,7 +21,7 @@ seo:
 
 Choosing the best motorcycle CarPlay display in 2026 is no longer about finding "a waterproof screen that runs Apple CarPlay." Almost every factory now offers wireless CarPlay and Android Auto. What separates a reliable, low-return seller from a warranty headache is **screen form factor, real outdoor legibility, mounting security, dual-Bluetooth helmet routing, camera architecture and compliance documentation**.
 
-This guide breaks down the **six main motorcycle CarPlay display formats** on the market today—built for both technical buyers comparing hardware and small motorcycle dealers, installers and accessory brands planning a profitable stocking ladder. You can also browse every platform side by side on our [Motorcycle CarPlay Displays hub](/motorcycle-carplay-display/).
+This guide breaks down the **six main motorcycle CarPlay display formats** on the market today—built for both technical buyers comparing hardware and small motorcycle dealers, installers and accessory brands planning a profitable stocking ladder. You can also browse every platform side by side on our [Motorcycle CarPlay Displays hub](/collections/motorcycle-carplay-displays/).
 
 ## Quick comparison: 6 motorcycle CarPlay display tiers
 

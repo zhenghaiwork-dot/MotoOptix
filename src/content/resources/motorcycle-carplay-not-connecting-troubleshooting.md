@@ -72,4 +72,4 @@ If you sell or install motorcycle smart displays, include a **one-page laminated
 2. Reminder that **Dash Cam Wi-Fi App** pauses CarPlay while downloading clips.
 3. Minimum power spec (dedicated ACC step-down lead, not a 1A phone USB port).
 
-Evaluating reliable motorcycle CarPlay screens for your shop or brand? Compare all six curated formats on our [Motorcycle CarPlay Displays hub](/motorcycle-carplay-display/) or review our [Installation & After-Sales Planning checklist](/support/installation-and-after-sales-planning/).
+Evaluating reliable motorcycle CarPlay screens for your shop or brand? Compare all six curated formats on our [Motorcycle CarPlay Displays hub](/collections/motorcycle-carplay-displays/) or review our [Installation & After-Sales Planning checklist](/support/installation-and-after-sales-planning/).

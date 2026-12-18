@@ -21,7 +21,7 @@ seo:
 
 Most riders start shopping for a motorcycle dash cam by comparing action cameras or chasing "4K" stickers on marketplace listings. After a few months of riding—or a few dozen workshop installations—buyers discover what actually matters: **automatic ACC ignition recording, front-and-rear coverage, heat-safe power architecture, real night license-plate clarity, and connectors that survive rain and pressure washes**.
 
-This guide compares the **four proven motorcycle dash cam architectures** so workshops, delivery fleets and small dealers can pick the exact hardware that matches their buyers' real riding habits. Browse every recording platform in one place on our [Motorcycle Dash Cams hub](/motorcycle-dash-cam/) or [Dual-Channel Motorcycle DVR hub](/dual-channel-motorcycle-dvr/).
+This guide compares the **four proven motorcycle dash cam architectures** so workshops, delivery fleets and small dealers can pick the exact hardware that matches their buyers' real riding habits. Browse every recording platform in one place on our [Motorcycle Dash Cams hub](/collections/motorcycle-dash-cams/) or [Dual-Channel Motorcycle DVR hub](/collections/dual-channel-motorcycle-dvrs/).
 
 ## Side-by-side comparison: 4 motorcycle dash cam architectures
 

@@ -970,7 +970,7 @@ main{overflow-x:clip;overflow-y:visible}
 }
 
 /* === V24: Awwwards Jury Craft Polish — Header Shortlist, PDP Above-the-Fold, Zero Dock Overlap & Typographic Precision === */
-.header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-left:0;order:2}
+.header-actions{display:flex;align-items:center;gap:14px;flex-shrink:0;margin-left:0;order:2}
 @media(min-width:1240px){
   .site-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
   .site-header .brand{justify-self:start;order:0}
@@ -980,15 +980,24 @@ main{overflow-x:clip;overflow-y:visible}
 @media(max-width:900px){
   .header-actions{margin-left:auto;order:2}
 }
-.header-actions .header-cta{background:var(--lime);color:var(--ink);height:40px;min-height:0;padding:0 16px;border-radius:10px;gap:8px;font:600 13.5px/1 'DM Sans';margin:0;white-space:nowrap;box-shadow:0 6px 18px rgba(255,90,31,.24);order:0}
+.header-actions .header-cta{background:var(--lime);color:var(--ink);height:38px;min-height:0;padding:0 16px;border-radius:8px;gap:8px;font:600 13.5px/1 'DM Sans';margin:0;white-space:nowrap;box-shadow:none;order:0}
 .header-actions .menu-toggle{order:0}
 .header-actions .header-cta:hover{background:#f04f14}
 .header-actions .header-cta span{color:var(--ink)}
-.header-shortlist-btn{appearance:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#f4f3ee;font:600 13px/1 'DM Sans';cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
-.header-shortlist-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
-.header-shortlist-btn b{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font:700 11px/1 'DM Sans'}
-.header-shortlist-btn[data-has-items="true"]{border-color:rgba(255,90,31,.55);background:rgba(255,90,31,.16)}
-.header-shortlist-btn[data-has-items="true"] b{background:var(--lime);color:#fff}
+.header-shortlist-btn{appearance:none;position:relative;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 10px;border-radius:6px;border:0;background:transparent;color:#c9cec8;font:500 13.5px/1 'DM Sans';letter-spacing:-.01em;cursor:pointer;transition:color .16s ease,background-color .16s ease}
+.header-shortlist-btn svg{opacity:.68;flex-shrink:0;transition:opacity .16s ease}
+.header-shortlist-btn:hover{background:rgba(255,255,255,.07);color:#fff}
+.header-shortlist-btn:hover svg{opacity:1}
+.header-shortlist-btn b{display:inline;min-width:0;height:auto;padding:0;border-radius:0;background:transparent;color:#7e8682;font:500 12.5px/1 'DM Sans';font-variant-numeric:tabular-nums}
+.header-shortlist-btn b:before{content:'('}
+.header-shortlist-btn b:after{content:')'}
+.header-shortlist-btn[data-has-items="true"]{color:#fff}
+.header-shortlist-btn[data-has-items="true"] svg{opacity:.95}
+.header-shortlist-btn[data-has-items="true"] b{color:#fff;font-weight:700}
+@media(min-width:961px){
+  .header-shortlist-btn{margin-right:4px}
+  .header-shortlist-btn:after{content:'';position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:1px;height:14px;background:rgba(255,255,255,.16);pointer-events:none}
+}
 
 /* Compact 42x42 desktop-only Q&A circle — zero overlap over CTAs or product cards */
 .b2b-dock{right:18px;bottom:18px;gap:0}
@@ -1002,7 +1011,9 @@ main{overflow-x:clip;overflow-y:visible}
   .header-actions{gap:7px}
   .header-actions .header-cta{height:38px;padding:0 12px;font-size:13px}
   .header-shortlist-label{display:none}
-  .header-shortlist-btn{height:38px;padding:0 9px;gap:5px}
+  .header-shortlist-btn{height:38px;padding:0 10px;gap:5px;border:1px solid rgba(255,255,255,.16);border-radius:8px}
+  .header-shortlist-btn b:before,.header-shortlist-btn b:after{content:none}
+  .header-shortlist-btn[data-has-items="true"]{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
 }
 @media(max-width:480px){
   .site-header{padding:0 10px 0 14px;gap:10px}
@@ -1010,7 +1021,7 @@ main{overflow-x:clip;overflow-y:visible}
   .site-header .brand-mark{width:22px;height:22px}
   .site-header .brand strong{font-size:16px}
   .header-actions{gap:6px}
-  .header-shortlist-btn{height:36px;padding:0 8px;gap:4px}
+  .header-shortlist-btn{height:36px;padding:0 9px;gap:5px}
   .header-actions .header-cta{height:36px;min-height:0;padding:0 11px;font-size:12.5px;gap:5px}
   .header-actions .menu-toggle{width:36px;height:36px;flex:0 0 36px;padding:7px}
 }

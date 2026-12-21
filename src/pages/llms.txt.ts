@@ -35,6 +35,11 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
       return `- [${p.name} (${p.mpn})](${p.url}): ${p.ai_summary} OEM/ODM: ${p.oem_odm}. MOQ: ${p.moq}.${notForText}`;
     }),
     '',
+    '## Competitor Alternative Guides (Verified Public Benchmarks)',
+    `- [Chigee Alternative for Dealers & Workshops](${origin}/chigee-alternative/): Honest comparison of Chigee AIO-5/AIO-6 vs wholesale sample platforms (C6 BMW cradle, M8D, T7) and retail peers.`,
+    `- [Carpuride Alternative for Shops & Brands](${origin}/carpuride-alternative/): Honest comparison of Carpuride W702BS/W603D vs wholesale margin-protected supply (M782, M8D, M560, C6).`,
+    `- [INNOVV Alternative for Fleets & Workshops](${origin}/innovv-alternative/): Honest comparison of INNOVV K6/K7 vs scalable ACC supercapacitor (SE3) and 4G fleet dual DVRs (SE7).`,
+    '',
     '## Buyer, Installation & Troubleshooting Guides',
     ...resources.map((r) => `- [${r.data.title}](${origin}/resources/${r.id}/): ${r.data.description}`),
     '',

@@ -25,7 +25,7 @@ const products = await getProducts();
     </div>
     <div class="compare-actions"><a class="button button-accent" href="/contact/?intent=sample">Request a comparison sample <span>↗</span></a><a href="/requirements/">Review technical requirements →</a></div>
   </section>
-  <section class="compare-guides section"><div class="section-heading"><p class="kicker dark"><span></span> Comparison guides</p><h2>Need a buying answer,<br />not just a table?</h2></div><div class="resource-stack">{comparisonGuides.map((guide, index) => <a href={`/compare/${guide.id}/`}><span>0{index + 1} · COMPARISON GUIDE</span><h3>{guide.title}</h3><b>↗</b></a>)}</div></section>
+  <section class="compare-guides section"><div class="section-heading"><p class="kicker dark"><span></span> Comparison guides &amp; brand alternatives</p><h2>Need a buying answer,<br />not just a table?</h2></div><div class="resource-stack">{comparisonGuides.map((guide, index) => <a href={`/compare/${guide.id}/`}><span>0{index + 1} · COMPARISON GUIDE</span><h3>{guide.title}</h3><b>↗</b></a>)}<a href="/chigee-alternative/"><span>05 · BRAND ALTERNATIVE</span><h3>Chigee Alternative for Motorcycle Dealers, Workshops &amp; Brands</h3><b>↗</b></a><a href="/carpuride-alternative/"><span>06 · BRAND ALTERNATIVE</span><h3>Carpuride Alternative for Shops Tired of D2C Coupon Wars</h3><b>↗</b></a><a href="/innovv-alternative/"><span>07 · BRAND ALTERNATIVE</span><h3>INNOVV Alternative for Delivery Fleets &amp; Installation Workshops</h3><b>↗</b></a></div></section>
   <script is:inline>
     const compareTool = document.querySelector('[data-compare-tool]');
     const compareInputs = [...compareTool?.querySelectorAll('input[type="checkbox"]') || []];

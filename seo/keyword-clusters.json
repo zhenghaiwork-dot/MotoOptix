@@ -1,0 +1,123 @@
+[
+  {
+    "head": "motorcycle dash cam",
+    "keywords": ["motorcycle dash cam", "dash cam for motorcycle", "best motorcycle dash cam", "motorcycle dash cam system"],
+    "total_volume": 2830,
+    "cpc_avg": 1.48,
+    "kd": 12,
+    "dominant_type": "collection",
+    "target_url": "/collections/motorcycle-dash-cams/",
+    "existing_page": "/collections/motorcycle-dash-cams/",
+    "action": "keep_and_strengthen"
+  },
+  {
+    "head": "motorcycle carplay",
+    "keywords": ["motorcycle carplay", "motorcycle carplay screen", "carplay for motorcycle", "best motorcycle carplay screen", "best motorcycle carplay display", "motorcycle apple carplay"],
+    "total_volume": 2250,
+    "cpc_avg": 2.02,
+    "kd": 16,
+    "dominant_type": "collection",
+    "target_url": "/collections/motorcycle-carplay-displays/",
+    "existing_page": "/collections/motorcycle-carplay-displays/",
+    "action": "keep_and_strengthen"
+  },
+  {
+    "head": "motorcycle dash cam front and rear",
+    "keywords": ["motorcycle dash cam front and rear", "best motorcycle dash cam front and rear", "dual channel motorcycle dvr"],
+    "total_volume": 310,
+    "cpc_avg": 1.34,
+    "kd": 1,
+    "dominant_type": "collection",
+    "target_url": "/collections/dual-channel-motorcycle-dvrs/",
+    "existing_page": "/collections/dual-channel-motorcycle-dvrs/",
+    "action": "keep_and_strengthen"
+  },
+  {
+    "head": "motorcycle helmet dash cam",
+    "keywords": ["motorcycle helmet dash cam", "dash cam for motorcycle helmet", "helmet camera for motorcycle"],
+    "total_volume": 210,
+    "cpc_avg": 0.48,
+    "kd": 8,
+    "dominant_type": "collection",
+    "target_url": "/collections/motorcycle-helmet-cameras/",
+    "existing_page": "/collections/motorcycle-helmet-cameras/",
+    "action": "keep_and_strengthen"
+  },
+  {
+    "head": "chigee alternative",
+    "keywords": ["chigee alternative", "chigee aio 5 alternative", "chigee aio 6 alternative", "carpuride vs chigee"],
+    "total_volume": 90,
+    "cpc_avg": 3.85,
+    "kd": 6,
+    "dominant_type": "alternative_page",
+    "target_url": "/chigee-alternative/",
+    "existing_page": null,
+    "action": "create"
+  },
+  {
+    "head": "carpuride alternative",
+    "keywords": ["carpuride alternative", "carpuride w702bs alternative", "carpuride w603d alternative"],
+    "total_volume": 30,
+    "cpc_avg": 1.32,
+    "kd": 4,
+    "dominant_type": "alternative_page",
+    "target_url": "/carpuride-alternative/",
+    "existing_page": null,
+    "action": "create"
+  },
+  {
+    "head": "innovv alternative",
+    "keywords": ["innovv alternative", "innovv k7 alternative", "innovv k6 alternative"],
+    "total_volume": 20,
+    "cpc_avg": 1.65,
+    "kd": 4,
+    "dominant_type": "alternative_page",
+    "target_url": "/innovv-alternative/",
+    "existing_page": null,
+    "action": "create"
+  },
+  {
+    "head": "bmw motorcycle carplay",
+    "keywords": ["bmw motorcycle carplay", "bmw gs carplay", "chigee aio 5 play for bmw", "carpuride w702bs"],
+    "total_volume": 220,
+    "cpc_avg": 3.55,
+    "kd": 10,
+    "dominant_type": "guide",
+    "target_url": "/resources/bmw-gs-rt-xr-carplay-and-dash-cam-fitment-guide/",
+    "existing_page": "/resources/bmw-gs-rt-xr-carplay-and-dash-cam-fitment-guide/",
+    "action": "keep_and_link_from_alternatives"
+  },
+  {
+    "head": "motorcycle carplay bluetooth headset audio",
+    "keywords": ["motorcycle carplay bluetooth headset", "motorcycle carplay helmet intercom audio", "carplay cardo sena volume bug"],
+    "total_volume": 80,
+    "cpc_avg": 2.39,
+    "kd": 5,
+    "dominant_type": "troubleshooting_guide",
+    "target_url": "/resources/motorcycle-carplay-helmet-intercom-bluetooth-audio-guide/",
+    "existing_page": null,
+    "action": "create"
+  },
+  {
+    "head": "motorcycle dash cam battery drain acc wiring",
+    "keywords": ["motorcycle dash cam battery drain", "motorcycle dash cam acc wiring fix", "motorcycle parking mode low voltage cutoff"],
+    "total_volume": 60,
+    "cpc_avg": 1.25,
+    "kd": 4,
+    "dominant_type": "troubleshooting_guide",
+    "target_url": "/resources/motorcycle-dash-cam-battery-drain-acc-wiring-fix/",
+    "existing_page": null,
+    "action": "create"
+  },
+  {
+    "head": "motorcycle dash cam vs insta360 gopro",
+    "keywords": ["motorcycle dash cam vs action camera", "motorcycle dash cam vs insta360", "dedicated motorcycle dash cam vs gopro"],
+    "total_volume": 70,
+    "cpc_avg": 1.18,
+    "kd": 5,
+    "dominant_type": "comparison_guide",
+    "target_url": "/resources/motorcycle-dash-cam-vs-action-camera-insta360-gopro/",
+    "existing_page": null,
+    "action": "create"
+  }
+]

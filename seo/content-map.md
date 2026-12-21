@@ -13,4 +13,9 @@ Updated: 2026-12-21 | Source: DataForSEO US `en` Keyword Overview + Keyword Sugg
 | `innovv alternative` | 20 | $1.65 | 4 | `/innovv-alternative/` | **CREATE** — captures hidden DVR dealer & fleet demand |
 | `motorcycle carplay bluetooth headset audio` | 80 | **$2.39** | 5 | `/resources/motorcycle-carplay-helmet-intercom-bluetooth-audio-guide/` | **CREATE** — high-pain Cardo/Sena audio routing & volume-blast fix |
 | `motorcycle dash cam vs insta360 gopro` | 70 | $1.18 | 5 | `/resources/motorcycle-dash-cam-vs-action-camera-insta360-gopro/` | **CREATE** — answers #1 Reddit commuter & heat-throttling debate |
-| `motorcycle dash cam battery drain acc wiring` | 60 | $1.25 | 4 | `/resources/motorcycle-dash-cam-battery-drain-acc-wiring-fix/` | **CREATE** — solves #1 workshop return cause & routes to SE3 supercapacitor |
+| `motorcycle dash cam battery drain acc wiring` | 60 | $1.25 | 4 | `/resources/motorcycle-dash-cam-battery-drain-acc-wiring-fix/` | **LIVE** — solves #1 workshop return cause & routes to SE3 supercapacitor |
+| `bmw motorcycle carplay` / `bmw gs carplay` (specialty hub) | 220 | **$1.74–$7.07** | 4 (0.1 RD avg) | `/collections/bmw-motorcycle-carplay/` | **LIVE** — BMW 16-pin cradle hub + model matrix |
+| `motorcycle carplay mount` / `motorcycle dash cam mount` | 30 (+100% YoY) | $0.24–$1.46 | 4 | `/collections/motorcycle-camera-accessories/` | **LIVE** — mounts, harnesses, TPMS & 3–5% workshop spares |
+| `iphone camera motorcycle vibration` | 20+ | $0.85 | **1** | `/resources/smartphone-camera-vibration-damage-motorcycle-mount-ois-guide/` | **LIVE** — OIS damage trigger funneling phone-mount riders to CarPlay screens |
+| `best motorcycle carplay apps` / `calimoto carplay` | 40+ | $0.60 | 5 | `/resources/best-motorcycle-carplay-navigation-apps/` | **LIVE** — top-of-funnel app comparison (Waze/Scenic/Calimoto/OsmAnd/DMD2) |
+| `motorcycle accessory wiring` / zero-splice warranty | 30+ | $0.50 | 8 | `/resources/how-to-wire-motorcycle-accessories-without-voiding-warranty/` | **LIVE** — zero-splice OEM aux plug & CAN-bus wiring guide |

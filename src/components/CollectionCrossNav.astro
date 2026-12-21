@@ -9,7 +9,7 @@ interface GuideLink {
 }
 
 interface Props {
-  active: 'carplay' | 'dash-cams' | 'dual-dvr' | 'helmet';
+  active: 'carplay' | 'dash-cams' | 'dual-dvr' | 'helmet' | 'bmw' | 'accessories';
   mode: 'switcher' | 'guides';
   guides?: GuideLink[];
   fitmentNote?: string;
@@ -19,9 +19,11 @@ const { active, mode, guides = [], fitmentNote = 'Verify 16-pin BMW cradles, 12 
 
 const collections = [
   { id: 'carplay', label: 'CarPlay Displays', href: '/collections/motorcycle-carplay-displays/', thumb: 'vision-pro-625' },
+  { id: 'bmw', label: 'BMW Cradle CarPlay', href: '/collections/bmw-motorcycle-carplay/', thumb: 'bmw-cradle-carplay-c6' },
   { id: 'dash-cams', label: 'Motorcycle Dash Cams', href: '/collections/motorcycle-dash-cams/', thumb: 'carplay-2k-bsd-display-t7' },
   { id: 'dual-dvr', label: 'Dual-Channel DVRs', href: '/collections/dual-channel-motorcycle-dvrs/', thumb: 'screenless-dual-dvr' },
   { id: 'helmet', label: 'Helmet & Commuter', href: '/collections/motorcycle-helmet-cameras/', thumb: 'helmet-wifi-camera-c9' },
+  { id: 'accessories', label: 'Mounts & Spare Kits', href: '/collections/motorcycle-camera-accessories/', thumb: 'detachable-56-smart-display' },
 ] as const;
 ---
 

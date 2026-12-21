@@ -25,9 +25,11 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     '',
     '## Core Collections',
     `- [Motorcycle CarPlay & Smart Displays](${origin}/collections/motorcycle-carplay-displays/): 5-inch to 7-inch waterproof CarPlay/Android Auto screens, BMW OEM cradle units, BSD dual-camera displays and Android 14 4G cockpits.`,
+    `- [BMW Motorcycle CarPlay & Cradle Displays](${origin}/collections/bmw-motorcycle-carplay/): Zero-wiring 16-pin BMW Navigation Preparation cradle CarPlay (C6), Wonder Wheel integration, dual-camera crossbar pairings (T7/M8D), and hidden SE3 for 10.25-inch RT dashes.`,
     `- [Motorcycle Dash Cams](${origin}/collections/motorcycle-dash-cams/): Front-and-rear hardwired DVRs, CarPlay dash cams, 4G fleet systems and wearable helmet cameras.`,
     `- [Dual-Channel Motorcycle DVRs](${origin}/collections/dual-channel-motorcycle-dvrs/): Hidden under-seat ACC DVRs (supercapacitor and 4G fleet models) plus dual-camera smart displays.`,
     `- [Motorcycle Helmet & Commuter Cameras](${origin}/collections/motorcycle-helmet-cameras/): Zero-wiring battery helmet cameras and compact USB/ACC commuter recorders.`,
+    `- [Motorcycle Camera Mounts, Harnesses & Spare Kits](${origin}/collections/motorcycle-camera-accessories/): 12 mm ADV crossbars, 22–32 mm clamps, second-bike bases, ACC harnesses, waterproof replacement lenses, TPMS sensors, and 3–5% workshop spare packs.`,
     '',
     '## Product Lineup (Single Source of Truth)',
     ...products.map((p) => {

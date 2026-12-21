@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import EditorialBanner from '../../components/EditorialBanner.astro';
+import CollectionCrossNav from '../../components/CollectionCrossNav.astro';
+import { getProducts } from '../../lib/products';
+import { collectionPageSchema } from '../../lib/schema';
+
+const base = Astro.site?.href || Astro.url.origin;
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Products', url: '/products/' },
+  { name: 'BMW Motorcycle CarPlay', url: '/collections/bmw-motorcycle-carplay/' },
+];
+
+const allProducts = await getProducts();
+const bmwSlugs = ['bmw-cradle-carplay-c6', 'carplay-2k-bsd-display-t7', 'vision-pro-625', 'screenless-dual-dvr'];
+const bmwProducts = bmwSlugs
+  .map((slug) => allProducts.find((p) => p.id === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const bmwModels = [
+  {
+    family: 'R1200GS / R1250GS / R1250GSA',
+    years: '2013–2024',
+    interface: 'Factory 16-pin BMW Navigation Preparation cradle + Wonder Wheel',
+    recommended: 'C6 BMW Cradle (snap-in) or T7 / M8D (if dual cameras + BSD wanted)',
+    rule: 'Zero wiring needed on C6; verify windscreen clearance at full lock on tall GSA screens.',
+  },
+  {
+    family: 'R1300GS / R1300GSA',
+    years: '2024–2026',
+    interface: 'BMW 16-pin Nav Prep cradle (optional package) + 12 mm upper mount',
+    recommended: 'C6 BMW Cradle (Nav Prep equipped) or T7 2K BSD (12 mm crossbar)',
+    rule: 'Confirm Wonder Wheel firmware build on paid sample for 2024+ CAN-bus messages.',
+  },
+  {
+    family: 'F750GS / F850GS / F900GS / F900XR',
+    years: '2018–2026',
+    interface: 'Factory 16-pin BMW cradle (if optioned) or 12 mm upper GPS bar',
+    recommended: 'C6 BMW Cradle (cradle equipped) or M8D 6.25" (standard crossbar)',
+    rule: 'Forget phone-to-BMW-TFT audio pairing so helmet Cardo/Sena audio never hijacks CarPlay.',
+  },
+  {
+    family: 'S1000XR / R1250RS',
+    years: '2016–2026',
+    interface: 'Factory BMW Nav Prep cradle above TFT cluster',
+    recommended: 'C6 BMW Cradle (clean cockpit) or SE3 Hidden Dual DVR (recording only)',
+    rule: 'Keep 6-inch compact width so sport-touring fairing clearance stays unobstructed.',
+  },
+  {
+    family: 'R1250RT / K1600GT / GTL (10.25" TFT)',
+    years: '2021–2026',
+    interface: 'Large integrated 10.25" factory navigation dash (no open crossbar)',
+    recommended: 'SE3 Screenless Dual DVR (hidden under-seat ACC)',
+    rule: 'Do not pitch an extra handlebar screen on 10.25" RT/K1600 dashes—supply hidden dual recording instead.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Does the C6 snap directly into the factory BMW 16-pin Navigation Preparation cradle?',
+    a: 'Yes. The C6 (MO-BMW-C6) is configured specifically for BMW motorcycles equipped with the factory 16-pin Navigation Preparation cradle, drawing ignition-switched power directly through the cradle pins and supporting Wonder Wheel menu scrolling—no splicing into the BMW CAN-bus loom.',
+  },
+  {
+    q: 'What if a BMW GS customer wants both CarPlay AND front/rear dash cam recording?',
+    a: 'A pure 16-pin cradle screen like C6 prioritizes zero-wiring convenience. If the rider specifically wants dual front/rear accident recording and BSD blind-spot alerts, route them to the 6.25-inch M8D or T7 mounted on the 12 mm GPS crossbar (or pair C6 with a hidden SE3 dual DVR).',
+  },
+  {
+    q: 'Why do BMW riders sometimes get Bluetooth audio conflicts with CarPlay screens?',
+    a: 'If the rider keeps their smartphone paired to the factory BMW Connectivity TFT at the same time as the CarPlay screen, two Bluetooth audio sinks fight for the helmet intercom. Instruct customers to pair their phone directly to their Cardo/Sena headset and clear the factory TFT phone pairing.',
+  },
+  {
+    q: 'Can European or North American BMW specialty shops order 1–3 samples before stocking?',
+    a: 'Yes. Start with 1–3 paid evaluation samples (for example, C6 + T7 + SE3) to confirm Wonder Wheel behavior, midday sunlight legibility, and destination CE/FCC/RED documentation on your exact customer bikes before placing a dealer or light private-label batch.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title="BMW Motorcycle CarPlay Displays & Cradle Kits"
+  description="Wholesale BMW motorcycle CarPlay displays for R1250GS, R1300GS, F900GS & S1000XR. 16-pin Nav Prep snap-in (C6), Wonder Wheel, plus dual-DVR & hidden SE3."
+  ogImage="/editorial/bmw-gs-oem-cradle-cockpit-daylight.webp"
+  breadcrumbs={crumbs}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, bmwProducts.map((p) => ({ name: p.name, url: `/products/${p.id}/`, description: p.summary }))))}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+  <section class="page-hero">
+    <p class="kicker dark"><span></span> Specialty hub · BMW 16-pin Nav Prep &amp; CAN-bus</p>
+    <h1>BMW Motorcycle CarPlay<br /><em>&amp; GS Cradle Displays.</em></h1>
+    <p>Purpose-matched cockpit hardware for BMW Motorrad dealers, ADV workshops, and regional brands—from zero-wiring 16-pin OEM cradle snap-in displays (C6) with Wonder Wheel control to dual-camera 6.25-inch crossbar units (T7 / M8D) and hidden DVRs (SE3) for 10.25-inch RT dashes.</p>
+  </section>
+
+  <CollectionCrossNav active="bmw" mode="switcher" />
+
+  <section class="editorial-ribbon-section">
+    <EditorialBanner
+      src="/editorial/bmw-gs-oem-cradle-cockpit-daylight.webp"
+      alt="BMW R1250GS adventure motorcycle cockpit in bright daylight showing a 6-inch waterproof CarPlay display snapped cleanly into the factory 16-pin Navigation Preparation cradle above the TFT dash"
+      kicker="ZERO-WIRING 16-PIN CRADLE · WONDER WHEEL READY"
+      caption="Snap directly into factory BMW Navigation Preparation cradles without cutting CAN-bus harnesses—or pair 12 mm crossbar dual-camera systems for riders wanting front/rear evidence."
+      variant="ribbon"
+      priority={true}
+    />
+  </section>
+
+  <section class="product-grid section-tight">
+    {bmwProducts.map((product) => <ProductCard product={product} />)}
+  </section>
+
+  <section class="editorial-band">
+    <div class="editorial-band-head">
+      <p class="kicker dark"><span></span> BMW Motorrad fitment matrix</p>
+      <h2>Match the right platform to each BMW cockpit architecture.</h2>
+      <p>BMW riders represent the highest-margin motorcycle electronics segment—and the fastest to return hardware if cradle fitment, Wonder Wheel scrolling, or 10.25-inch RT exclusions are missed.</p>
+    </div>
+    <div class="editorial-table-wrap">
+      <table class="editorial-table">
+        <thead>
+          <tr>
+            <th>BMW Model Family</th>
+            <th>Years</th>
+            <th>Cockpit &amp; Power Interface</th>
+            <th>Recommended MotoOptix Match</th>
+            <th>Workshop Verification Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bmwModels.map((row) => (
+            <tr>
+              <td><strong>{row.family}</strong></td>
+              <td>{row.years}</td>
+              <td>{row.interface}</td>
+              <td>{row.recommended}</td>
+              <td>{row.rule}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="split-content">
+    <div>
+      <p class="kicker dark"><span></span> Margin &amp; positioning for BMW shops</p>
+      <h2>Offer a credible alternative to $500–$719 retail bundles.</h2>
+      <p>BMW specialty shops frequently lose hardware margin when customers showroom retail-priced Chigee or coupon-discounted Carpuride listings online. Starting with 1–3 paid evaluation samples lets you benchmark brightness, Wonder Wheel responsiveness, and optional boot-logo branding before stocking.</p>
+      <p class="muted">Compare honest retail trade-offs in our <a href="/chigee-alternative/">Chigee Alternative Guide</a> and <a href="/carpuride-alternative/">Carpuride Alternative Guide</a>.</p>
+    </div>
+    <div class="check-table">
+      <div><span>C6 BMW Cradle</span><b>6" 1000-nit auto-dimming, 16-pin snap-in, Wonder Wheel, OEM capable</b></div>
+      <div><span>T7 / M8D Crossbar</span><b>6.25" dual 1080P/2K DVR + BSD for GS riders wanting cameras</b></div>
+      <div><span>SE3 Hidden DVR</span><b>Under-seat supercapacitor dual 1080P for 10.25" RT / K1600 dashes</b></div>
+      <div><span>Audio check</span><b>Pair helmet intercom direct to phone &amp; clear BMW TFT BT pairing</b></div>
+    </div>
+  </section>
+
+  <CollectionCrossNav
+    active="bmw"
+    mode="guides"
+    guides={[
+      { kicker: 'BMW 16-PIN & CAN-BUS', title: 'BMW GS, RT and XR CarPlay & Dash Cam Guide', summary: 'Complete 16-pin cradle fitment, Wonder Wheel control verification, and model-year installation notes.', href: '/resources/bmw-gs-rt-xr-carplay-and-dash-cam-fitment-guide/' },
+      { kicker: 'BRAND ALTERNATIVE', title: 'Chigee Alternative for Dealers & BMW Shops', summary: 'Verified 2026 AIO-5 Play BMW & AIO-6 pricing vs sample-first wholesale supply and honest trade-offs.', href: '/chigee-alternative/' },
+      { kicker: 'AUDIO ROUTING FIX', title: 'Motorcycle CarPlay & Helmet Intercom Bluetooth Guide', summary: 'Stop BMW TFT audio hijacking and Cardo/Sena max-volume resets with the 4-step pairing order.', href: '/resources/motorcycle-carplay-helmet-intercom-bluetooth-audio-guide/' },
+    ]}
+  />
+
+  <section class="faq-groups">
+    <div class="faq-group">
+      <header>
+        <span>BMW FAQ</span>
+        <h2>BMW CarPlay &amp; cradle supply questions</h2>
+      </header>
+      <div>
+        {faqs.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.q}<span aria-hidden="true">+</span></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-cta">
+    <p class="kicker"><span></span> Test on a real GS cradle first</p>
+    <h2>Need a paid C6 + T7 evaluation sample pack for your BMW shop?</h2>
+    <a class="button button-accent" href="/contact/?source=collection-bmw&placement=bottom-cta&intent=sample&product=bmw-cradle-carplay-c6">Request BMW sample pack <span>↗</span></a>
+  </section>
+</BaseLayout>

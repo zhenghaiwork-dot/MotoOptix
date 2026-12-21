@@ -18,9 +18,11 @@ export const GET: APIRoute = async ({ site: astroSite }) => {
     evidence_policy: 'Specifications are tagged by evidence status (supplier-listed, marketing-claim, conflicting, sample-verified, document-verified). Pricing, MOQ and lead time are confirmed per configuration at quotation.',
     collections: [
       { name: 'Motorcycle CarPlay & Smart Displays', url: `${origin}/collections/motorcycle-carplay-displays/` },
+      { name: 'BMW Motorcycle CarPlay & Cradle Displays', url: `${origin}/collections/bmw-motorcycle-carplay/` },
       { name: 'Motorcycle Dash Cams', url: `${origin}/collections/motorcycle-dash-cams/` },
       { name: 'Dual-Channel Motorcycle DVRs', url: `${origin}/collections/dual-channel-motorcycle-dvrs/` },
       { name: 'Motorcycle Helmet & Commuter Cameras', url: `${origin}/collections/motorcycle-helmet-cameras/` },
+      { name: 'Motorcycle Camera Mounts, Harnesses & Spare Kits', url: `${origin}/collections/motorcycle-camera-accessories/` },
     ],
     product_count: products.length,
     products: products.map((product) => toPublicB2BRecord(product, origin)),

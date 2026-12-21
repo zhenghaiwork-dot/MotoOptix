@@ -1,0 +1,205 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EditorialBanner from '../../components/EditorialBanner.astro';
+import CollectionCrossNav from '../../components/CollectionCrossNav.astro';
+import { collectionPageSchema } from '../../lib/schema';
+
+const base = Astro.site?.href || Astro.url.origin;
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Products', url: '/products/' },
+  { name: 'Mounts, Harnesses & Spare Kits', url: '/collections/motorcycle-camera-accessories/' },
+];
+
+const accessoryGroups = [
+  {
+    code: 'ACC-01 · MOUNTING HARDWARE',
+    title: '12 mm ADV Crossbar & 22–32 mm Handlebar Clamp Kits',
+    summary: 'CNC aluminum clamps, 12 mm reducer inserts for upper ADV GPS crossbars (Ténéré 700, Transalp, Tiger, GS), 25.4–32 mm thick-bar cruiser adapters (Harley/Indian), and 4-point vibration-isolation brackets.',
+    compatibility: 'M8D, T7, M560 / M560CX, M782, M23',
+    dealerTip: 'Stocking 12 mm and 32 mm reducer inserts alongside standard 22 mm clamps prevents 80% of "does not fit my bars" shop returns.',
+  },
+  {
+    code: 'ACC-02 · SECOND-BIKE BASES',
+    title: 'Quick-Release Magnetic & BMW 16-Pin Cradle Bases',
+    summary: 'Extra handlebar power bases and dual-lock magnetic plates allowing riders who own two motorcycles to move one quick-release display (M560CX, M782, C6) between bikes in 5 seconds.',
+    compatibility: 'C6 (BMW 16-pin), M560CX (magnetic), M782 (dual-lock magnetic)',
+    dealerTip: 'Second-bike power cradles are the easiest high-margin add-on sale for multi-bike touring customers.',
+  },
+  {
+    code: 'ACC-03 · POWER & WIRING',
+    title: '3-Wire ACC Hardwire Power Modules & Fuse-Tap Leads',
+    summary: '8–36V / 12V-to-5V waterproof buck converters with switched ACC trigger lines, inline blade-fuse holders, and model-specific auxiliary plug leads designed to keep key-off standby current near zero.',
+    compatibility: 'SE3, SE7, M8D, T7, M782, M23, D8, MT100',
+    dealerTip: 'Always confirm connector pinout revision before ordering spare power modules so future stock stays 100% plug-compatible.',
+  },
+  {
+    code: 'ACC-04 · CAMERAS & LEADS',
+    title: 'Waterproof Bullet Camera Heads & Coaxial Extension Cables',
+    summary: 'Replacement IP67 front/rear lens barrels, threaded waterproof lock-nut couplers, 3M/bracket mounting tabs, and extended rear leads for long cruiser or touring frames.',
+    compatibility: 'SE3, SE7, M8D, T7, M23, D8 (matched strictly by SKU sensor revision)',
+    dealerTip: 'Hold 3–5% spare rear camera heads and extension cables—rear lenses take the highest pressure-wash and road-debris abuse.',
+  },
+  {
+    code: 'ACC-05 · SENSORS & REMOTES',
+    title: 'External 433 MHz TPMS Valve Sensors & Wired Bar Remotes',
+    summary: 'Screw-on external tire pressure monitoring caps (CR1632 replaceable cell) and waterproof handlebar control switches for locking emergency incident clips or toggling screen views with gloved hands.',
+    compatibility: 'M8D, T7, M23 (TPMS & remote); SE3 / SE7 (wired emergency lock switch)',
+    dealerTip: 'Remind customers to replace TPMS coin batteries every 12–18 months so a dead sensor cap is never misdiagnosed as a faulty display.',
+  },
+  {
+    code: 'ACC-06 · STORAGE & SPARE PACKS',
+    title: 'High-Endurance microSD & 3–5% Workshop Spare-Parts Packs',
+    summary: 'Pre-bundled spare kits (power harnesses, brackets, O-rings, rear lenses, and endurance storage specs) quoted alongside 20–50+ unit stocking batches for same-day local warranty swaps.',
+    compatibility: 'All MotoOptix wholesale platforms',
+    dealerTip: 'Never ship standard consumer SD cards inside continuous-loop DVRs; specify high-endurance U3/V30 cards rated for constant overwrite.',
+  },
+];
+
+const spareMatrix = [
+  { batch: '1–3 Units (Paid Sample)', spares: 'Exact target bike clamp inserts (12 mm / 22 mm / 32 mm) + ACC test lead', goal: 'Verify cockpit geometry, clamp rigidity, and zero-drain ignition wiring.' },
+  { batch: '10–49 Units (Shop / Local Dealer)', spares: '3–5% spare ACC harnesses, rear lenses, and handlebar bracket kits + 2–4 second-bike mounts', goal: 'Eliminate overseas RMA delays and capture high-margin second-bike upsells.' },
+  { batch: '50+ Units (Regional Brand / Fleet)', spares: '5% complete swap units + 5–8% high-wear cables, couplers, and TPMS caps locked to batch revision', goal: 'Keep delivery fleets at 99%+ uptime and standardize workshop replacement stock.' },
+];
+
+const faqs = [
+  {
+    q: 'Can workshops order spare power cables, mounts, and rear lenses alongside a stocking order?',
+    a: 'Yes. We strongly recommend adding a 3–5% spare-component pack (ACC power harnesses, brackets, and rear camera leads) to every stocking or fleet batch so your workshop resolves field issues same day instead of waiting on international shipping.',
+  },
+  {
+    q: 'Are MotoOptix camera heads and power cables interchangeable across different models?',
+    a: 'No—do not assume cross-model interchangeability. Different factory platforms use different coaxial pinouts, AHD signal levels, and voltage rails. We record the exact hardware revision ID on your quotation so replenishment spares match your original batch 100%.',
+  },
+  {
+    q: 'Which mounting sizes do we need to cover BMW, ADV, naked bikes, and Harley cruisers?',
+    a: 'Three mechanical interfaces cover roughly 90% of motorcycle installs: the 16-pin BMW Navigation Prep cradle, 12 mm upper ADV GPS crossbars, and 22–32 mm tubular handlebars (using 22 mm standard sleeves for naked/sport bikes and 25.4–32 mm clamps for cruisers).',
+  },
+  {
+    q: 'Can we order standalone accessories without buying main display or DVR units?',
+    a: 'Accessories and spare-parts packs are primarily supplied as companions to MotoOptix sample and stocking batches so pinout and mechanical compatibility are guaranteed. Share your target platform and quantity in your buying brief for availability.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<BaseLayout
+  title="Motorcycle Dash Cam Mounts & Spare Kits"
+  description="Wholesale motorcycle CarPlay mounts, 12 mm ADV crossbar clamps, 32 mm cruiser brackets, ACC hardwire harnesses, waterproof lenses, TPMS sensors, and 3–5% workshop spare packs."
+  ogImage="/editorial/b2b-sample-kit-unboxing-studio.webp"
+  breadcrumbs={crumbs}
+>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionPageSchema(crumbs, base, accessoryGroups.map((g) => ({ name: g.title, url: '/collections/motorcycle-camera-accessories/', description: g.summary }))))}></script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
+
+  <section class="page-hero">
+    <p class="kicker dark"><span></span> Companion hardware · Mounts, wiring &amp; spare packs</p>
+    <h1>Motorcycle Camera Mounts,<br /><em>Harnesses &amp; Spare Kits.</em></h1>
+    <p>Displays and DVRs win the initial sale; reliable brackets, zero-drain ACC harnesses, second-bike cradles, and 3–5% workshop spare packs protect your margin and eliminate slow warranty comebacks.</p>
+  </section>
+
+  <CollectionCrossNav active="accessories" mode="switcher" />
+
+  <section class="editorial-ribbon-section">
+    <EditorialBanner
+      src="/editorial/b2b-sample-kit-unboxing-studio.webp"
+      alt="Bright daylight studio flat-lay of motorcycle CarPlay and dash cam companion hardware including CNC handlebar mount, braided ACC hardwire cable, waterproof bullet lenses and vernier caliper"
+      kicker="MATCHED BY REVISION · ZERO PINOUT GUESSWORK"
+      caption="Every bracket kit, ACC harness, waterproof lens lead, and TPMS companion is locked to its exact MotoOptix platform revision at quotation."
+      variant="ribbon"
+      priority={true}
+    />
+  </section>
+
+  <section class="editorial-band">
+    <div class="editorial-band-head">
+      <p class="kicker dark"><span></span> 6 core companion modules</p>
+      <h2>Hardware accessories structured around real workshop installs.</h2>
+      <p>Quote companion mounts, second-bike bases, and spare cables together with your sample or batch order so installers never scramble for reducer sleeves or connectors mid-job.</p>
+    </div>
+    <div class="alt-options-grid">
+      {accessoryGroups.map((group) => (
+        <article class="alt-option-card">
+          <div class="alt-option-head">
+            <small>{group.code}</small>
+            <h3>{group.title}</h3>
+          </div>
+          <p class="alt-option-verdict">{group.summary}</p>
+          <dl class="alt-option-facts">
+            <div><dt>Matched SKUs</dt><dd>{group.compatibility}</dd></div>
+            <div><dt>Dealer note</dt><dd>{group.dealerTip}</dd></div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="editorial-band editorial-band-alt">
+    <div class="editorial-band-head">
+      <p class="kicker dark"><span></span> Workshop &amp; fleet spare ratio</p>
+      <h2>How much spare hardware should you add to each batch?</h2>
+      <p>A tiny upfront spare-parts allocation cuts customer warranty turnaround from 3 weeks to 15 minutes in your service bay.</p>
+    </div>
+    <div class="editorial-table-wrap">
+      <table class="editorial-table">
+        <thead>
+          <tr>
+            <th>Order Stage</th>
+            <th>Recommended Companion / Spare Pack</th>
+            <th>Commercial Objective</th>
+          </tr>
+        </thead>
+        <tbody>
+          {spareMatrix.map((row) => (
+            <tr>
+              <td><strong>{row.batch}</strong></td>
+              <td>{row.spares}</td>
+              <td>{row.goal}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <CollectionCrossNav
+    active="accessories"
+    mode="guides"
+    guides={[
+      { kicker: 'ZERO-DRAIN WIRING', title: 'How to Fix Motorcycle Dash Cam Battery Drain', summary: 'Switched ACC vs constant 12V aux plugs, KTM ACC1/ACC2 rules, and 12.4V low-voltage cutoff testing.', href: '/resources/motorcycle-dash-cam-battery-drain-acc-wiring-fix/' },
+      { kicker: 'SPARE PARTS PLAYBOOK', title: 'Spare Parts & Replacement Planning for Dealers', summary: 'Component failure buckets, connector revision tracking, and lean workshop replacement buffers.', href: '/support/spare-parts-and-replacement-planning/' },
+      { kicker: 'BIKE FITMENT TOOL', title: 'Check Bracket & Power Rules Across 36+ Bikes', summary: 'Filter 16-pin BMW cradles, 12 mm ADV bars, and 32 mm cruiser mounts by motorcycle brand.', href: '/fitment/' },
+    ]}
+  />
+
+  <section class="faq-groups">
+    <div class="faq-group">
+      <header>
+        <span>SPARES FAQ</span>
+        <h2>Mounts, wiring &amp; spare-kit questions</h2>
+      </header>
+      <div>
+        {faqs.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.q}<span aria-hidden="true">+</span></summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="detail-cta">
+    <p class="kicker"><span></span> Bundle hardware + spares cleanly</p>
+    <h2>Need a quotation that separates main units, mounts, and a 3–5% spare kit?</h2>
+    <a class="button button-accent" href="/contact/?source=collection-accessories&placement=bottom-cta&intent=pricing">Request hardware &amp; spares quote <span>↗</span></a>
+  </section>
+</BaseLayout>

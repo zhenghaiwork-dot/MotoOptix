@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/pages/compare.css';
 import { comparisonGuides } from '../../data/site';
-import { getHeroBackdrop } from '../../data/hero-backdrops';
+import { editorialSrcSet, getHeroBackdrop } from '../../data/hero-backdrops';
 import { getProducts, productImageUrl, resolveProductReferences } from '../../lib/products';
 export function getStaticPaths() { return comparisonGuides.map(guide => ({ params: { id: guide.id }, props: { guide } })); }
 const { guide } = Astro.props;
@@ -16,7 +17,7 @@ const seoTitles: Record<string, string> = {
 const seoTitle = seoTitles[guide.id] || guide.title;
 ---
 <BaseLayout title={seoTitle} description={guide.description} ogType="article" breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Compare', url: '/compare/' }, { name: guide.title, url: `/compare/${guide.id}/` }]}>
-  <section class="solution-hero has-backdrop"><div class="solution-hero-bg" aria-hidden="true"><img src={backdrop.src} alt="" width="1536" height="864" loading="eager" fetchpriority="high" decoding="async" style={`object-position:${backdrop.position}`} /></div><div class="solution-hero-copy"><p class="kicker"><span></span> Comparison guide</p><h1>{guide.title}</h1><p>{guide.description}</p><a class="button button-accent" href="/compare/">Use the comparison tool <span>↗</span></a></div><aside><small>COMPARISON PRINCIPLE</small><p>Compare commercial fit and verification work first. Only treat technical figures as facts after the selected sample and supplier documents support them.</p></aside></section>
+  <section class="solution-hero has-backdrop"><div class="solution-hero-bg" aria-hidden="true"><img src={backdrop.src} srcset={editorialSrcSet(backdrop.src)} sizes="100vw" alt="" width="1536" height="864" loading="eager" fetchpriority="high" decoding="async" style={`object-position:${backdrop.position}`} /></div><div class="solution-hero-copy"><p class="kicker"><span></span> Comparison guide</p><h1>{guide.title}</h1><p>{guide.description}</p><a class="button button-accent" href="/compare/">Use the comparison tool <span>↗</span></a></div><aside><small>COMPARISON PRINCIPLE</small><p>Compare commercial fit and verification work first. Only treat technical figures as facts after the selected sample and supplier documents support them.</p></aside></section>
   <section class="compare-editorial"><div><small>OPTION A</small><h2>{guide.leftTitle}</h2><p>{guide.rows[0].left}</p></div><div><small>OPTION B</small><h2>{guide.rightTitle}</h2><p>{guide.rows[0].right}</p></div><div><small>THE DECISION RULE</small><h2>What to check next</h2><p>{guide.recommendation}</p></div></section>
   <section class="compare-detail"><div class="compare-detail-head"><p class="kicker dark"><span></span> Decision factors</p><h2>Compare the buying job,<br />not a headline spec.</h2></div><div class="compare-detail-table">{guide.rows.map(row => <div><strong>{row.label}</strong><p>{row.left}</p><p>{row.right}</p></div>)}</div></section>
   <section class="recommended"><div><p class="kicker dark"><span></span> Continue the evaluation</p><h2>Move from comparison to the evidence that matters.</h2><p>These paths provide the product and buying context behind the decision.</p></div><div>{relatedProducts.map(product => <a class="rec-product-card" href={`/products/${product.id}/`}><img src={productImageUrl(product.id)} alt={product.name} width="64" height="64" loading="lazy" decoding="async" /><div><small>PRODUCT · {product.code}</small><h3>{product.name}</h3><span>Review platform →</span></div></a>)}{guide.relatedLinks.map(item => <a href={item.href}><small>RELATED PATH</small><h3>{item.label}</h3><span>Continue evaluation →</span></a>)}</div></section>

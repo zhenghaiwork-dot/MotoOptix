@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/pages/alternatives.css';
 import type { AlternativePageData } from '../data/alternatives';
+import { editorialSrcSet } from '../data/hero-backdrops';
 import { getProducts, productImageUrl } from '../lib/products';
 
 interface Props {
@@ -36,6 +38,8 @@ const faqSchema = {
     <div class="solution-hero-bg" aria-hidden="true">
       <img
         src={data.heroBackdrop}
+        srcset={editorialSrcSet(data.heroBackdrop)}
+        sizes="100vw"
         alt=""
         width="1536"
         height="864"

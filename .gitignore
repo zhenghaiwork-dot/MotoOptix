@@ -8,4 +8,5 @@ dev-server-error.log
 *.local
 coverage/
 .workbuddy/
+.eslintcache
 intake/batch_new/images/

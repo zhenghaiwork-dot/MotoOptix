@@ -11,9 +11,13 @@
     "audit": "node scripts/audit-site.mjs",
     "audit:complete": "node scripts/completion-audit.mjs",
     "audit:seo": "node scripts/seo-audit.mjs",
+    "audit:all": "node scripts/audit-all.mjs",
     "check": "astro check",
-    "lint": "eslint .",
-    "verify": "astro check && eslint . && astro build && node scripts/audit-site.mjs && node scripts/completion-audit.mjs && node scripts/seo-audit.mjs"
+    "lint": "eslint --cache .",
+    "verify": "node scripts/verify-parallel.mjs",
+    "verify:fast": "node scripts/verify-parallel.mjs --fast",
+    "verify:serial": "astro check && eslint . && astro build && node scripts/audit-site.mjs && node scripts/completion-audit.mjs && node scripts/seo-audit.mjs",
+    "indexnow": "node scripts/push-indexnow.mjs"
   },
   "engines": {
     "node": ">=22.12.0 <25"

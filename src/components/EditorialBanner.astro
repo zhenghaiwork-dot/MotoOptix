@@ -1,4 +1,6 @@
 ---
+import { editorialSrcSet } from '../data/hero-backdrops';
+
 interface Props {
   src: string;
   alt: string;
@@ -9,11 +11,14 @@ interface Props {
 }
 
 const { src, alt, kicker, caption, variant = 'ribbon', priority = false } = Astro.props;
+const srcSet = editorialSrcSet(src);
 ---
 <figure class={`editorial-visual editorial-visual-${variant}`}>
   <div class="editorial-visual-frame">
     <img
       src={src}
+      srcset={srcSet}
+      sizes={srcSet ? '(max-width: 680px) 100vw, (max-width: 1120px) 92vw, 1320px' : undefined}
       alt={alt}
       width="1536"
       height="864"

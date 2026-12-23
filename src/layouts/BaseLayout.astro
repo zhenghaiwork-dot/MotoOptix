@@ -27,9 +27,8 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
@@ -47,10 +46,6 @@ const currentPath = Astro.url.pathname;
     <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema(Astro.site?.href || Astro.url.origin))}></script>
     {breadcrumbs && <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema(breadcrumbs, Astro.site?.href || Astro.url.origin))}></script>}
     <title>{title} | {site.brand}</title>
-    <style is="global">
-      .skip-link{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink,#101716);color:#fff;padding:12px 18px;font:600 13px 'DM Sans';text-decoration:none}
-      .skip-link:focus{left:14px;top:14px}
-    </style>
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -155,107 +150,8 @@ const currentPath = Astro.url.pathname;
       </a>
     </nav>
     <ShortlistWidget />
-    <script is:inline>
-      const toggle = document.querySelector('.menu-toggle');
-      const nav = document.querySelector('#main-nav');
-      toggle?.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!open));
-        nav?.classList.toggle('nav-open', !open);
-        document.body.classList.toggle('nav-is-open', !open);
-      });
-      const groups = [...document.querySelectorAll('.nav-group')];
-      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-      const hoverTimers = new WeakMap();
-      const closeGroups = except => groups.forEach(group => { if (group !== except) group.removeAttribute('open'); });
-      const cancelClose = group => {
-        const timer = hoverTimers.get(group);
-        if (timer) window.clearTimeout(timer);
-      };
-      groups.forEach(group => {
-        group.addEventListener('toggle', () => { if (group.open) closeGroups(group); });
-        group.addEventListener('mouseenter', () => {
-          if (!supportsHover.matches) return;
-          cancelClose(group);
-          window.setTimeout(() => { if (group.matches(':hover')) { group.setAttribute('open', ''); closeGroups(group); } }, 150);
-        });
-        group.addEventListener('mouseleave', () => {
-          if (!supportsHover.matches) return;
-          hoverTimers.set(group, window.setTimeout(() => group.removeAttribute('open'), 220));
-        });
-        group.addEventListener('focusin', () => { group.setAttribute('open', ''); closeGroups(group); });
-        group.addEventListener('focusout', event => {
-          if (!group.contains(event.relatedTarget)) group.removeAttribute('open');
-        });
-      });
-      document.addEventListener('click', event => {
-        if (!event.target.closest('.mega-nav')) groups.forEach(group => group.removeAttribute('open'));
-      });
-      nav?.addEventListener('click', event => {
-        if (event.target.closest('a')) {
-          nav.classList.remove('nav-open');
-          toggle?.setAttribute('aria-expanded', 'false');
-          document.body.classList.remove('nav-is-open');
-        }
-      });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && nav?.classList.contains('nav-open')) {
-          nav.classList.remove('nav-open');
-          toggle?.setAttribute('aria-expanded', 'false');
-          document.body.classList.remove('nav-is-open');
-          toggle?.focus();
-        }
-      });
-      try {
-        const key = 'mo_attr_v1';
-        const saved = JSON.parse(sessionStorage.getItem(key) || '{}');
-        const urlParams = new URLSearchParams(window.location.search);
-        if (!saved.landing_page) saved.landing_page = window.location.pathname;
-        for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'source', 'placement', 'model', 'product']) {
-          const val = urlParams.get(k);
-          if (val && val.length <= 80) saved[k] = val;
-        }
-        if (!window.location.pathname.startsWith('/contact')) {
-          saved.last_page = window.location.pathname;
-        }
-        sessionStorage.setItem(key, JSON.stringify(saved));
-        document.addEventListener('click', (event) => {
-          const link = event.target instanceof Element ? event.target.closest('a[href*="/contact"]') : null;
-          if (!link) return;
-          const href = link.getAttribute('href') || '';
-          const linkUrl = new URL(href, window.location.origin);
-          const next = JSON.parse(sessionStorage.getItem(key) || '{}');
-          next.last_page = window.location.pathname;
-          next.source = linkUrl.searchParams.get('source') || next.source || window.location.pathname;
-          next.placement = linkUrl.searchParams.get('placement') || (link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'body-cta');
-          if (linkUrl.searchParams.get('model')) next.model = linkUrl.searchParams.get('model');
-          if (linkUrl.searchParams.get('product')) next.product = linkUrl.searchParams.get('product');
-          sessionStorage.setItem(key, JSON.stringify(next));
-        });
-      } catch { /* ignore private-mode storage errors */ }
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const revealEls = [...document.querySelectorAll('.product-card, .catalog-card, .decision-row:not(.decision-head), .value-grid article, .path-grid > a, .proof-ladder li, .resource-stack a, .level-grid article, .evidence-grid article, .procurement-configs article, .discovery-grid a, .trust-links a')];
-        if (revealEls.length) {
-          const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-revealed');
-                observer.unobserve(entry.target);
-              }
-            });
-          }, { rootMargin: '0px 0px 80px 0px', threshold: 0.01 });
-          revealEls.forEach((el, idx) => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.94) {
-              el.classList.add('is-revealed');
-            } else {
-              el.style.setProperty('--reveal-delay', `${(idx % 4) * 55}ms`);
-              el.classList.add('reveal-ready');
-              observer.observe(el);
-            }
-          });
-        }
-      }
+    <script>
+      import '../scripts/site-runtime.js';
     </script>
   </body>
 </html>

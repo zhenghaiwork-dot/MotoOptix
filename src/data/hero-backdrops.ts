@@ -112,3 +112,9 @@ export const solutionHeroBackdrops: Record<string, HeroBackdrop> = {
 export function getHeroBackdrop(id: string): HeroBackdrop {
   return solutionHeroBackdrops[id] ?? DEFAULT_BACKDROP;
 }
+
+export function editorialSrcSet(src: string): string | undefined {
+  if (!src.startsWith('/editorial/') || !src.endsWith('.webp')) return undefined;
+  const stem = src.slice(0, -5);
+  return `${stem}-640.webp 640w, ${stem}-960.webp 960w, ${src} 1536w`;
+}

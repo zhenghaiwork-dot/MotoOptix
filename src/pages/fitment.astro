@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/pages/fitment.css';
 import EditorialBanner from '../components/EditorialBanner.astro';
 import { getProducts, productImageUrl } from '../lib/products';
 import { bikeFitmentRecords, fitmentArchitectures, fitmentBrands } from '../data/fitment';
@@ -213,7 +214,7 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
               type="button"
               class="button button-small"
               data-fitment-add
-              data-kit-json={JSON.stringify(rec.kitPayload)}
+              data-kit-id={rec.id}
             >
               + Add matched kit
             </button>
@@ -325,6 +326,8 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
     <a class="button button-accent" href="/contact/?source=fitment&placement=bottom-cta">Request a bike-mix shortlist ↗</a>
   </section>
 
+  <script is:inline id="fitment-kits-data" type="application/json" set:html={JSON.stringify(Object.fromEntries(enrichedRecords.map((r) => [r.id, r.kitPayload])))}></script>
+
   <script is:inline>
     (() => {
       const controls = document.querySelector('[data-fitment-controls]');
@@ -410,15 +413,19 @@ const enrichedRecords = bikeFitmentRecords.map((rec) => {
       resetBtn?.addEventListener('click', resetAll);
       resetEmptyBtn?.addEventListener('click', resetAll);
 
+      let kitMap = {};
+      try {
+        kitMap = JSON.parse(document.getElementById('fitment-kits-data')?.textContent || '{}');
+      } catch { kitMap = {}; }
+
       document.querySelectorAll('[data-fitment-add]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          try {
-            const items = JSON.parse(btn.getAttribute('data-kit-json') || '[]');
-            if (Array.isArray(items) && items.length && window.MotoShortlist) {
-              window.MotoShortlist.addMany(items);
-              window.MotoShortlist.openDrawer();
-            }
-          } catch { /* ignore */ }
+          const id = btn.getAttribute('data-kit-id') || '';
+          const items = kitMap[id];
+          if (Array.isArray(items) && items.length && window.MotoShortlist) {
+            window.MotoShortlist.addMany(items);
+            window.MotoShortlist.openDrawer();
+          }
         });
       });
     })();

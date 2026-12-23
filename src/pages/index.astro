@@ -8,7 +8,16 @@ const featuredProducts = products.filter((product) => product.featured).slice(0,
 ---
 <BaseLayout title="Wholesale Motorcycle Dash Cams & Smart Displays" description="MotoOptix supplies market-ready motorcycle dash cams and smart displays with sample ordering, volume pricing and practical private-label options.">
   <section class="hero hero-v2">
-    <picture><source srcset="/hero-motorcycle-cockpit-daylight.webp" type="image/webp" /><img src="/hero-motorcycle-cockpit-daylight.jpg" alt="European adventure motorcycle cockpit fitted with a 6.25-inch smart navigation display overlooking a sunlit Alpine mountain pass" width="1920" height="1080" fetchpriority="high" decoding="async" /></picture>
+    <img
+      src="/hero-motorcycle-cockpit-daylight.webp"
+      srcset="/hero-motorcycle-cockpit-daylight-640.webp 640w, /hero-motorcycle-cockpit-daylight-1024.webp 1024w, /hero-motorcycle-cockpit-daylight.webp 1920w"
+      sizes="100vw"
+      alt="European adventure motorcycle cockpit fitted with a 6.25-inch smart navigation display overlooking a sunlit Alpine mountain pass"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      decoding="async"
+    />
     <div class="hero-shade"></div>
     <div class="hero-copy">
       <p class="kicker"><span></span> Motorcycle cameras · smart displays · wholesale supply</p>

@@ -1,0 +1,64 @@
+
+.product-buy-hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(480px,.96fr);max-width:1440px;margin:auto;padding:56px clamp(24px,4.5vw,70px) 72px;gap:clamp(45px,6vw,90px);align-items:start}.product-gallery .back-link{margin:8px 0 30px}.product-anchor-nav{position:sticky;top:76px;z-index:5;display:flex;justify-content:center;gap:45px;padding:17px 24px;background:rgba(250,249,245,.94);border-top:1px solid var(--line);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}.product-anchor-nav a{font-size:13px;font-weight:700;text-decoration:none}.product-anchor-nav a:hover{color:var(--lime)}@media (max-width:980px){.product-buy-hero{grid-template-columns:1fr;padding-top:35px}}@media (max-width:680px){.product-buy-hero{padding-left:18px;padding-right:18px;gap:28px}.product-anchor-nav{justify-content:flex-start;gap:24px;overflow-x:auto;white-space:nowrap}}
+.product-procurement{display:grid;grid-template-columns:minmax(280px,.72fr) minmax(0,1.28fr);gap:34px 7vw;padding:96px max(24px,calc((100vw - 1320px)/2));background:#e9ece5}.procurement-intro{grid-row:span 2;align-self:start;position:sticky;top:150px}.procurement-intro h2{font:600 clamp(40px,4.2vw,62px)/1.02 'Manrope';letter-spacing:-.055em;margin:22px 0}.procurement-intro>p:last-child{font-size:17px;line-height:1.7;color:var(--muted);max-width:480px}.procurement-specs,.procurement-configs{background:rgba(255,255,255,.82);border:1px solid rgba(18,20,17,.08);border-radius:16px;padding:8px 26px;box-shadow:var(--shadow-soft)}.procurement-subhead{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:58px;border-bottom:1px solid var(--line)}.procurement-subhead span{font-size:12px;color:var(--muted)}.procurement-specs>div:not(.procurement-subhead){display:grid;grid-template-columns:.8fr 1.25fr auto;gap:18px;align-items:center;min-height:68px;border-bottom:1px solid var(--line)}.procurement-specs>div:last-child{border-bottom:0}.procurement-specs span{font-size:13px;color:var(--muted)}.procurement-specs b{font-size:15px;line-height:1.4}.procurement-specs>div>small{font-size:9px;text-transform:uppercase;letter-spacing:.07em;padding:6px 8px;border-radius:999px;background:#e8e7e1;white-space:nowrap}.procurement-specs .evidence-conflicting{background:#ffe0d3;color:#8a2e12}.procurement-specs .evidence-marketing-claim{background:#f5e8bd;color:#66500c}.procurement-configs article{display:grid;grid-template-columns:36px 1fr;gap:15px;padding:22px 0;border-bottom:1px solid var(--line)}.procurement-configs article:last-child{border-bottom:0}.procurement-configs article>small{font-size:11px;color:var(--lime);font-weight:800}.procurement-configs h3{font:600 20px/1.25 'Manrope';margin:0 0 7px}.procurement-configs p{font-size:14px;line-height:1.55;color:var(--muted);margin:0}.procurement-configs ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:13px 0 0}.procurement-configs li{font-size:12px}.procurement-configs li:before{content:'+';color:var(--lime);font-weight:800;margin-right:6px}.procurement-checks{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}.procurement-checks article{background:#f7f6f1;border:1px solid var(--line);border-radius:14px;padding:30px}.procurement-checks h3{font:600 25px/1.15 'Manrope';letter-spacing:-.03em;margin:12px 0 22px}.procurement-checks ul{list-style:none;padding:0;margin:0}.procurement-checks li{font-size:14px;padding:11px 0;border-top:1px solid var(--line)}.procurement-checks li:before{content:'+';color:var(--lime);font-weight:800;margin-right:9px}.procurement-notes{grid-column:1/-1;display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.procurement-notes>div,.procurement-notes aside{padding:30px;border-radius:14px;border:1px solid var(--line);background:#fff}.procurement-notes>div>*:not(small){max-width:780px}.procurement-notes h2{font:600 28px/1.15 'Manrope';letter-spacing:-.035em;margin:14px 0}.procurement-notes h3{font:600 22px/1.2 'Manrope';margin:14px 0}.procurement-notes p,.procurement-notes li{font-size:14px;line-height:1.65;color:var(--muted)}.procurement-notes aside{background:#1b1d1a;color:#fff}.procurement-notes aside small{color:var(--lime)}.procurement-notes aside p{color:#b9beb8}@media (max-width:980px){.product-procurement{grid-template-columns:1fr}.procurement-intro{grid-row:auto;position:static}.procurement-checks,.procurement-notes{grid-column:auto}.procurement-notes{grid-template-columns:1fr}}@media (max-width:680px){.product-procurement{padding-top:68px;padding-bottom:68px;gap:18px}.procurement-specs,.procurement-configs{padding-left:18px;padding-right:18px}.procurement-subhead{align-items:flex-start;flex-direction:column;justify-content:center;gap:4px}.procurement-specs>div:not(.procurement-subhead){grid-template-columns:1fr;gap:6px;padding:14px 0}.procurement-specs>div>small{justify-self:start}.procurement-checks{grid-template-columns:1fr}.procurement-checks article,.procurement-notes>div,.procurement-notes aside{padding:23px}}
+.product-anchor-nav{position:sticky;top:76px;z-index:20;backdrop-filter:blur(10px);background:rgba(244,243,238,.92);border-top:1px solid rgba(16,23,22,.08);border-bottom:1px solid rgba(16,23,22,.08)}
+.procurement-specs>div:not(.procurement-subhead){transition:background-color .18s ease}
+.procurement-specs>div:not(.procurement-subhead):hover{background:#faf9f4}
+@media (max-width:900px){
+  .product-anchor-nav{top:72px}}
+@media (max-width:760px){
+  .product-buy-hero{padding:18px 18px 42px;gap:20px}
+  .product-gallery .back-link{margin-bottom:12px}}
+
+.procurement-notes{align-items:start}
+.procurement-notes aside{position:sticky;top:138px;align-self:start;border:1px solid rgba(255,255,255,.12);box-shadow:0 16px 40px rgba(16,23,22,.12)}
+.procurement-notes aside .aside-cta{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:12px 18px;border-radius:10px;background:var(--lime);color:#fff;font:600 13px/1 'DM Sans';text-decoration:none;transition:transform .22s var(--ease-out-expo),background-color .2s ease}
+.procurement-notes aside .aside-cta:hover{background:#f04f14;transform:translateY(-1.5px)}
+@media (max-width:980px){.procurement-notes aside{position:static}}
+.procurement-intro{position:static}
+.procurement-notes>div{min-width:0}
+.procurement-notes table{width:100%;max-width:100%;border-collapse:collapse;margin:24px 0;font-size:13.5px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:12px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (min-width:981px){.procurement-notes table{display:table;overflow:hidden}}
+@media (max-width:980px){.product-procurement,.procurement-notes{grid-template-columns:minmax(0,1fr)}}
+.procurement-notes th{background:#191b18;color:#fff;font:600 11px/1.35 'DM Sans';letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:12px 14px}
+.procurement-notes td{padding:12px 14px;border-bottom:1px solid rgba(16,23,22,.08);color:#30332f;vertical-align:top}
+.procurement-notes tr:nth-child(even) td{background:#faf9f5}
+.pdp-shortlist-btn.is-shortlisted{background:#111312;border-color:#111312;color:#fff}
+
+.pdp-back-links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pdp-back-links .back-link{margin:0}
+.pdp-back-links .back-link-muted{color:var(--muted);font-weight:500}
+.pdp-back-links .back-link-muted:hover{color:var(--ink)}
+
+.pdp-fitment-strip{grid-column:1 / -1;background:#fff;border:1px solid rgba(16,23,22,.1);border-radius:18px;padding:26px;display:grid;gap:18px}
+.pdp-fitment-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pdp-fitment-head small{display:block;font:700 10px/1.2 'DM Sans';letter-spacing:.14em;color:var(--lime);margin-bottom:6px}
+.pdp-fitment-head h3{margin:0;font:600 22px/1.2 'Manrope';letter-spacing:-.03em;color:var(--ink)}
+.pdp-fitment-head .fitment-inline-link{margin-top:0}
+.pdp-bike-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pdp-bike-chip{display:flex;flex-direction:column;gap:4px;padding:13px 15px;border-radius:12px;background:#faf9f5;border:1px solid rgba(16,23,22,.09);text-decoration:none;color:var(--ink);transition:border-color .18s ease,background-color .18s ease,transform .2s var(--ease-out-expo)}
+.pdp-bike-chip:hover{background:#fff;border-color:rgba(16,23,22,.24);transform:translateY(-1.5px)}
+.pdp-bike-chip span{font:700 10px/1.2 'DM Sans';letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.pdp-bike-chip b{font:600 14px/1.3 'Manrope';color:var(--ink)}
+.pdp-bike-chip em{font:500 11.5px/1.3 'DM Sans';font-style:normal;color:var(--lime)}
+@media (max-width:960px){
+  .pdp-bike-chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){
+  .pdp-fitment-strip{padding:18px}
+  .pdp-bike-chips{grid-template-columns:1fr}}
+.product-buy-hero{max-width:none;margin:0;padding:36px max(24px,calc((100vw - 1320px)/2)) 68px;gap:32px 54px;align-items:start}
+.product-anchor-nav{top:76px;background:#f4f3ee;backdrop-filter:none;border-radius:0;scrollbar-width:none;-ms-overflow-style:none}
+.product-anchor-nav::-webkit-scrollbar{display:none}
+.procurement-top-grid{grid-column:1 / -1;display:grid;grid-template-columns:minmax(260px,.68fr) minmax(0,1.32fr);gap:32px 5vw;align-items:start}
+.procurement-top-grid .procurement-intro{position:sticky;top:144px;align-self:start}
+.procurement-top-grid .procurement-intro h2{text-wrap:balance;line-height:1.08}
+.procurement-right-stack{display:grid;gap:28px;min-width:0}
+@media (max-width:980px){
+  .procurement-top-grid{grid-template-columns:minmax(0,1fr)}
+  .procurement-top-grid .procurement-intro{position:static}}
+@media (max-width:680px){
+  .product-anchor-nav{top:70px;padding-left:18px;padding-right:18px}
+  .product-buy-hero{padding:20px 18px 44px;gap:20px}
+  .pdp-bike-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pdp-bike-chip{padding:10px 11px}
+  .pdp-bike-chip b{font-size:13px}}
